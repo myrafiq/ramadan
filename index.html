@@ -564,7 +564,7 @@ body{padding-bottom:112px}
 }
 .nav button{font-size:11px;gap:5px;padding:6px 0 3px;border-radius:15px;min-height:49px;white-space:nowrap;letter-spacing:-.2px}
 .nav button .ic{
-  width:20px;height:20px;border:0;border-radius:0;background:none;opacity:.62;
+  width:22px;height:22px;border:0;border-radius:0;background:none;opacity:.62;
   fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
 }
 .nav button.on{color:var(--gold)}
@@ -822,7 +822,7 @@ html.rlight .scRow .nm{color:#241b12}
 .nav button{flex:1 1 0;min-width:0;white-space:nowrap}
 @media (max-width:392px){
   .nav button{font-size:10px;gap:4px}
-  .nav button .ic{width:20px;height:20px;-webkit-mask-size:20px 20px;mask-size:20px 20px}
+  .nav button .ic{width:22px;height:22px}
 }
 
 /* ---------- ramadan tab hero ---------- */
@@ -844,17 +844,18 @@ html.rlight .ramHero{background:rgba(255,253,247,.9);border-color:rgba(120,90,40
 
 /* --- أذكار (حصن المسلم) --- */
 .adhSearchWrap{margin:10px 0 12px}
-.adhSearchWrap input{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:14px;border:1px solid #e3d6c3;background:#fffdf8;font-family:inherit;font-size:.95rem;color:#3a2f26}
-.adhSearchWrap input:focus{outline:none;border-color:#c9a24a;box-shadow:0 0 0 3px rgba(201,162,74,.15)}
+.adhSearchWrap input{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:14px;border:1px solid rgba(243,209,154,.18);background:rgba(255,255,255,.05);font-family:inherit;font-size:.95rem;color:var(--ink)}
+.adhSearchWrap input::placeholder{color:var(--mut);opacity:.85}
+.adhSearchWrap input:focus{outline:none;border-color:rgba(243,209,154,.5);box-shadow:0 0 0 3px rgba(243,209,154,.12)}
 .adhCats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media (max-width:360px){.adhCats{grid-template-columns:1fr}}
-.adhCat{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 12px;border-radius:16px;border:1px solid #eadfcb;background:linear-gradient(180deg,#fffdf8,#fbf6ea);font-family:inherit;text-align:right;cursor:pointer}
-.adhCat .nm{font-size:.92rem;font-weight:600;color:#3a2f26;line-height:1.35}
-.adhCat .ct{font-size:.75rem;color:#8d7a5f}
+.adhCat{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:13px 13px;border-radius:16px;border:1px solid rgba(243,209,154,.16);background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.03));font-family:inherit;text-align:right;cursor:pointer;transition:border-color .16s,transform .12s}
+.adhCat .nm{font-size:.92rem;font-weight:600;color:var(--ink);line-height:1.35}
+.adhCat .ct{font-size:.75rem;color:var(--gold2)}
 .adhCat:active{transform:scale(.985)}
 .adhBack{margin:2px 0 8px}
-.adhCatTitle{font-size:1.02rem;font-weight:700;color:#2f6b4f;margin:2px 0 8px}
-.adhChap{font-size:.82rem;font-weight:600;color:#8d7a5f;margin:14px 0 6px;border-right:3px solid #c9a24a;padding-right:8px}
+.adhCatTitle{font-size:1.02rem;font-weight:700;color:var(--gold);margin:2px 0 8px}
+.adhChap{font-size:.82rem;font-weight:600;color:var(--mut);margin:14px 0 6px;border-right:3px solid rgba(243,209,154,.55);padding-right:8px}
 
 /* --- مسبحة: الذكر المختار --- */
 .tsDhikr{background:linear-gradient(180deg,rgba(227,192,137,.10),rgba(227,192,137,.02));border:1px solid var(--line);border-radius:15px;padding:12px 14px;margin-bottom:10px;text-align:center}
@@ -886,7 +887,7 @@ html.rlight .ramHero{background:rgba(255,253,247,.9);border-color:rgba(120,90,40
 /* ==================== design pass v55 ==================== */
 /* --- one icon set --- */
 .moreRow span{flex:1}
-.moreRow .ic{width:19px;height:19px;flex:0 0 auto;fill:none;stroke:var(--gold2);stroke-width:1.7;
+.moreRow .ic{width:22px;height:22px;flex:0 0 auto;fill:none;stroke:var(--gold2);stroke-width:1.7;
   stroke-linecap:round;stroke-linejoin:round;opacity:.9}
 .moreRow .chev{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:var(--mut);stroke-width:1.7;
   stroke-linecap:round;stroke-linejoin:round;opacity:.65}
@@ -926,6 +927,17 @@ html.rlight .rdBar .rdStep{color:#7b6a52}
 .heroTop{display:flex;align-items:center;justify-content:center;margin:2px 0 12px}
 .khatam{width:34px;height:34px;color:rgba(243,209,154,.52);
   filter:drop-shadow(0 4px 14px rgba(243,209,154,.18))}
+
+/* --- الأذكار في وضع النهار: ورق كريمي زي القارئ --- */
+html.rlight .adhSearchWrap input{background:#fffdf8;border-color:#e3d6c3;color:#3a2f26}
+html.rlight .adhSearchWrap input::placeholder{color:#8d7a5f}
+html.rlight .adhCat{background:linear-gradient(180deg,#fffdf8,#fbf6ea);border-color:#eadfcb}
+html.rlight .adhCat .nm{color:#3a2f26}
+html.rlight .adhCat .ct{color:#8d7a5f}
+html.rlight .adhCatTitle{color:#2f6b4f}
+html.rlight .adhChap{color:#8d7a5f;border-right-color:#c9a24a}
+html.rlight .adh p{color:#2a2118}
+html.rlight .adh .goal{color:#7b6a52}
 </style>
 </head>
 <body>
@@ -4107,7 +4119,7 @@ function swipeInit(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 55;
+var APP_VER = 56;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
