@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070d16">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="رمضان ١٤٤٨">
 <title>رمضان ١٤٤٨ — صفحة العيلة</title>
 <style>
 :root{
@@ -738,6 +746,12 @@ footer .sep{color:var(--gold2);opacity:.5;margin:0 6px}
         <button type="button" class="moreRow" data-go="aware"><span>سنن وأشياء تعرفها</span><b>‹</b></button>
         <button type="button" class="moreRow" data-go="kids"><span>حكايات الصحابة</span><b>‹</b></button>
       </div>
+    </section>
+
+    <section class="card" id="installCard" style="display:none">
+      <div class="chead" style="margin-bottom:10px"><h2><span class="dot"></span>تثبيت التطبيق</h2></div>
+      <p class="hint" id="installNote" style="margin:0">تقدر تثبّتي الصفحة على الشاشة الرئيسية وتفتح زي أي تطبيق، وتشتغل من غير نت.</p>
+      <button class="notifBtn" id="installBtn" type="button">ثبّتي على الشاشة الرئيسية</button>
     </section>
   </section>
 
@@ -2435,6 +2449,44 @@ function pushNotification(title, body){
   } catch(e){}
 }
 
+/* ---------- PWA: تثبيت + أوفلاين ---------- */
+var deferredInstall = null;
+function setupPWA(){
+  if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("./sw.js").catch(function(){});
+    });
+  }
+  var card = $("installCard"), btn = $("installBtn"), note = $("installNote");
+  if(!card || !btn) return;
+  var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  if(standalone) return;
+  var ua = navigator.userAgent || "";
+  var iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if(iOS){
+    card.style.display = "block";
+    note.textContent = "على الآيفون: من زرار المشاركة اللي فوق ← «إضافة إلى الشاشة الرئيسية». بعدها هتفتح زي أي تطبيق.";
+    btn.style.display = "none";
+  }
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferredInstall = e;
+    card.style.display = "block";
+    btn.style.display = "";
+  });
+  btn.addEventListener("click", function(){
+    if(!deferredInstall){ toast("التثبيت مش متاح دلوقتي — من قائمة المتصفح اختاري «تثبيت التطبيق»"); return; }
+    deferredInstall.prompt();
+    deferredInstall.userChoice.then(function(){
+      deferredInstall = null; card.style.display = "none";
+    }).catch(function(){});
+  });
+  window.addEventListener("appinstalled", function(){
+    card.style.display = "none";
+    toast("اتثبّتت على الشاشة الرئيسية ✓");
+  });
+}
+
 /* ---------- init ---------- */
 function init(){
   var sel = $("city");
@@ -2523,6 +2575,9 @@ function init(){
   document.querySelectorAll("[data-go]").forEach(function(b){
     b.addEventListener("click", function(){ showPage(b.getAttribute("data-go")); });
   });
+  var qp = "";
+  try { qp = new URLSearchParams(location.search).get("p") || ""; } catch(e){}
+  if(qp){ showPage(qp); }
   $("qOpen").addEventListener("click", openReader);
   $("qResume").addEventListener("click", function(){
     openReader();
@@ -2593,6 +2648,7 @@ function init(){
     }
   });
   renderQuranCard();
+  setupPWA();
   setInterval(function(){ renderHeader(); renderIftar(); markNext(); checkAdhan(); }, 1000);
   $("bannerClose").addEventListener("click", function(){ $("banner").classList.remove("on"); });
 
