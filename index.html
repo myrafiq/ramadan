@@ -232,9 +232,9 @@ select{
 .pageHead{text-align:center;padding:12px 0 18px}
 .pageHead h1{font-size:21px;margin:0;font-weight:600;color:var(--ink);letter-spacing:.01em}
 .pageHead p{margin:5px 0 0;font-size:12.5px;color:var(--mut)}
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:12;display:flex;background:rgba(8,15,24,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
-.nav button{flex:1;background:none;border:0;color:var(--mut);font-family:inherit;font-size:12px;padding:6px 0 4px;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;transition:.15s}
-.nav button .ic{width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;opacity:.5;display:block}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:12;display:flex;background:rgba(8,15,24,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:7px 6px calc(7px + env(safe-area-inset-bottom));gap:2px}
+.nav button{flex:1 1 0;min-width:0;background:none;border:0;color:var(--mut);font-family:inherit;font-size:10.8px;letter-spacing:-.2px;white-space:nowrap;padding:6px 1px 4px;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:.15s}
+.nav button .ic{width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;opacity:.5;display:block}
 .nav button.on{color:var(--gold)}
 .nav button.on .ic{opacity:1;background:radial-gradient(circle at 50% 45%,var(--gold) 0%,rgba(227,192,137,.25) 60%,transparent 72%);border-color:var(--gold)}
 .suhoor{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
@@ -874,6 +874,9 @@ html.rlight .ramHero{background:rgba(255,253,247,.9);border-color:rgba(120,90,40
 .tsSeq{margin:0 0 10px;text-align:center}
 .tsSeq button{font-family:inherit;font-size:.74rem;padding:5px 10px;border-radius:999px;border:1px dashed var(--line);background:none;color:var(--mut);cursor:pointer}
 .tsSeq button.on{color:var(--gold);border-color:rgba(227,192,137,.5)}
+/* ---------- 6th tab: الخلفاء (explicit icons, not nth-child) ---------- */
+.nav button[data-page="khulafa"] .ic{-webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%2212%22%20cy=%227.4%22%20r=%223.3%22/%3E%3Cpath%20d=%22M4.9%2020.4c0-3.8%203.2-6.3%207.1-6.3s7.1%202.5%207.1%206.3%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%2212%22%20cy=%227.4%22%20r=%223.3%22/%3E%3Cpath%20d=%22M4.9%2020.4c0-3.8%203.2-6.3%207.1-6.3s7.1%202.5%207.1%206.3%22/%3E%3C/svg%3E")}
+.nav button[data-page="more"] .ic{-webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Crect%20x=%224%22%20y=%224%22%20width=%226.6%22%20height=%226.6%22%20rx=%221.7%22/%3E%3Crect%20x=%2213.4%22%20y=%224%22%20width=%226.6%22%20height=%226.6%22%20rx=%221.7%22/%3E%3Crect%20x=%224%22%20y=%2213.4%22%20width=%226.6%22%20height=%226.6%22%20rx=%221.7%22/%3E%3Crect%20x=%2213.4%22%20y=%2213.4%22%20width=%226.6%22%20height=%226.6%22%20rx=%221.7%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Crect%20x=%224%22%20y=%224%22%20width=%226.6%22%20height=%226.6%22%20rx=%221.7%22/%3E%3Crect%20x=%2213.4%22%20y=%224%22%20width=%226.6%22%20height=%226.6%22%20rx=%221.7%22/%3E%3Crect%20x=%224%22%20y=%2213.4%22%20width=%226.6%22%20height=%226.6%22%20rx=%221.7%22/%3E%3Crect%20x=%2213.4%22%20y=%2213.4%22%20width=%226.6%22%20height=%226.6%22%20rx=%221.7%22/%3E%3C/svg%3E")}
 </style>
 </head>
 <body>
@@ -1541,6 +1544,17 @@ html.rlight .ramHero{background:rgba(255,253,247,.9);border-color:rgba(120,90,40
     <p class="hint">كل حكاية مختصرة ومصدرها مكتوب تحتها. زر «اسمع» بيستخدم صوت الموبايل، فلو مفيش صوت عربي متاح هيقولك.</p>
   </section>
 
+  <section class="page" id="page-khulafa">
+    <div class="pageHead">
+      <h1>الخلفاء</h1>
+      <p>أبو بكر وعمر وعثمان وعلي والحسن — بالتواريخ والمصادر</p>
+    </div>
+    <section class="card">
+      <div class="moreList" id="khuList"></div>
+    </section>
+    <p class="hint">كل مدخل فيه: تولّى الخلافة في، ومدة خلافته، وأهم ما عمله فيها، وكيف انتهت، وأعلام تُوفّوا في عهده. والتواريخ المختلف فيها مكتوبة كخلاف مش كرقم واحد.</p>
+  </section>
+
   <section class="page" id="page-more">
     <div class="pageHead">
       <h1>المزيد</h1>
@@ -1838,6 +1852,7 @@ html.rlight .ramHero{background:rgba(255,253,247,.9);border-color:rgba(120,90,40
   <button type="button" data-page="salah"><i class="ic"></i>الصلاة</button>
   <button type="button" data-page="quran"><i class="ic"></i>القرآن</button>
   <button type="button" data-page="ramadan"><i class="ic"></i>رمضان</button>
+  <button type="button" data-page="khulafa"><i class="ic"></i>الخلفاء</button>
   <button type="button" data-page="more"><i class="ic"></i>المزيد</button>
 </nav>
 
@@ -3327,6 +3342,9 @@ function stGroups(){
   if(stMode === "ghaz"){
     if(typeof GHAZ !== "undefined") g.push(["غزوات النبي ﷺ", GHAZ]);
     if(typeof FUTUH !== "undefined") g.push(["الفتوحات الإسلامية", FUTUH]);
+    return g.filter(function(x){ return x[1] && x[1].length; });
+  }
+  if(stMode === "khu"){
     if(typeof KHU !== "undefined") g.push(["الخلفاء بعد النبي ﷺ", KHU]);
     return g.filter(function(x){ return x[1] && x[1].length; });
   }
@@ -3355,8 +3373,8 @@ function renderStList(){
   stView = "list";
   var g = stGroups(), total = 0;
   g.forEach(function(x){ total += x[1].length; });
-  $("stTitle").textContent = (stMode === "ghaz") ? "الغزوات والفتوحات" : "قصص";
-  $("stSub").textContent = arNum(total) + ((stMode === "ghaz") ? " مدخل" : " قصة");
+  $("stTitle").textContent = (stMode === "ghaz") ? "الغزوات والفتوحات" : ((stMode === "khu") ? "الخلفاء" : "قصص");
+  $("stSub").textContent = arNum(total) + ((stMode === "ghaz" || stMode === "khu") ? " مدخل" : " قصة");
   var body = $("stBody");
   body.innerHTML = "";
   body.scrollTop = 0;
@@ -3878,7 +3896,7 @@ function applyReading(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 42;
+var APP_VER = 44;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -3969,6 +3987,27 @@ function renderTodayBar(){
 }
 
 /* ---------- pages / tabs ---------- */
+function renderKhuList(){
+  var box = document.getElementById("khuList");
+  if(!box || typeof KHU === "undefined") return;
+  box.innerHTML = "";
+  KHU.forEach(function(e, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "moreRow";
+    var s = document.createElement("span");
+    s.textContent = e.t;
+    var c = document.createElement("b");
+    c.textContent = "\u2039";
+    b.appendChild(s); b.appendChild(c);
+    b.addEventListener("click", function(){
+      stMode = "khu";
+      stOpen();
+      renderStStory(0, i);
+    });
+    box.appendChild(b);
+  });
+}
 function showPage(name){
   showPageNow(name);
   if(SUBPAGE[name]){
@@ -5887,6 +5926,7 @@ function init(){
   });
   $("storiesRow").addEventListener("click", stOpen);
   if($("ghazRow")) $("ghazRow").addEventListener("click", function(){ stMode = "ghaz"; stOpen(); });
+  renderKhuList();
   $("stBack").addEventListener("click", function(){
     if(navBack()) return;
     if(stView === "story") renderStList(); else stCloseNow();
