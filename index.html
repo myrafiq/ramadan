@@ -3008,7 +3008,10 @@ function renderAdhCatBox(box){
   back.type = "button";
   back.className = "ghost adhBack";
   back.textContent = "→ كل الأقسام";
-  back.addEventListener("click", function(){ adhCat = null; adhQ = ""; $("adhSearch").value = ""; renderAdh(); });
+  back.addEventListener("click", function(){
+    if(navBack()) return;
+    adhBackNow();
+  });
   box.appendChild(back);
   var h = document.createElement("h3");
   h.className = "adhCatTitle";
@@ -3058,6 +3061,12 @@ function openAdhCat(k){
   renderAdh();
   var el = $("adhBody");
   if(el && el.scrollIntoView){ try { el.scrollIntoView({behavior: "smooth", block: "start"}); } catch(e){ try { el.scrollIntoView(); } catch(e2){} } }
+  navPush("adhcat", function(){ adhBackNow(); });
+}
+function adhBackNow(){
+  adhCat = null; adhQ = "";
+  var s = $("adhSearch"); if(s) s.value = "";
+  renderAdh();
 }
 function renderAdh(){
   $("todayDhikr").textContent = DAILY_DHIKR[dayIndex() % DAILY_DHIKR.length];
@@ -3381,7 +3390,7 @@ function renderZakat(){
 }
 
 /* ---------- stories reader ---------- */
-var stView = "list";
+var stView = "list", stListScroll = 0, stDirect = false;
 var stMode = "stories";
 function stGroups(){
   var g = [];
@@ -3417,11 +3426,13 @@ function stGroups(){
 function stOpen(){
   $("stReader").classList.add("on");
   document.documentElement.style.overflow = "hidden";
+  stListScroll = 0;
   renderStList();
-  navPush("stories-list", stCloseNow);
+  if(!stDirect) navPush("stories-list", stCloseNow);
 }
 function stCloseNow(){
   stMode = "stories";
+  stDirect = false;
   $("stReader").classList.remove("on");
   document.documentElement.style.overflow = "";
 }
@@ -3459,10 +3470,12 @@ function renderStList(){
     });
   });
   body.appendChild(wrap);
+  body.scrollTop = stListScroll || 0;
 }
 function renderStStory(gi, i){
   var grp = stGroups()[gi], st = grp && grp[1][i];
   if(!st) return;
+  if(stView === "list" && $("stBody")) stListScroll = $("stBody").scrollTop || 0;
   stView = "story";
   $("stTitle").textContent = st.t;
   $("stSub").textContent = grp[0];
@@ -3514,11 +3527,18 @@ function renderStStory(gi, i){
   
   body.appendChild(card);
   body.scrollTop = 0;
-  navPush("stories-story", function(){ renderStList(); });
+  var backTo = stDirect ? stCloseNow : function(){ renderStList(); };
+  stDirect = false;
+  navPush("stories-story", backTo);
 }
 
 /* ---------- navigation / history (back button) ---------- */
 var navStack = [], navBusy = false;
+var pageScroll = {};
+function curPageName(){
+  var p = document.querySelector(".page.on");
+  return p ? p.id.replace("page-", "") : "home";
+}
 var SUBPAGE = {zakat: "more", names: "more", mem: "more", wudu: "more", aware: "more", kids: "more", khatma: "ramadan", pillars: "more", know: "more", batil: "more", score: "more", imsakiya: "ramadan"};
 
 function navPush(name, closeFn){
@@ -3551,6 +3571,13 @@ window.addEventListener("popstate", function(ev){
   var st = ev.state;
   var d = (st && typeof st.d === "number") ? st.d : 0;
   navBusy = false;
+  if(d > navStack.length){
+    /* مدخل قدام مالوش نسخة عندنا — نرجع للرئيسية بحالة نضيفة */
+    navStack.length = 0;
+    showPageNow("home");
+    try { history.replaceState({d: 0, t: "home"}, ""); } catch(e){}
+    return;
+  }
   navPopTo(d);
 });
 
@@ -3948,7 +3975,7 @@ function applyReading(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 51;
+var APP_VER = 52;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -4061,6 +4088,7 @@ function renderSahList(){
     b.appendChild(s); b.appendChild(c);
     b.addEventListener("click", function(){
       stMode = "sah";
+      stDirect = true;
       stOpen();
       var gi = 0, idx = i;
       for(var k=0;k<groups.length;k++){
@@ -4095,6 +4123,7 @@ function renderSiraList(){
     b.appendChild(s); b.appendChild(c);
     b.addEventListener("click", function(){
       stMode = "sira";
+      stDirect = true;
       stOpen();
       var gi = 0, idx = i;
       for(var k=0;k<groups.length;k++){
@@ -4121,6 +4150,7 @@ function renderKhuList(){
     b.appendChild(s); b.appendChild(c);
     b.addEventListener("click", function(){
       stMode = "khu";
+      stDirect = true;
       stOpen();
       renderStStory(0, i);
     });
@@ -4128,14 +4158,14 @@ function renderKhuList(){
   });
 }
 function showPage(name){
+  var prev = curPageName();
+  if(prev === name){ showPageNow(name); return; }
   showPageNow(name);
-  if(SUBPAGE[name]){
-    navPush("page-" + name, function(){ showPageNow(SUBPAGE[name]); });
-  } else {
-    navResetTab(name);
-  }
+  navPush("page-" + name, function(){ showPageNow(prev, true); });
 }
-function showPageNow(name){
+function showPageNow(name, keepScroll){
+  var prev = curPageName();
+  if(prev && prev !== name) pageScroll[prev] = window.pageYOffset || document.documentElement.scrollTop || 0;
   var pages = document.querySelectorAll(".page");
   for(var i=0;i<pages.length;i++){
     pages[i].classList.toggle("on", pages[i].id === "page-" + name);
@@ -4145,7 +4175,12 @@ function showPageNow(name){
   for(var j=0;j<btns.length;j++){
     btns[j].classList.toggle("on", btns[j].getAttribute("data-page") === navName);
   }
-  window.scrollTo(0, 0);
+  var py = 0;
+  if(keepScroll) py = pageScroll[name] || 0; else pageScroll[name] = 0;
+  window.scrollTo(0, py);
+  if(keepScroll && window.requestAnimationFrame){
+    window.requestAnimationFrame(function(){ window.scrollTo(0, py); });
+  }
   if(name === "quran"){ renderKhatma(); renderHifz(); renderAdh(); renderQuranCard(); }
   if(name === "kids"){ renderStories(); renderJuz(); renderQuiz(false); renderKidsAdh(); }
   if(name === "names"){ renderNames(); }
@@ -4189,13 +4224,14 @@ function renderFast(){
 }
 
 /* ---------- quran reader ---------- */
-var readerView = "list";
+var readerView = "list", qListScroll = 0, qDirect = false;
 function arNum(n){ return String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
 function openReader(){
   $("reader").classList.add("on");
   document.documentElement.style.overflow = "hidden";
+  qListScroll = 0;
   renderSurahList();
-  navPush("quran-list", closeReaderNow);
+  if(!qDirect) navPush("quran-list", closeReaderNow);
 }
 function closeReaderNow(){
   $("reader").classList.remove("on");
@@ -4232,8 +4268,11 @@ function renderSurahList(){
     list.appendChild(b);
   }
   body.appendChild(list);
+  body.scrollTop = qListScroll || 0;
 }
 function renderSurah(n){
+  var wasSameSurah = (readerView === "surah" && readerSurah === n);
+  if(readerView === "list" && $("readerBody")) qListScroll = $("readerBody").scrollTop || 0;
   readerView = "surah";
   var rb = $("recBar");
   if(rb) rb.style.display = "flex";
@@ -4296,7 +4335,10 @@ function renderSurah(n){
   renderQuranCard();
   updateListenBtn();
   if(audioSurah === n && audioActive) markAyah(audioAyah, false);
-  navPush("quran-surah", function(){ renderSurahList(); });
+  if(wasSameSurah){ qDirect = false; return; }
+  var qBackTo = qDirect ? closeReaderNow : function(){ renderSurahList(); };
+  qDirect = false;
+  navPush("quran-surah", qBackTo);
 }
 function renderQuranCard(){
   var last = (S.quran && S.quran.s) ? S.quran.s : 0;
@@ -4836,8 +4878,9 @@ function mpOpenPlayer(){
   if(!r.classList.contains("on")){
     r.classList.add("on");
     document.documentElement.style.overflow = "hidden";
+    qDirect = true;
     renderSurahList();
-    navPush("quran-list", closeReaderNow);
+    if(!qDirect) navPush("quran-list", closeReaderNow);
   }
   renderSurah(audioSurah);
   markAyah(audioAyah, true);
@@ -5999,7 +6042,7 @@ function init(){
       var cur = document.querySelector(".page.on");
       var curName = cur ? cur.id.replace("page-", "") : "home";
       if(curName === "more") return;
-      navPush("page-more", function(){ showPageNow(curName); });
+      navPush("page-more", function(){ showPageNow(curName, true); });
       showPageNow("more");
     });
   }
@@ -6048,8 +6091,9 @@ function init(){
   });
   $("qOpen").addEventListener("click", openReader);
   $("qResume").addEventListener("click", function(){
+    qDirect = true;
     openReader();
-    if(S.quran && S.quran.s) renderSurah(S.quran.s);
+    if(S.quran && S.quran.s){ renderSurah(S.quran.s); } else { qDirect = false; }
   });
   $("readerBack").addEventListener("click", function(){
     if(navBack()) return;
