@@ -11,8 +11,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="الصاحب">
-<title>الصاحب — صفحة العيلة</title>
+<meta name="apple-mobile-web-app-title" content="رفيق">
+<title>رفيق — صفحة العيلة</title>
 <style>
 :root{
   --bg:#070a1f; --bg2:#140d2b;
@@ -923,7 +923,7 @@ html.rlight .ramHero{background:rgba(255,253,247,.9);border-color:rgba(120,90,40
           <circle cx="20" cy="26" r="2.9" fill="url(#lg2)" opacity=".9"/>
         </svg>
       </div>
-      <p class="kicker" id="kicker">الصاحب</p>
+      <p class="kicker" id="kicker">رفيق</p>
       <h1 id="headline">باقي <span class="big" id="daysLeft">56</span> يوم</h1>
       <p class="sub" id="subline">الاثنين 8 فبراير 2027 — والموعد الرسمي بعد استطلاع الهلال</p>
       <div class="nums" id="nums">
@@ -1654,7 +1654,7 @@ html.rlight .ramHero{background:rgba(255,253,247,.9);border-color:rgba(120,90,40
 
     <h3 class="stHead"><span>عن التطبيق</span></h3>
     <section class="card aboutCard">
-      <p class="aboutLine">الصاحب — صفحة العيلة</p>
+      <p class="aboutLine">رفيق — صفحة العيلة</p>
       <p class="aboutLine"><span>الإصدار </span><b id="appVer">—</b></p>
       <p class="aboutBy">من إنشاء أحمد مجدي الشيمي</p>
       <button class="notifBtn" id="shareBtn" type="button">شارك التطبيق</button>
@@ -3590,14 +3590,14 @@ function applyReading(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 24;
+var APP_VER = 25;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
   if(v) v.textContent = arNum(APP_VER);
 }
 function shareApp(){
-  var data = {title: "الصاحب — صفحة العيلة", text: "الصاحب: المواقيت والقرآن والأذكار والقصص", url: APP_URL};
+  var data = {title: "رفيق — صفحة العيلة", text: "رفيق: المواقيت والقرآن والأذكار والقصص", url: APP_URL};
   if(navigator.share){
     navigator.share(data).catch(function(){});
     return;
