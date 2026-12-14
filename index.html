@@ -857,6 +857,17 @@ html.rlight .ramHero{background:rgba(255,253,247,.9);border-color:rgba(120,90,40
 .adhBack{margin:2px 0 8px}
 .adhCatTitle{font-size:1.02rem;font-weight:700;color:#2f6b4f;margin:2px 0 8px}
 .adhChap{font-size:.82rem;font-weight:600;color:#8d7a5f;margin:14px 0 6px;border-right:3px solid #c9a24a;padding-right:8px}
+
+/* --- مسبحة: الذكر المختار --- */
+.tsDhikr{background:linear-gradient(180deg,rgba(227,192,137,.10),rgba(227,192,137,.02));border:1px solid var(--line);border-radius:15px;padding:12px 14px;margin-bottom:10px;text-align:center}
+.tsDhikr .txt{margin:0;font-size:1.2rem;line-height:1.9;font-weight:600;color:var(--ink)}
+.tsDhikr .ref{margin:6px 0 0;font-size:.72rem;color:var(--mut);line-height:1.65}
+.tsPick{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}
+.tsPick button{font-family:inherit;font-size:.8rem;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--mut);cursor:pointer;transition:.15s}
+.tsPick button.on{background:var(--goldsoft);color:var(--gold);border-color:rgba(227,192,137,.4);font-weight:600}
+.tsSeq{margin:0 0 10px;text-align:center}
+.tsSeq button{font-family:inherit;font-size:.74rem;padding:5px 10px;border-radius:999px;border:1px dashed var(--line);background:none;color:var(--mut);cursor:pointer}
+.tsSeq button.on{color:var(--gold);border-color:rgba(227,192,137,.5)}
 </style>
 </head>
 <body>
@@ -987,6 +998,20 @@ html.rlight .ramHero{background:rgba(255,253,247,.9);border-color:rgba(120,90,40
           <button type="button" data-t="33">33</button>
           <button type="button" data-t="100">100</button>
         </div>
+      </div>
+      <div class="tsDhikr">
+        <p class="txt" id="tsDhikr">سُبْحَانَ الله</p>
+        <p class="ref" id="tsDhikrRef"></p>
+      </div>
+      <div class="tsPick" id="tsPick">
+        <button type="button" data-d="0" class="on">سُبْحَانَ الله</button>
+        <button type="button" data-d="1">الْحَمْدُ لِلَّه</button>
+        <button type="button" data-d="2">اللهُ أَكْبَر</button>
+        <button type="button" data-d="3">لَا إِلَهَ إِلَّا الله</button>
+        <button type="button" data-d="4">أَسْتَغْفِرُ الله</button>
+      </div>
+      <div class="tsSeq" id="tsSeqWrap">
+        <button type="button" id="tsSeq">تسلسل ٣٣ ← ٣٣ ← ٣٤</button>
       </div>
       <button class="tsBtn" id="tsBtn" type="button" aria-label="عدّ التسبيح">
         <span class="tsNum" id="tsNum">0</span>
@@ -3565,7 +3590,7 @@ function applyReading(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 21;
+var APP_VER = 22;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -4964,7 +4989,20 @@ function renderHdList(){
 
 /* ---------- tasbih ---------- */
 var tsArm = 0;
-function tasbih(){ S.tasbih = S.tasbih || {count: 0, target: 33}; return S.tasbih; }
+var TS_DHIKR = [
+  {t:"سُبْحَانَ الله", s:"«كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن» — البخاري ٦٤٠٦، مسلم ٢٦٩٤"},
+  {t:"الْحَمْدُ لِلَّه", s:"«الطُّهور شطر الإيمان، والحمد لله تملأ الميزان» — مسلم ٢٢٣"},
+  {t:"اللهُ أَكْبَر", s:"«سبحان الله والحمد لله ولا إله إلا الله والله أكبر أحبُّ إليَّ مما طلعت عليه الشمس» — مسلم ٢٦٩٥"},
+  {t:"لَا إِلَهَ إِلَّا الله", s:"«سبحان الله والحمد لله ولا إله إلا الله والله أكبر أحبُّ إليَّ مما طلعت عليه الشمس» — مسلم ٢٦٩٥"},
+  {t:"أَسْتَغْفِرُ الله", s:"«والله إني لأستغفر الله وأتوب إليه في اليوم أكثر من سبعين مرة» — البخاري ٦٣٠٧"}
+];
+function tasbih(){
+  S.tasbih = S.tasbih || {count: 0, target: 33};
+  var t = S.tasbih;
+  if(typeof t.d !== "number" || t.d < 0 || t.d >= TS_DHIKR.length) t.d = 0;
+  if(typeof t.seq !== "boolean") t.seq = true;
+  return t;
+}
 function renderTasbih(){
   var t = tasbih();
   $("tsNum").textContent = t.count;
@@ -4973,6 +5011,16 @@ function renderTasbih(){
   for(var i=0;i<btns.length;i++){
     btns[i].classList.toggle("on", Number(btns[i].getAttribute("data-t")) === t.target);
   }
+  $("tsDhikr").textContent = TS_DHIKR[t.d].t;
+  $("tsDhikrRef").textContent = TS_DHIKR[t.d].s;
+  var picks = document.querySelectorAll("#tsPick button");
+  for(var j=0;j<picks.length;j++){
+    picks[j].classList.toggle("on", Number(picks[j].getAttribute("data-d")) === t.d);
+  }
+  var seqWrap = $("tsSeqWrap");
+  if(seqWrap) seqWrap.style.display = (t.target === 33) ? "" : "none";
+  var seqBtn = $("tsSeq");
+  if(seqBtn) seqBtn.classList.toggle("on", !!t.seq);
   $("tsHint").textContent = (t.count >= t.target && t.target > 0)
     ? "خلصتي " + t.target + " — ربنا يتقبل. تقدري تصفري وتكملي."
     : "دوسي في أي حتة في الدايرة وهيعدّ لوحده.";
@@ -5668,12 +5716,30 @@ function init(){
   $("tsBtn").addEventListener("click", function(){
     var t = tasbih();
     t.count++;
-    persist();
-    if(t.count === t.target){
+    var reached = (t.count === t.target);
+    if(reached){
       toast("تمّ " + t.target + " — ربنا يتقبل");
       try { if(navigator.vibrate) navigator.vibrate([60, 50, 60]); } catch(e){}
+      if(t.seq && t.target === 33 && t.d < 2){
+        t.d++;
+        t.count = 0;
+        t.target = (t.d === 2) ? 34 : 33;
+        toast("وبعدين: " + TS_DHIKR[t.d].t);
+      }
     }
+    persist();
     renderTasbih();
+  });
+  document.querySelectorAll("#tsPick button").forEach(function(b){
+    b.addEventListener("click", function(){
+      tasbih().d = Number(b.getAttribute("data-d"));
+      persist(); renderTasbih();
+    });
+  });
+  if($("tsSeq")) $("tsSeq").addEventListener("click", function(){
+    var t = tasbih();
+    t.seq = !t.seq;
+    persist(); renderTasbih();
   });
   document.querySelectorAll("#tsChips button").forEach(function(b){
     b.addEventListener("click", function(){
