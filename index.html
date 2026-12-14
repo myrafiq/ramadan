@@ -737,6 +737,86 @@ html.rlight .sheetBody p{color:#2a2118}
 .qRes.no b{color:var(--gold)}
 .qRes p{margin:0 0 12px}
 .qRes .subBtn{width:100%}
+
+/* ---------- mini player ---------- */
+.miniPlayer{
+  position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));
+  z-index:58;display:flex;align-items:center;gap:5px;
+  padding:7px 8px;border-radius:18px;
+  background:rgba(10,13,30,.93);
+  backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);
+  border:1px solid rgba(243,209,154,.2);
+  box-shadow:0 14px 30px -16px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.miniPlayer[hidden]{display:none}
+body.mpOn{padding-bottom:186px}
+.mpMain{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;text-align:right;background:none;border:0;color:var(--ink);font-family:inherit;padding:3px 6px;cursor:pointer}
+.mpName{font-size:13.5px;font-weight:600;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpSub{font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpBtn{width:38px;height:38px;min-height:38px;flex:0 0 auto;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(243,209,154,.18);background:rgba(255,255,255,.06);color:var(--gold2);font-family:inherit;font-size:15px;line-height:1;cursor:pointer}
+.mpBtn:active{background:rgba(255,255,255,.13)}
+.mpClose{color:var(--mut);font-size:14px}
+.mpBtn.loading{opacity:.6}
+html.rlight .miniPlayer{background:rgba(255,253,247,.96);border-color:rgba(120,90,40,.2)}
+html.rlight .mpBtn{background:#fffdf7;border-color:rgba(120,90,40,.18);color:#6b4f1e}
+html.rlight .mpName{color:#8a5a1e}
+html.rlight .mpSub{color:#7b6a52}
+
+/* ---------- آية وحديث اليوم ---------- */
+.ayahText{font-family:"Amiri",serif;font-size:20px;line-height:2.1;margin:6px 0 0;color:var(--ink)}
+html.rlight .ayahText{color:#241b12}
+
+/* ---------- إمساكية رمضان ---------- */
+.imsList{display:flex;flex-direction:column;gap:8px;margin:12px 0 0}
+.imsRow{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 12px}
+.imsRow .d{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border-radius:11px;
+  background:rgba(243,209,154,.12);border:1px solid rgba(243,209,154,.22);color:var(--gold);font-weight:700;font-size:13px}
+.imsRow .h{font-size:12px;color:var(--mut);line-height:1.5}
+.imsRow .h b{display:block;color:var(--ink);font-size:13px;font-weight:600}
+.imsRow .t{font-size:12.5px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.imsRow .t em{font-style:normal;display:block;font-size:10px;color:var(--mut);margin-bottom:1px}
+.imsRow .t.if b{color:var(--gold)}
+.imsRow.today{border-color:rgba(243,209,154,.5);background:rgba(243,209,154,.1)}
+html.rlight .imsRow{background:rgba(255,253,247,.9);border-color:rgba(120,90,40,.16)}
+html.rlight .imsRow .h b{color:#241b12}
+html.rlight .imsRow .t{color:#3a2f22}
+
+/* ---------- وضع أطفال ---------- */
+.kidTiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.kidTiles[hidden]{display:none}
+.kidTile{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:16px 14px;min-height:88px;
+  border-radius:18px;border:1px solid rgba(243,209,154,.22);background:linear-gradient(160deg,rgba(243,209,154,.13),rgba(255,255,255,.03));
+  color:var(--ink);font-family:inherit;text-align:right;cursor:pointer}
+.kidTile b{font-size:18px;color:var(--gold)}
+.kidTile span{font-size:12px;color:var(--mut)}
+.kidTile:active{background:rgba(243,209,154,.2)}
+html.kids body{font-size:19px}
+html.kids .hint{font-size:14px;line-height:1.9}
+html.kids .card h2{font-size:19px}
+html.kids .moreRow{padding:19px 4px;font-size:17.5px;min-height:62px}
+html.kids .qOpt{font-size:16px;padding:16px 16px;min-height:58px}
+html.kids .qText{font-size:17px}
+html.kids .subBtn,html.kids .mainBtn,html.kids .ghost{font-size:16px;min-height:52px}
+html.kids .nav button{font-size:12.5px;min-height:56px}
+html.kids .pageHead h1{font-size:24px}
+html.kids .nameItem{font-size:15.5px}
+html.kids .times b{font-size:19px}
+
+/* ---------- مسابقة العيلة ---------- */
+.scList{display:flex;flex-direction:column;gap:8px}
+.scRow{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 12px}
+.scRow .rk{width:26px;height:26px;display:grid;place-items:center;border-radius:9px;font-size:12px;font-weight:700;
+  background:rgba(243,209,154,.12);border:1px solid rgba(243,209,154,.22);color:var(--gold);flex:0 0 auto}
+.scRow .nm{flex:1;font-size:14.5px;color:var(--ink)}
+.scRow .pt{font-size:14px;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+.scRow .rm{background:none;border:0;color:var(--mut);font-size:15px;cursor:pointer;padding:4px 6px}
+.scRow.me{border-color:rgba(243,209,154,.45)}
+.scRow.me .nm{color:var(--gold)}
+.scEmpty{font-size:13px;color:var(--mut);padding:6px 2px}
+html.rlight .scRow{background:rgba(255,253,247,.9);border-color:rgba(120,90,40,.16)}
+html.rlight .scRow .nm{color:#241b12}
 </style>
 </head>
 <body>
@@ -903,6 +983,12 @@ html.rlight .sheetBody p{color:#2a2118}
     </section>
     <section class="card">
       <div class="chead" style="margin-bottom:8px">
+        <h2><span class="dot"></span>آية النهاردة</h2>
+        <span class="hint" id="ayNum" style="margin:0"></span>
+      </div>
+      <p class="ayahText" id="ayText">—</p>
+      <p class="src" id="aySrc"></p>
+      <div class="chead" style="margin:16px 0 8px">
         <h2><span class="dot"></span>حديث النهاردة</h2>
         <span class="hint" id="hdNum" style="margin:0"></span>
       </div>
@@ -998,6 +1084,13 @@ html.rlight .sheetBody p{color:#2a2118}
         <div class="nameItem"><b>العشاء</b><span>ركعتان بعدها، وبعدها الوتر</span></div>
       </div>
       <p class="hint">المصدر: حديث أم حبيبة «من صلّى في يومٍ وليلة ثنتي عشرة ركعة تطوّعًا بُني له بيتٌ في الجنة» — رواه مسلم، وتفصيل الركعات عند الترمذي والنسائي. عدد ركعات الظهر مختلف فيه بين الروايات، فمكتوب اللفظين.</p>
+    </section>
+
+    <section class="card">
+      <div class="moreList">
+        <button type="button" class="moreRow" data-go="imsakiya"><span>إمساكية رمضان — الشهر كله</span><b>‹</b></button>
+      </div>
+      <p class="hint" style="margin:10px 0 0">السحور والإمساك والإفطار لكل يوم في رمضان، لمدينتك.</p>
     </section>
   </section>
 
@@ -1281,6 +1374,21 @@ html.rlight .sheetBody p{color:#2a2118}
       </p>
     </section>
 
+    <section class="card" id="sFitr">
+      <div class="chead" style="margin-bottom:10px">
+        <h2><span class="dot"></span>زكاة الفطر</h2>
+        <span class="hint" style="margin:0">حسبة</span>
+      </div>
+      <div class="fields">
+        <label class="fld"><span>المبلغ للفرد (ج.م)</span><input id="ftPer" type="number" inputmode="decimal" min="0" placeholder="اللي تعرفه"></label>
+        <label class="fld"><span>عدد الأفراد</span><input id="ftN" type="number" inputmode="numeric" min="1" placeholder="عدد أفراد البيت"></label>
+      </div>
+      <div id="ftOut"></div>
+      <p class="hint">التطبيق مش بيحسب سعر الزكاة بنفسه — إنت اللي بتكتب المبلغ اللي تعرفه في بلدك، والحسبة بعدها ضرب في عدد الأفراد.</p>
+      <p class="hint">عن مين؟ عن كل فرد في البيت: نفسه ومَن يعول، الصغير والكبير، الذكر والأنثى. المصدر: حديث ابن عمر رضي الله عنهما «فرض رسول الله ﷺ زكاة الفطر صاعًا من تمر أو صاعًا من شعير على العبد والحر والذكر والأنثى والصغير والكبير من المسلمين» — رواه البخاري (١٥٠٣) ومسلم (٩٨٤).</p>
+      <p class="hint">وقتها: تتطلّع قبل صلاة العيد، وكان الصحابة بيعطوها قبل الفطر بيوم أو يومين — رواه البخاري (١٥١١).</p>
+    </section>
+
     <section class="card">
       <div class="chead" style="margin-bottom:10px">
         <h2><span class="dot"></span>صدقة النهاردة</h2>
@@ -1346,10 +1454,17 @@ html.rlight .sheetBody p{color:#2a2118}
       <p>العبادة والتعلّم وإعدادات التطبيق</p>
     </div>
 
+    <div class="kidTiles" id="kidTiles" hidden>
+      <button type="button" class="kidTile" data-go="kids"><b>قصص</b><span>اقرا واسمع</span></button>
+      <button type="button" class="kidTile" data-go="know"><b>معرفة</b><span>معلومات واختبار</span></button>
+      <button type="button" class="kidTile" data-go="names"><b>أسماء الله</b><span>٩٩ اسم</span></button>
+      <button type="button" class="kidTile" data-go="wudu"><b>الوضوء</b><span>خطوة بخطوة</span></button>
+    </div>
+
     <h3 class="stHead"><span>العبادة</span></h3>
     <section class="card">
       <div class="moreList">
-        <button type="button" class="moreRow" data-go="zakat"><span>الزكاة والصدقة</span><b>‹</b></button>
+        <button type="button" class="moreRow" data-go="zakat" data-kid="hide"><span>الزكاة والصدقة</span><b>‹</b></button>
         <button type="button" class="moreRow" data-go="names"><span>أسماء الله الحسنى</span><b>‹</b></button>
         <button type="button" class="moreRow" data-go="wudu"><span>الوضوء خطوة بخطوة</span><b>‹</b></button>
         <button type="button" class="moreRow" data-go="aware"><span>سنن وأشياء تعرفها</span><b>‹</b></button>
@@ -1360,10 +1475,11 @@ html.rlight .sheetBody p{color:#2a2118}
     <section class="card">
       <div class="moreList">
         <button type="button" class="moreRow" id="storiesRow"><span>قصص — الأنبياء والقرآن والصحابة</span><b>‹</b></button>
-        <button type="button" class="moreRow" data-go="mem"><span>المحفّظ</span><b>‹</b></button>
+        <button type="button" class="moreRow" data-go="mem" data-kid="hide"><span>المحفّظ</span><b>‹</b></button>
         <button type="button" class="moreRow" data-go="know"><span>معرفة — بطاقات ومعلومات</span><b>‹</b></button>
         <button type="button" class="moreRow" data-go="pillars"><span>أركان الإسلام والإيمان والصلاة</span><b>‹</b></button>
         <button type="button" class="moreRow" data-go="batil"><span>مبطلات الصلاة والصيام</span><b>‹</b></button>
+        <button type="button" class="moreRow" data-go="score"><span>مسابقة العيلة — نقاط</span><b>‹</b></button>
         <button type="button" class="moreRow" data-go="kids"><span>جزء عمّ والاختبار</span><b>‹</b></button>
       </div>
     </section>
@@ -1424,6 +1540,22 @@ html.rlight .sheetBody p{color:#2a2118}
         <p class="hint" style="margin:0">بيتطبّق على المصحف والقصص والأحاديث والتفسير.</p>
       </div>
 
+      <div class="setRow setCol">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <b>وضع أطفال</b>
+          <button class="switch" id="kidToggle" type="button" role="switch" aria-checked="false" aria-label="وضع أطفال"><i></i></button>
+        </div>
+        <p class="hint">خط أكبر، زراير أسهل، وقوايم أقصر، وزرار «اسمع القصة» في القصص.</p>
+      </div>
+
+      <div class="setRow setCol">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <b>تذكير قيام الليل</b>
+          <button class="switch" id="qyToggle" type="button" role="switch" aria-checked="false" aria-label="تذكير قيام الليل"><i></i></button>
+        </div>
+        <p class="hint" id="qyNote">الثلث الأخير من الليل، محسوب من المغرب للفجر. بيظهر في لستة التنبيهات اللي فوق.</p>
+      </div>
+
       <div class="setRow setCol" id="installCard" style="display:none">
         <div>
           <b>تثبيت التطبيق</b>
@@ -1437,7 +1569,7 @@ html.rlight .sheetBody p{color:#2a2118}
     <section class="card aboutCard">
       <p class="aboutLine">رمضان ١٤٤٨ — صفحة العيلة</p>
       <p class="aboutLine"><span>الإصدار </span><b id="appVer">—</b></p>
-      <p class="aboutBy">من أحمد مجدي</p>
+      <p class="aboutBy">من إنشاء أحمد مجدي الشيمي</p>
       <button class="notifBtn" id="shareBtn" type="button">شارك التطبيق</button>
     </section>
   </section>
@@ -1548,11 +1680,63 @@ html.rlight .sheetBody p{color:#2a2118}
     </section>
   </section>
 
+  <section class="page" id="page-imsakiya">
+    <div class="pageHead">
+      <button class="backTo" type="button" data-go="salah">‹ الصلاة</button>
+      <h1>إمساكية رمضان</h1>
+      <p>السحور والإمساك والإفطار لكل يوم في الشهر</p>
+    </div>
+    <p class="hint" id="imsNote">بنجيب الإمساكية من Aladhan...</p>
+    <div class="imsList" id="imsList"></div>
+  </section>
+
+  <section class="page" id="page-score">
+    <div class="pageHead">
+      <button class="backTo" type="button" data-go="more">‹ المزيد</button>
+      <h1>مسابقة العيلة</h1>
+      <p>نقاط على الجهاز ده بس</p>
+    </div>
+
+    <p class="hint">النقاط محفوظة على الجهاز ده لوحده — مفيش حسابات ولا مزامنة بين الأجهزة، ولو اتمسحت بيانات المتصفح النقاط بتروح.</p>
+
+    <section class="card">
+      <div class="chead" style="margin-bottom:10px">
+        <h2><span class="dot"></span>الترتيب</h2>
+        <span class="hint" id="scTop" style="margin:0"></span>
+      </div>
+      <div class="scList" id="scList"></div>
+      <div class="fields" style="margin-top:12px">
+        <label class="fld" style="grid-column:1 / -1"><span>اسم جديد</span><input id="scName" type="text" placeholder="اكتب الاسم"></label>
+      </div>
+      <button class="subBtn" id="scAdd" type="button">ضيف الاسم</button>
+      <p class="hint">إجابة صح في الاختبار = نقطة، وكل مهمة تتعلم في اليوم = نقطة.</p>
+      <button class="ghost" id="scReset" type="button">صفّر كل النقاط</button>
+    </section>
+
+    <section class="card">
+      <div class="chead" style="margin-bottom:10px">
+        <h2><span class="dot"></span>مين بيلعب دلوقتي؟</h2>
+      </div>
+      <div class="chips" id="scWho"></div>
+      <p class="hint" id="scWhoNote">اختار الاسم اللي بيلعب، والنقاط بتتحسب له.</p>
+    </section>
+  </section>
+
   <footer>
     رمضان كريم — تقبّل الله منا ومنكم<br>
-    <span class="madeBy">من أحمد مجدي</span><br>
+    <span class="madeBy">من إنشاء أحمد مجدي الشيمي</span><br>
     <span class="sep">•</span> المواقيت من Aladhan <span class="sep">•</span> الأدعية والأذكار من الكتاب والسنة
   </footer>
+</div>
+
+<div class="miniPlayer" id="miniPlayer" hidden>
+  <button type="button" class="mpMain" id="mpOpen" aria-label="افتح السورة اللي بتتقرا">
+    <span class="mpName" id="mpName">—</span>
+    <span class="mpSub" id="mpSub">—</span>
+  </button>
+  <button type="button" class="mpBtn" id="mpPlay" aria-label="إيقاف مؤقت">❚❚</button>
+  <button type="button" class="mpBtn" id="mpNext" aria-label="الآية اللي بعدها">›</button>
+  <button type="button" class="mpBtn mpClose" id="mpClose" aria-label="اقفل التلاوة">✕</button>
 </div>
 
 <nav class="nav" id="nav">
@@ -2732,7 +2916,7 @@ function renderStStory(gi, i){
   var sp = document.createElement("button");
   sp.type = "button";
   sp.className = "subBtn speakBtn";
-  sp.textContent = "اسمع";
+  sp.textContent = "اسمع القصة";
   sp.addEventListener("click", function(){
     speakStory(st.t + ". " + st.p.join(" ") + (st.k ? " العبرة: " + st.k : ""), sp);
   });
@@ -2744,7 +2928,7 @@ function renderStStory(gi, i){
 
 /* ---------- navigation / history (back button) ---------- */
 var navStack = [], navBusy = false;
-var SUBPAGE = {zakat: "more", names: "more", mem: "more", wudu: "more", aware: "more", kids: "more", khatma: "quran", pillars: "more", know: "more", batil: "more"};
+var SUBPAGE = {zakat: "more", names: "more", mem: "more", wudu: "more", aware: "more", kids: "more", khatma: "quran", pillars: "more", know: "more", batil: "more", score: "more", imsakiya: "salah"};
 
 function navPush(name, closeFn){
   var ok = false;
@@ -2794,18 +2978,94 @@ var FACTS = [
   {t: "الهجرة كانت سنة ٦٢٢م، ومنها بدأ التقويم الهجري.", s: "سيرة ابن هشام"},
   {t: "العشر الأول من ذي الحجة أحب الأيام للعمل الصالح، وفيها يوم عرفة.", s: "صحيح البخاري (٩٦٩)"}
 ];
+var ROUND_LEN = 10;
 var QUIZ = [
-  {q: "كم عدد سور القرآن؟", o: ["١١٤ سورة", "١٠٠ سورة", "٦٠٤ سور"], a: 0, why: "القرآن ١١٤ سورة، وأطولها البقرة."},
-  {q: "إيه أول ما نزل من القرآن؟", o: ["سورة الفاتحة", "أول خمس آيات من سورة العلق", "سورة البقرة"], a: 1, why: "أول ما نزل خمس آيات من أول سورة العلق، نزلت في غار حراء."},
-  {q: "إيه أعظم آية في كتاب الله؟", o: ["آية الكرسي", "آية الدين", "آية المواريث"], a: 0, why: "آية الكرسي في سورة البقرة، والحديث في صحيح مسلم (٨١٠)."},
-  {q: "نزل الوحي على النبي ﷺ وهو عنده كام سنة؟", o: ["٣٠ سنة", "٤٠ سنة", "٥٠ سنة"], a: 1, why: "نزل عليه الوحي في غار حراء وهو عنده أربعين سنة."},
-  {q: "مين أول الأنبياء؟", o: ["نوح عليه السلام", "آدم عليه السلام", "إبراهيم عليه السلام"], a: 1, why: "آدم أول الأنبياء، وأول الرسل نوح عليه السلام."},
-  {q: "مين آخر الأنبياء؟", o: ["عيسى عليه السلام", "محمد ﷺ", "موسى عليه السلام"], a: 1, why: "محمد ﷺ خاتم النبيين، وسورة الأحزاب الآية ٤٠."},
-  {q: "مين أول الرسل؟", o: ["آدم عليه السلام", "نوح عليه السلام", "إدريس عليه السلام"], a: 1, why: "آدم نبي، وأول رسول بعثه الله نوح عليه السلام."},
-  {q: "مين الخلفاء الراشدون بالترتيب؟", o: ["أبو بكر، عمر، عثمان، علي", "عمر، أبو بكر، علي، عثمان", "علي، عثمان، عمر، أبو بكر"], a: 0, why: "الترتيب: أبو بكر الصديق، ثم عمر، ثم عثمان، ثم علي رضي الله عنهم."},
-  {q: "صيام يوم عاشوراء يكفّر إيه؟", o: ["سنة ماضية", "شهر", "يوم واحد"], a: 0, why: "عاشوراء هو العاشر من محرم، وصيامه يكفّر سنة ماضية."},
-  {q: "ليلة القدر في أنهي عشر من رمضان؟", o: ["العشر الأوائل", "العشر الأواخر", "أول ليلة في الشهر"], a: 1, why: "النبي ﷺ قال: «تحرّوا ليلة القدر في العشر الأواخر من رمضان»."}
+  {q: "كم عدد سور القرآن؟", o: ["١١٤ سورة", "١٠٠ سورة", "٦٠٤ سور"], a: 0,
+   why: "القرآن ١١٤ سورة، وأطولها البقرة.", s: "مصحف المدينة النبوية"},
+  {q: "إيه أطول سورة في القرآن؟", o: ["سورة البقرة", "سورة آل عمران", "سورة النساء"], a: 0,
+   why: "البقرة ٢٨٦ آية، وهي أطول سورة.", s: "مصحف المدينة النبوية"},
+  {q: "إيه أعظم آية في كتاب الله؟", o: ["آية الكرسي", "آية الدين", "آية المواريث"], a: 0,
+   why: "آية الكرسي في سورة البقرة (٢٥٥).", s: "رواه مسلم (٨١٠)"},
+  {q: "إيه أول ما نزل من القرآن؟", o: ["سورة الفاتحة", "أول خمس آيات من سورة العلق", "سورة البقرة"], a: 1,
+   why: "أول ما نزل خمس آيات من أول سورة العلق، نزلت في غار حراء.", s: "صحيح البخاري (٣)"},
+  {q: "سورة الفاتحة فيها كام آية؟", o: ["٧ آيات", "٥ آيات", "١٠ آيات"], a: 0,
+   why: "الفاتحة سبع آيات، وبتتقرا في كل ركعة.", s: "مصحف المدينة النبوية"},
+  {q: "مين أول الأنبياء؟", o: ["نوح عليه السلام", "آدم عليه السلام", "إبراهيم عليه السلام"], a: 1,
+   why: "آدم أول الأنبياء، وأول الرسل نوح عليه السلام.", s: "حديث الشفاعة، البخاري ومسلم"},
+  {q: "مين أول الرسل؟", o: ["آدم عليه السلام", "نوح عليه السلام", "إدريس عليه السلام"], a: 1,
+   why: "آدم نبي، وأول رسول بعثه الله نوح عليه السلام.", s: "حديث الشفاعة، البخاري ومسلم"},
+  {q: "مين آخر الأنبياء؟", o: ["عيسى عليه السلام", "محمد ﷺ", "موسى عليه السلام"], a: 1,
+   why: "محمد ﷺ خاتم النبيين.", s: "سورة الأحزاب، الآية ٤٠"},
+  {q: "نزل الوحي على النبي ﷺ وهو عنده كام سنة؟", o: ["٣٠ سنة", "٤٠ سنة", "٥٠ سنة"], a: 1,
+   why: "نزل عليه الوحي في غار حراء وهو عنده أربعين سنة.", s: "صحيح البخاري (٣)"},
+  {q: "النبي ﷺ اتوفى وله كام سنة؟", o: ["٦٣ سنة", "٧٠ سنة", "٤٠ سنة"], a: 0,
+   why: "اتوفى في المدينة سنة ١١ هـ وله ثلاث وستين سنة.", s: "رواه مسلم"},
+  {q: "الهجرة من مكة للمدينة كانت سنة كام ميلادي؟", o: ["٦٢٢م", "٥٠٠م", "٧٠٠م"], a: 0,
+   why: "هاجر سنة ٦٢٢م، ومنها بدأ التقويم الهجري.", s: "سيرة ابن هشام"},
+  {q: "في أنهي شهر نزل القرآن؟", o: ["رمضان", "شعبان", "محرم"], a: 0,
+   why: "شهر رمضان اللي أنزل فيه القرآن.", s: "سورة البقرة، الآية ١٨٥"},
+  {q: "ليلة القدر في أنهي عشر من رمضان؟", o: ["العشر الأوائل", "العشر الأواخر", "أول ليلة في الشهر"], a: 1,
+   why: "النبي ﷺ قال: «تحرّوا ليلة القدر في العشر الأواخر من رمضان».", s: "صحيح البخاري (٢٠١٧)"},
+  {q: "صيام يوم عاشوراء يكفّر إيه؟", o: ["سنة ماضية", "شهر", "يوم واحد"], a: 0,
+   why: "عاشوراء هو العاشر من محرم، وصيامه يكفّر سنة ماضية.", s: "رواه مسلم (١١٦٢)"},
+  {q: "العشر من ذي الحجة فيها إيه مميز؟", o: ["أحب الأيام للعمل الصالح", "فيها صيام رمضان", "فيها ليلة القدر"], a: 0,
+   why: "«ما من أيام العمل الصالح فيها أفضل منه في هذه العشر»، وفيها يوم عرفة.", s: "صحيح البخاري (٩٦٩)"},
+  {q: "كم عدد أركان الإسلام؟", o: ["خمسة", "ستة", "سبعة"], a: 0,
+   why: "الشهادتان والصلاة والزكاة والصوم والحج.", s: "رواه البخاري (٨) ومسلم (١٦)"},
+  {q: "كم عدد أركان الإيمان؟", o: ["أربعة", "ستة", "خمسة"], a: 1,
+   why: "الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر خيره وشره.", s: "رواه مسلم (٨)"},
+  {q: "الصلاة المفروضة كام مرة في اليوم والليلة؟", o: ["ثلاث", "خمس", "سبع"], a: 1,
+   why: "خمس صلوات في اليوم والليلة.", s: "رواه البخاري (٨) ومسلم (١٦)"},
+  {q: "الحج فرض على مين؟", o: ["كل مسلم كل سنة", "مرة واحدة في العمر للمستطيع", "على الرجال بس"], a: 1,
+   why: "حجّ البيت مرة واحدة في العمر، لمَن يقدر عليه.", s: "رواه البخاري (٨) ومسلم (١٦)"},
+  {q: "إيه أول ركن في الصلاة؟", o: ["تكبيرة الإحرام", "قراءة الفاتحة", "الركوع"], a: 0,
+   why: "الصلاة بتبدأ بتكبيرة الإحرام «الله أكبر».", s: "«الملخص الفقهي» لصالح الفوزان (ج١، ص١٢٥)"},
+  {q: "الحنابلة عدّوا أركان الصلاة كام؟", o: ["أربعة عشر", "ستة", "عشرة"], a: 0,
+   why: "الحنابلة أربعة عشر، والشافعية ثلاثة عشر، والمالكية خمسة عشر، والحنفية ستة.", s: "«الملخص الفقهي» و«الفقه الإسلامي وأدلته» للزحيلي (ج٢)"},
+  {q: "المذاهب عدّت أركان الصلاة بشكل مختلف ليه؟", o: ["لأن الحنفية بيفرّقوا بين الأركان والواجبات", "لأن الصلاة مختلفة", "مفيش خلاف أصلاً"], a: 0,
+   why: "الحنفية بيفرّقوا بين الركن والواجب، فعدّهم للأركان أقل، والخلاف في العدّ أكتر منه في المعنى.", s: "«الملخص الفقهي» و«الفقه الإسلامي وأدلته» للزحيلي (ج٢)"},
+  {q: "لو اتكلمت في الصلاة بكلام ناس عمدًا؟", o: ["الصلاة تبطل", "الصلاة صحيحة", "بتصلّيها تاني بعدين"], a: 0,
+   why: "الكلام العمد في الصلاة يبطلها.", s: "صحيح مسلم (٥٣٧)"},
+  {q: "الضحك بالصوت (القهقهة) في الصلاة؟", o: ["يبطلها عند الجمهور", "مايبطلهاش خالص", "يبطل الوضوء بس"], a: 0,
+   why: "القهقهة تبطل الصلاة عند الجمهور، أما التبسّم الخفيف فمايبطلهاش.", s: "«الفقه الإسلامي وأدلته» للزحيلي (ج٢)"},
+  {q: "لو نسيت وأكلت وأنت صايم؟", o: ["صيامك صحيح وتكمّل", "صيامك بطل", "لازم تقضي اليوم"], a: 0,
+   why: "«من نسي وهو صائم فأكل أو شرب فليتم صومه، فإنما أطعمه الله وسقاه».", s: "متفق عليه (البخاري ومسلم)"},
+  {q: "لو غلبك القيء من غير اختيارك؟", o: ["مايبطّلش الصوم", "يبطّل الصوم", "يبطّل الصوم ويلزمه كفارة"], a: 0,
+   why: "القيء العمد هو اللي بيفطّر، أما اللي يغلبك فمايبطّلش.", s: "رواه أبو داود والترمذي"},
+  {q: "الإبر غير المغذية (زي في العضل) وأنت صايم؟", o: ["مابتفطّرش", "بتفطّر", "بتفطّر بس في رمضان"], a: 0,
+   why: "الإبر غير المغذية مابتفطّرش، أما الإبر المغذية والمحاليل فبتفطّر.", s: "«الملخص الفقهي» لصالح الفوزان (ج١)"},
+  {q: "السحور مسموح لحد إمتى؟", o: ["لحد الفجر", "لحد منتصف الليل", "لحد صلاة العشاء"], a: 0,
+   why: "«وكلوا واشربوا حتى يتبين لكم الخيط الأبيض من الخيط الأسود من الفجر».", s: "سورة البقرة، الآية ١٨٧"},
+  {q: "الحيض والنفاس بالنسبة للصوم؟", o: ["بيبطّلوا الصوم وفيه قضاء", "مايبطّلوش الصوم", "بيبطّلوا الصوم من غير قضاء"], a: 0,
+   why: "الحيض والنفاس بيبطّلوا الصوم، وفيه قضاء بعد الشهر.", s: "صحيح البخاري، وحديث «أليست إذا حاضت لم تصل ولم تصوم»"},
+  {q: "مين الخلفاء الراشدون بالترتيب؟", o: ["أبو بكر، عمر، عثمان، علي", "عمر، أبو بكر، علي، عثمان", "علي، عثمان، عمر، أبو بكر"], a: 0,
+   why: "الترتيب: أبو بكر الصديق، ثم عمر، ثم عثمان، ثم علي رضي الله عنهم.", s: "رواه أبو داود والترمذي"},
+  {q: "مين من دول من العشرة المبشّرين بالجنة؟", o: ["طلحة بن عبيد الله", "أبو لهب", "الوليد بن المغيرة"], a: 0,
+   why: "العشرة منهم أبو بكر وعمر وعثمان وعلي وطلحة والزبير وسعد وأبو عبيدة وعبد الرحمن بن عوف وسعيد بن زيد.", s: "رواه الترمذي وابن ماجه"}
 ];
+function shuffleIdx(n){
+  var a = [];
+  for(var i = 0; i < n; i++) a.push(i);
+  for(var j = a.length - 1; j > 0; j--){
+    var r = Math.floor(Math.random() * (j + 1)), t = a[j];
+    a[j] = a[r]; a[r] = t;
+  }
+  return a;
+}
+function roundOK(k){
+  if(!k.round || k.round.length !== ROUND_LEN) return false;
+  for(var i = 0; i < k.round.length; i++){
+    var v = k.round[i];
+    if(typeof v !== "number" || v < 0 || v >= QUIZ.length) return false;
+    if(k.round.indexOf(v) !== i) return false;
+  }
+  return true;
+}
+function newRound(k){
+  k.round = shuffleIdx(QUIZ.length).slice(0, ROUND_LEN);
+  k.qi = 0; k.qs = 0;
+}
+function curQ(k){ return QUIZ[k.round[k.qi]]; }
 function knowS(){
   S.know = S.know || {};
   var k = S.know;
@@ -2830,29 +3090,30 @@ function nextFact(){
 function renderKnowQuiz(){
   var k = knowS(), box = $("quizBox");
   if(!box) return;
-  if(k.qi >= QUIZ.length && k.qs > k.best){ k.best = k.qs; persist(); }
+  if(!roundOK(k)){ newRound(k); persist(); }
+  if(k.qi >= ROUND_LEN && k.qs > k.best){ k.best = k.qs; persist(); }
   box.innerHTML = "";
-  $("quizBest").textContent = k.best ? ("أحسن نتيجة: " + arNum(k.best) + " من " + arNum(QUIZ.length)) : "";
-  if(k.qi >= QUIZ.length){
+  $("quizBest").textContent = k.best ? ("أحسن نتيجة: " + arNum(k.best) + " من " + arNum(ROUND_LEN)) : "";
+  if(k.qi >= ROUND_LEN){
     $("quizProg").textContent = "";
     var d = document.createElement("div");
     d.className = "qRes ok";
     var h = document.createElement("b");
-    h.textContent = "خلصتي الاختبار — جاوبتي " + arNum(k.qs) + " من " + arNum(QUIZ.length);
+    h.textContent = "خلصتي الجولة — جاوبتي " + arNum(k.qs) + " من " + arNum(ROUND_LEN);
     var p = document.createElement("p");
     p.className = "hint";
-    p.textContent = k.qs >= 8 ? "ما شاء الله، شكلك قريتي البطاقات كويس." : (k.qs >= 5 ? "كويس. راجعي البطاقات اللي فوق وجرّبي تاني." : "عادي، اقرئي البطاقات اللي فوق وبعدها جرّبي تاني.");
+    p.textContent = k.qs >= 8 ? "ما شاء الله، شكلك قريتي البطاقات كويس." : (k.qs >= 5 ? "كويس. راجعي البطاقات اللي فوق وجرّبي جولة تانية." : "عادي، اقرئي البطاقات اللي فوق وبعدها جرّبي جولة تانية.");
     var b = document.createElement("button");
-    b.type = "button"; b.className = "subBtn"; b.textContent = "ابدئي من جديد";
+    b.type = "button"; b.className = "subBtn"; b.textContent = "جولة تانية بأسئلة جديدة";
     b.addEventListener("click", function(){
-      var kk = knowS(); kk.qi = 0; kk.qs = 0; persist(); renderKnowQuiz();
+      var kk = knowS(); newRound(kk); persist(); renderKnowQuiz();
     });
     d.appendChild(h); d.appendChild(p); d.appendChild(b);
     box.appendChild(d);
     return;
   }
-  $("quizProg").textContent = arNum(k.qi + 1) + " من " + arNum(QUIZ.length);
-  var q = QUIZ[k.qi];
+  $("quizProg").textContent = arNum(k.qi + 1) + " من " + arNum(ROUND_LEN);
+  var q = curQ(k);
   var qt = document.createElement("p");
   qt.className = "qText";
   qt.textContent = q.q;
@@ -2869,9 +3130,9 @@ function renderKnowQuiz(){
 }
 function answerKnowQuiz(i){
   var k = knowS();
-  if(k.qi >= QUIZ.length) return;
-  var q = QUIZ[k.qi], ok = (i === q.a);
-  if(ok) k.qs++;
+  if(k.qi >= ROUND_LEN) return;
+  var q = curQ(k), ok = (i === q.a);
+  if(ok){ k.qs++; addPoints(1); }
   k.qi++;
   persist();
   var box = $("quizBox");
@@ -2883,11 +3144,14 @@ function answerKnowQuiz(i){
   var p = document.createElement("p");
   p.className = "hint";
   p.textContent = q.why;
+  var src = document.createElement("span");
+  src.className = "src";
+  src.textContent = "المصدر: " + q.s;
   var b = document.createElement("button");
   b.type = "button"; b.className = "subBtn";
-  b.textContent = (k.qi >= QUIZ.length) ? "شوفي النتيجة" : "السؤال اللي بعده";
+  b.textContent = (k.qi >= ROUND_LEN) ? "شوفي النتيجة" : "السؤال اللي بعده";
   b.addEventListener("click", function(){ renderKnowQuiz(); });
-  r.appendChild(h); r.appendChild(p); r.appendChild(b);
+  r.appendChild(h); r.appendChild(p); r.appendChild(src); r.appendChild(b);
   box.appendChild(r);
   $("quizProg").textContent = "";
 }
@@ -3013,9 +3277,10 @@ function renderTasks(){
     b.appendChild(i); b.appendChild(s);
     b.addEventListener("click", function(){
       var day = taskDay(todayKey());
+      var nowOn = !day[t[0]];
       if(day[t[0]]) delete day[t[0]]; else day[t[0]] = 1;
       S.tasks[todayKey()] = day;
-      persist(); renderTasks();
+      persist(); addPoints(nowOn ? 1 : -1); renderTasks();
     });
     box.appendChild(b);
   });
@@ -3092,7 +3357,7 @@ function applyReading(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 12;
+var APP_VER = 14;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -3210,6 +3475,8 @@ function showPageNow(name){
   if(name === "zakat"){ renderZakat(); renderFk(); renderSadaqa(); }
   if(name === "khatma"){ renderKhatmaPlan(); }
   if(name === "know"){ renderFact(); renderKnowQuiz(); }
+  if(name === "score"){ renderScore(); }
+  if(name === "imsakiya"){ loadImsakiya(); }
   if(name === "home"){ renderTasks(); renderKpCard(); }
 }
 
@@ -3253,8 +3520,8 @@ function openReader(){
 function closeReaderNow(){
   $("reader").classList.remove("on");
   document.documentElement.style.overflow = "";
-  stopAudio();
   renderQuranCard();
+  mpSync();
 }
 function closeReader(){
   if(navBack()) return;
@@ -3268,7 +3535,6 @@ function renderSurahList(){
   readerView = "list";
   var rb = $("recBar");
   if(rb) rb.style.display = "none";
-  stopAudio();
   setReaderHead("المصحف", "١١٤ سورة");
   var body = $("readerBody");
   body.innerHTML = "";
@@ -3345,9 +3611,11 @@ function renderSurah(n){
   body.appendChild(p);
 
   S.quran = {s: n, t: Date.now()};
+  readerSurah = n;
   persist();
-  setAudioForSurah(n);
   renderQuranCard();
+  updateListenBtn();
+  if(audioSurah === n && audioActive) markAyah(audioAyah, false);
   navPush("quran-surah", function(){ renderSurahList(); });
 }
 function renderQuranCard(){
@@ -3450,6 +3718,7 @@ function reciter(){
 }
 var AYAH_OFF = null;
 var audio = null, audioPre = null, audioSurah = 0, audioAyah = 0, audioRepeat = false;
+var audioActive = false, readerSurah = 0, mpToastShown = false;
 var audioPlaying = false, audioLoading = false, audioStale = true, audioSuppress = false;
 var ayahEls = [];
 
@@ -3513,7 +3782,14 @@ function ensureAudio(){
 }
 function updateListenBtn(){
   var b = $("listenBtn");
+  mpSync();
   if(!b) return;
+  if(audioActive && audioSurah && readerSurah && audioSurah !== readerSurah){
+    b.classList.remove("loading", "playing");
+    b.textContent = "▶";
+    b.setAttribute("aria-label", "سماع السورة");
+    return;
+  }
   if(audioLoading){
     b.textContent = "…";
     b.classList.add("loading");
@@ -3541,9 +3817,10 @@ function playAyah(s, a, userTap){
   if(!arr) return;
   if(a < 1) a = 1;
   if(a > arr.length) return;
-  audioSurah = s; audioAyah = a; audioStale = false;
+  audioSurah = s; audioAyah = a; audioStale = false; audioActive = true;
   if(userTap){ audioLoading = true; listenMsg(""); }
   msMeta(); msState("playing");
+  savePlayer(); mpSync();
   audioSuppress = true;
   markAyah(a, true);
   audio.src = ayahUrl(s, a);
@@ -3565,25 +3842,22 @@ function onAyahEnd(){
   }
   if(a + 1 <= arr.length){ playAyah(s, a + 1, false); return; }
   audioPlaying = false; audioLoading = false; audioSuppress = false;
+  audioActive = false;
   updateListenBtn();
+  clearPlayer();
+  mpSync();
   toast("خلصت السورة");
-}
-function setAudioForSurah(n){
-  audioSurah = n; audioAyah = 1; audioStale = true;
-  msMeta(); msState("none");
-  audioPlaying = false; audioLoading = false; audioSuppress = false;
-  if(audio){ try { audio.pause(); } catch(e){} }
-  if(audioPre){ try { audioPre.removeAttribute("src"); } catch(e){} }
-  listenMsg("");
-  updateListenBtn();
 }
 function stopAudio(){
   audioPlaying = false; audioLoading = false; audioSuppress = false;
+  audioActive = false;
   msForceNone = true;
   if(audio){ try { audio.pause(); } catch(e){} }
   msState("none");
   listenMsg("");
   updateListenBtn();
+  clearPlayer();
+  mpSync();
 }
 function startFromAyah(s, a){
   if(audioPlaying && audioSurah === s && audioAyah === a){ toggleAudio(); return; }
@@ -3688,10 +3962,306 @@ function msInit(){
   msMeta();
 }
 
+/* ---------- mini player + saved session ---------- */
+function savePlayer(){
+  if(!audioSurah) return;
+  S.player = {s: audioSurah, a: audioAyah, r: audioReciter, on: 1, t: Date.now()};
+  persist();
+}
+function clearPlayer(){
+  if(S.player){ S.player = null; persist(); }
+}
+function mpSync(){
+  var el = $("miniPlayer");
+  if(!el) return;
+  var on = !!(audioActive && audioSurah && QURAN[audioSurah - 1]);
+  el.hidden = !on;
+  document.body.classList.toggle("mpOn", on);
+  if(!on) return;
+  var arr = QURAN[audioSurah - 1];
+  $("mpName").textContent = "سورة " + msSurahName(audioSurah);
+  $("mpSub").textContent = reciter().s + " · آية " + arNum(audioAyah) + " من " + arNum(arr.length);
+  var p = $("mpPlay");
+  p.textContent = audioPlaying ? "❚❚" : "▶";
+  p.classList.toggle("loading", !!audioLoading);
+  p.setAttribute("aria-label", audioPlaying ? "إيقاف مؤقت" : "كمّل التلاوة");
+}
+function restorePlayer(){
+  var p = S.player;
+  if(!p || !p.on || !p.s || !QURAN[p.s - 1]) return false;
+  audioSurah = p.s;
+  audioAyah = Math.min(Math.max(1, p.a || 1), QURAN[p.s - 1].length);
+  audioActive = true;
+  audioStale = true;
+  audioPlaying = false;
+  audioLoading = false;
+  if(p.r && RECITERS.some(function(r){ return r.id === p.r; })){
+    audioReciter = p.r;
+    renderRecBar();
+  }
+  msMeta();
+  msState("paused");
+  mpSync();
+  if(!mpToastShown){
+    mpToastShown = true;
+    setTimeout(function(){ toast("فيه سورة كانت شغالة — دوس ▶ عشان تكمّل"); }, 1400);
+  }
+  return true;
+}
+function mpOpenPlayer(){
+  if(!audioSurah || !QURAN[audioSurah - 1]) return;
+  var r = $("reader");
+  if(!r.classList.contains("on")){
+    r.classList.add("on");
+    document.documentElement.style.overflow = "hidden";
+    renderSurahList();
+    navPush("quran-list", closeReaderNow);
+  }
+  renderSurah(audioSurah);
+  markAyah(audioAyah, true);
+}
+function mpBind(){
+  var open = $("mpOpen"), play = $("mpPlay"), next = $("mpNext"), close = $("mpClose");
+  if(open) open.addEventListener("click", mpOpenPlayer);
+  if(play) play.addEventListener("click", function(){
+    if(audioPlaying){ msPause(); return; }
+    if(audioActive && audioSurah){ playAyah(audioSurah, audioAyah, true); return; }
+    msPlay();
+  });
+  if(next) next.addEventListener("click", msNext);
+  if(close) close.addEventListener("click", function(){ stopAudio(); toast("قفلت التلاوة"); });
+}
+
+/* ---------- آية وحديث النهاردة ---------- */
+var AYAH_DAY = [
+  [2,186],[2,152],[2,216],[3,139],[3,200],[13,28],[94,5],[94,6],[65,3],[8,46],
+  [39,53],[2,45],[29,69],[40,60],[51,56],[49,13],[41,30],[57,4],[16,97],[2,286]
+];
+function renderAyahDay(){
+  var t = $("ayText"), s = $("aySrc"), n = $("ayNum");
+  if(!t) return;
+  var ref = AYAH_DAY[dayIndex() % AYAH_DAY.length];
+  var arr = (typeof QURAN !== "undefined") ? QURAN[ref[0] - 1] : null;
+  if(!arr || !arr[ref[1] - 1]){ t.textContent = "—"; if(s) s.textContent = ""; if(n) n.textContent = ""; return; }
+  t.textContent = arr[ref[1] - 1];
+  if(s) s.textContent = "سورة " + SURAH_NAMES[ref[0] - 1] + "، الآية " + arNum(ref[1]);
+  if(n) n.textContent = "من " + arNum(AYAH_DAY.length) + " آية";
+}
+
+/* ---------- إمساكية رمضان ---------- */
+function imsTargetYear(){
+  if(S.hijri && S.hijri.y) return (S.hijri.m >= 10) ? S.hijri.y + 1 : S.hijri.y;
+  return 1448;
+}
+function imsCache(){
+  var c = S.ims;
+  return (c && c.city === city().id && c.hy === imsTargetYear() && c.days && c.days.length) ? c : null;
+}
+function loadImsakiya(){
+  var note = $("imsNote"), box = $("imsList"), c = city(), hy = imsTargetYear(), cached = imsCache();
+  if(!note || !box) return;
+  if(cached){
+    renderImsakiya(cached);
+    note.textContent = "دي آخر إمساكية محفوظة على الجهاز (" + arNum(cached.days.length) + " يوم).";
+  } else {
+    box.innerHTML = "";
+    note.textContent = "بنجيب إمساكية رمضان " + arNum(hy) + "هـ لـ" + c.name + " من Aladhan...";
+  }
+  if(typeof fetch !== "function"){ note.textContent = "المتصفح ده مش بيدعم الجلب، فمفيش إمساكية."; return; }
+  var url = "https://api.aladhan.com/v1/hijriCalendar/" + hy + "/9?latitude=" + c.lat + "&longitude=" + c.lon + "&method=5";
+  var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 12000);
+  fetch(url, ctrl ? {signal: ctrl.signal} : undefined)
+    .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function(j){
+      clearTimeout(timer);
+      var arr = j && j.data;
+      if(!arr || !arr.length) throw new Error("empty");
+      var days = arr.map(function(d){
+        var t = d.timings || {}, hj = (d.date && d.date.hijri) || {}, gr = (d.date && d.date.gregorian) || {};
+        return {
+          d: hj.day || 0,
+          imsak: t.Imsak || "",
+          maghrib: t.Maghrib || "",
+          g: gr.date || "",
+          wd: (hj.weekday && hj.weekday.ar) || (gr.weekday && gr.weekday.ar) || ""
+        };
+      });
+      S.ims = {city: c.id, hy: hy, at: Date.now(), days: days};
+      persist();
+      renderImsakiya(S.ims);
+      note.textContent = "إمساكية رمضان " + arNum(hy) + "هـ — " + c.name + " (المواقيت من Aladhan).";
+    })
+    .catch(function(){
+      clearTimeout(timer);
+      note.textContent = cached
+        ? "مفيش نت دلوقتي — دي آخر إمساكية محفوظة على الجهاز، ممكن تكون مش محدّثة."
+        : "مش عارف أجيب الإمساكية دلوقتي. محتاجة نت أول مرة، وبعد كده بتتحفظ على الجهاز.";
+    });
+}
+function renderImsakiya(c){
+  var box = $("imsList");
+  if(!box || !c || !c.days) return;
+  box.innerHTML = "";
+  var today = new Date();
+  c.days.forEach(function(day){
+    var row = document.createElement("div");
+    row.className = "imsRow";
+    var parts = String(day.g || "").split("-");
+    if(parts.length === 3){
+      var dt = new Date(+parts[2], +parts[1] - 1, +parts[0]);
+      if(dt.toDateString() === today.toDateString()) row.className = "imsRow today";
+    }
+    var d = document.createElement("span"); d.className = "d"; d.textContent = arNum(day.d);
+    var h = document.createElement("span"); h.className = "h";
+    var hb = document.createElement("b"); hb.textContent = day.wd || "رمضان";
+    h.appendChild(hb);
+    h.appendChild(document.createTextNode("رمضان · " + (parts.length === 3 ? parts[0] + "/" + parts[1] : "")));
+    var ti = document.createElement("span"); ti.className = "t";
+    var ei = document.createElement("em"); ei.textContent = "إمساك";
+    ti.appendChild(ei); ti.appendChild(document.createTextNode(String(day.imsak).split(" ")[0]));
+    var tf = document.createElement("span"); tf.className = "t if";
+    var ef = document.createElement("em"); ef.textContent = "إفطار";
+    tf.appendChild(ef); tf.appendChild(document.createTextNode(String(day.maghrib).split(" ")[0]));
+    row.appendChild(d); row.appendChild(h); row.appendChild(ti); row.appendChild(tf);
+    box.appendChild(row);
+  });
+}
+
+/* ---------- وضع أطفال ---------- */
+function kidsOn(){ return !!S.kids; }
+function applyKids(){
+  var on = kidsOn();
+  document.documentElement.classList.toggle("kids", on);
+  var t = $("kidToggle");
+  if(t){ t.classList.toggle("on", on); t.setAttribute("aria-checked", on ? "true" : "false"); }
+  var kt = $("kidTiles");
+  if(kt) kt.hidden = !on;
+  document.querySelectorAll('.moreRow[data-kid="hide"]').forEach(function(r){ r.style.display = on ? "none" : ""; });
+}
+
+/* ---------- مسابقة العيلة ---------- */
+function players(){ S.pl = S.pl || []; return S.pl; }
+function mePlayer(){
+  var cur = S.plCur, l = players();
+  for(var i = 0; i < l.length; i++){ if(l[i].id === cur) return l[i]; }
+  return null;
+}
+function addPoints(n){
+  var cur = mePlayer();
+  if(!cur) return;
+  cur.p = Math.max(0, (cur.p || 0) + n);
+  persist();
+  renderScore();
+}
+function renderScore(){
+  var box = $("scList");
+  if(!box) return;
+  var list = players().slice().sort(function(a, b){ return (b.p || 0) - (a.p || 0); });
+  box.innerHTML = "";
+  if(!list.length){
+    var e = document.createElement("div");
+    e.className = "scEmpty";
+    e.textContent = "لسه مفيش أسماء. ضيف اسمك واسم أخواتك من تحت.";
+    box.appendChild(e);
+  }
+  list.forEach(function(p, i){
+    var row = document.createElement("div");
+    row.className = "scRow" + (p.id === S.plCur ? " me" : "");
+    var rk = document.createElement("span"); rk.className = "rk"; rk.textContent = arNum(i + 1);
+    var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = p.n;
+    var pt = document.createElement("span"); pt.className = "pt"; pt.textContent = arNum(p.p || 0) + " نقطة";
+    var rm = document.createElement("button");
+    rm.type = "button"; rm.className = "rm"; rm.textContent = "✕";
+    rm.setAttribute("aria-label", "شيلي " + p.n);
+    rm.addEventListener("click", function(){
+      if(!confirm("تشيل " + p.n + " من المسابقة؟")) return;
+      S.pl = players().filter(function(x){ return x.id !== p.id; });
+      if(S.plCur === p.id) S.plCur = "";
+      persist(); renderScore();
+    });
+    row.appendChild(rk); row.appendChild(nm); row.appendChild(pt); row.appendChild(rm);
+    box.appendChild(row);
+  });
+  var top = $("scTop");
+  if(top) top.textContent = list.length ? ("الأول: " + list[0].n) : "";
+  var who = $("scWho");
+  if(who){
+    who.innerHTML = "";
+    players().forEach(function(p){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = p.n;
+      if(p.id === S.plCur) b.className = "on";
+      b.addEventListener("click", function(){ S.plCur = p.id; persist(); renderScore(); });
+      who.appendChild(b);
+    });
+    var note = $("scWhoNote");
+    if(note){
+      var cur = mePlayer();
+      note.textContent = cur ? ("بتلعب باسم: " + cur.n) : "اختار الاسم اللي بيلعب، والنقاط بتتحسب له.";
+    }
+  }
+}
+function addPlayer(){
+  var inp = $("scName");
+  if(!inp) return;
+  var n = String(inp.value || "").replace(/\s+/g, " ").trim();
+  if(!n){ toast("اكتب الاسم الأول"); return; }
+  if(n.length > 18) n = n.slice(0, 18);
+  var id = "p" + Date.now() + Math.floor(Math.random() * 1000);
+  players().push({id: id, n: n, p: 0});
+  if(!S.plCur) S.plCur = id;
+  inp.value = "";
+  persist(); renderScore();
+  toast("اتضاف " + n);
+}
+
+/* ---------- زكاة الفطر ---------- */
+function renderFitr(){
+  var out = $("ftOut");
+  if(!out) return;
+  var per = parseFloat(($("ftPer") || {}).value) || 0;
+  var n = parseInt(($("ftN") || {}).value, 10) || 0;
+  S.fitr = {per: per, n: n};
+  persist();
+  if(per <= 0 || n <= 0){
+    out.innerHTML = '<p class="hint" style="margin:0">اكتب المبلغ للفرد وعدد الأفراد، والإجمالي هيظهر هنا.</p>';
+    return;
+  }
+  var total = per * n;
+  out.innerHTML = '<ul class="zkLines">'
+    + '<li><span>' + arNum(n) + ' فرد × ' + money(per) + ' ج.م</span><b>' + money(total) + ' ج.م</b></li>'
+    + '</ul>'
+    + '<div class="zkResult"><div class="lbl">إجمالي زكاة الفطر</div>'
+    + '<div class="amt">' + money(total) + '<i>ج.م</i></div>'
+    + '<p>الحسبة من السعر اللي كتبته إنت — التطبيق مش بيفترض سعر.</p></div>';
+}
+
+/* ---------- قيام الليل (الثلث الأخير) ---------- */
+function qiyamOn(){ return S.qiyam !== false; }
+function lastThirdMin(){
+  if(!P || P.maghrib == null || P.fajr == null) return null;
+  var night = (P.fajr + 1440) - P.maghrib;
+  if(night <= 60 || night > 900) return null;
+  return Math.round((P.maghrib + night * 2 / 3) % 1440);
+}
+function applyQiyam(){
+  var t = $("qyToggle"), on = qiyamOn();
+  if(t){ t.classList.toggle("on", on); t.setAttribute("aria-checked", on ? "true" : "false"); }
+  var n = $("qyNote"), q = lastThirdMin();
+  if(n){
+    n.textContent = q == null
+      ? "الثلث الأخير بيتحسب من مواقيت المغرب والفجر بتاعت مدينتك — استنى المواقيت تيجي."
+      : ("الثلث الأخير النهاردة بيبدأ حوالي " + fmtTime(q) + "، وبيظهر في لستة التنبيهات اللي فوق.");
+  }
+}
+
 /* ---------- alert schedule (best effort) ---------- */
 var catchUpDone = false;
 function afterTimes(){
   renderNotifStatus();
+  applyQiyam();
   scheduleAlerts();
   if(!catchUpDone){ catchUpDone = true; catchUpAlerts(); }
 }
@@ -3708,6 +4278,10 @@ function alertTimes(){
   if(S.taskRemind){
     var mt = hhmm(S.taskRemind);
     if(mt != null) a.push({k: "tasks", n: "مهام اليوم", t: mt, note: ""});
+  }
+  if(qiyamOn()){
+    var q = lastThirdMin();
+    if(q != null) a.push({k: "qiyam", n: "قيام الليل", t: q, note: "الثلث الأخير"});
   }
   return a;
 }
@@ -3834,6 +4408,8 @@ function setReciter(id){
   audioReciter = id;
   S.reciter = id;
   if(audioSurah) msMeta();
+  if(audioActive) savePlayer();
+  mpSync();
   persist();
   renderRecBar();
   toast("القارئ: " + found.n);
@@ -3947,11 +4523,25 @@ function hadithSrc(h){
   var n = String(h.n || "").replace(/\s*ـ?\s*رضى الله عن[هها]*\s*ـ?/g, "").replace(/\s+/g, " ").trim();
   return "من " + h.c + " — حديث رقم " + h.r + (n ? " · الراوي: " + n : "");
 }
+var HADITH_DAY = [
+  ["صحيح البخاري", 127], ["صحيح مسلم", 320], ["صحيح مسلم", 242],
+  ["صحيح البخاري", 221], ["صحيح مسلم", 155], ["صحيح مسلم", 191],
+  ["صحيح مسلم", 224], ["صحيح البخاري", 245], ["صحيح البخاري", 157],
+  ["صحيح مسلم", 271], ["صحيح البخاري", 210], ["صحيح البخاري", 234]
+];
+function dayHadith(){
+  if(typeof HADITHS === "undefined" || !HADITHS.length) return null;
+  var pick = HADITH_DAY[dayIndex() % HADITH_DAY.length];
+  for(var i = 0; i < HADITHS.length; i++){
+    if(HADITHS[i].c === pick[0] && HADITHS[i].r === pick[1]) return HADITHS[i];
+  }
+  return HADITHS[dayIndex() % HADITHS.length];
+}
 function renderHadith(){
   if(typeof HADITHS === "undefined" || !HADITHS.length) return;
-  var h = HADITHS[dayIndex() % HADITHS.length];
+  var h = dayHadith();
   $("hdText").textContent = h.t;
-  $("hdNum").textContent = "من " + arNum(HADITHS.length) + " حديث";
+  $("hdNum").textContent = "من " + arNum(HADITH_DAY.length) + " حديث مختار";
   $("hdSrc").textContent = hadithSrc(h);
 }
 function openHadiths(){
@@ -4049,15 +4639,15 @@ function speakStory(text, btn){
   if(!("speechSynthesis" in window)){ toast("الموبايل ده مش بيدعم القراءة الصوتية"); return; }
   if(speechSynthesis.speaking || speechSynthesis.pending){
     speechSynthesis.cancel();
-    if(btn){ btn.textContent = "اسمع"; btn.classList.remove("playing"); }
+    if(btn){ btn.textContent = "اسمع القصة"; btn.classList.remove("playing"); }
     return;
   }
   var u = new SpeechSynthesisUtterance(text);
   if(AR_VOICE){ u.voice = AR_VOICE; u.lang = AR_VOICE.lang; }
-  else { u.lang = "ar-EG"; toast("مفيش صوت عربي على الموبايل — بنجرب الصوت الافتراضي"); }
+  else { u.lang = "ar-EG"; toast("جهازك مفيهوش صوت عربي — بنجرّب الصوت الافتراضي. تقدر تنزّل صوت عربي من إعدادات الجهاز."); }
   u.rate = 0.9;
-  u.onend = function(){ if(btn){ btn.textContent = "اسمع"; btn.classList.remove("playing"); } };
-  u.onerror = function(){ if(btn){ btn.textContent = "اسمع"; btn.classList.remove("playing"); } };
+  u.onend = function(){ if(btn){ btn.textContent = "اسمع القصة"; btn.classList.remove("playing"); } };
+  u.onerror = function(){ if(btn){ btn.textContent = "اسمع القصة"; btn.classList.remove("playing"); } };
   if(btn){ btn.textContent = "وقّف"; btn.classList.add("playing"); }
   speechSynthesis.speak(u);
 }
@@ -4538,6 +5128,23 @@ function init(){
 
   renderDua(); renderHadith(); renderAdh(); renderKhatma(); renderHifz(); renderSadaqa(); renderZakat(); renderFk(); renderSalah(); renderFast(); renderMonths(); renderTasbih(); renderStories(); renderJuz(); renderNames(); renderAware(); renderQuiz(true); renderKidsAdh();
   try { msInit(); } catch(e){}
+  try { mpBind(); restorePlayer(); } catch(e){}
+  try {
+    renderAyahDay(); applyKids(); applyQiyam(); renderScore();
+    if(S.fitr){ if(S.fitr.per) $("ftPer").value = S.fitr.per; if(S.fitr.n) $("ftN").value = S.fitr.n; }
+    renderFitr();
+    $("kidToggle").addEventListener("click", function(){ S.kids = !kidsOn(); persist(); applyKids(); toast(kidsOn() ? "وضع أطفال شغال" : "وضع أطفال وقف"); });
+    $("qyToggle").addEventListener("click", function(){ S.qiyam = !qiyamOn(); persist(); applyQiyam(); renderAlertList(); toast(qiyamOn() ? "تذكير قيام الليل شغال" : "تذكير قيام الليل وقف"); });
+    ["ftPer","ftN"].forEach(function(id){ $(id).addEventListener("input", renderFitr); });
+    $("scAdd").addEventListener("click", addPlayer);
+    $("scName").addEventListener("keydown", function(ev){ if(ev.key === "Enter") addPlayer(); });
+    $("scReset").addEventListener("click", function(){
+      if(!players().length){ toast("مفيش أسماء أصلاً"); return; }
+      if(!confirm("تصفّر كل النقاط؟")) return;
+      players().forEach(function(p){ p.p = 0; });
+      persist(); renderScore(); toast("اتصفّرت");
+    });
+  } catch(e){}
   applySeason(); renderHijri();
   renderHeader(); loadPrayers();
   document.querySelectorAll("#nav button").forEach(function(b){
@@ -4580,7 +5187,11 @@ function init(){
     if(navBack()) return;
     if(readerView === "surah") renderSurahList(); else closeReaderNow();
   });
-  $("listenBtn").addEventListener("click", toggleAudio);
+  $("listenBtn").addEventListener("click", function(){
+    var s = readerSurah || (S.quran && S.quran.s) || 0;
+    if(s && audioSurah && audioSurah !== s){ playAyah(s, 1, true); return; }
+    toggleAudio();
+  });
   $("recBtn").addEventListener("click", openRecPicker);
   $("shareBtn").addEventListener("click", shareApp);
   $("tbShare").addEventListener("click", shareAchievement);
