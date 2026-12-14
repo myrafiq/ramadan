@@ -255,6 +255,10 @@ select{
 .readerBar button.listen{width:38px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:12px;border-color:rgba(232,201,138,.35)}
 .readerBar button.listen.playing{background:var(--goldsoft);color:var(--gold)}
 .listenNote{font-size:11px;color:var(--mut);text-align:center;margin:0 0 12px}
+.listenNote.listenErr{color:#efb0b0;line-height:1.7}
+.readerBar button.listen.loading{opacity:.5;animation:lpulse 1.1s ease-in-out infinite}
+@keyframes lpulse{0%,100%{opacity:.3}50%{opacity:1}}
+.ayLink.ayOn{background:rgba(232,201,138,.14);border-radius:7px;box-shadow:inset 0 0 0 1px rgba(232,201,138,.3);border-bottom-color:transparent}
 .readerTitles{flex:1;text-align:center}
 .readerTitles b{display:block;font-size:15px;font-weight:600}
 .readerTitles span{display:block;font-size:11px;color:var(--mut);margin-top:1px}
@@ -265,7 +269,7 @@ select{
 .surahRow .sc{font-size:11px;color:var(--mut);flex:0 0 auto}
 .basmala{text-align:center;color:var(--gold);font-size:16px;margin:6px 0 16px}
 .ayat{font-size:19px;line-height:2.4;text-align:justify;margin:0}
-.ayat .ayNum{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:50%;border:1px solid rgba(227,192,137,.4);color:var(--gold);font-size:11px;margin:0 4px;vertical-align:middle;font-variant-numeric:tabular-nums}
+.ayat .ayNum{display:inline-flex;align-items:center;justify-content:center;min-width:25px;height:25px;border-radius:50%;border:1px solid rgba(227,192,137,.4);color:var(--gold);font-size:11px;margin:0 4px;vertical-align:middle;font-variant-numeric:tabular-nums}
 
 /* ---------- months before ramadan ---------- */
 .months{display:flex;flex-direction:column;gap:9px}
@@ -311,7 +315,7 @@ select{
 .nameItem span{color:var(--mut);font-size:13px;text-align:left}
 
 /* ---------- tafsir sheet ---------- */
-.ayLink{cursor:pointer;border-bottom:1px dotted rgba(232,201,138,.35)}
+.ayLink{cursor:pointer;border-bottom:1px dotted rgba(232,201,138,.35);transition:background .2s}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:72%;display:none;flex-direction:column;background:#0b1020;border-top:1px solid rgba(232,201,138,.3);border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.5)}
 .sheet.on{display:flex}
 .sheetBar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
@@ -1731,8 +1735,19 @@ function renderSurah(n){
 
   var note = document.createElement("p");
   note.className = "listenNote";
-  note.textContent = "السماع بيحتاج إنترنت — النص بيقرا من غير نت";
+  note.textContent = "دوسي على أي آية تسمعيها من عندها — والرقم اللي جنبها بيفتح التفسير.";
   body.appendChild(note);
+
+  var note2 = document.createElement("p");
+  note2.className = "listenNote";
+  note2.textContent = "السماع بيحتاج إنترنت — النص بيقرا من غير نت";
+  body.appendChild(note2);
+
+  var msg = document.createElement("p");
+  msg.className = "listenNote listenErr";
+  msg.id = "listenMsg";
+  msg.hidden = true;
+  body.appendChild(msg);
 
   if(n !== 1 && n !== 9){
     var bm = document.createElement("p");
@@ -1743,17 +1758,24 @@ function renderSurah(n){
 
   var p = document.createElement("p");
   p.className = "ayat";
+  ayahEls = [];
   arr.forEach(function(t, idx){
     var sp = document.createElement("span");
     sp.className = "ayLink";
+    sp.setAttribute("data-a", idx + 1);
     sp.textContent = t + " ";
-    sp.addEventListener("click", function(){ showTafsir(n, idx + 1); });
+    sp.addEventListener("click", function(){ startFromAyah(n, idx + 1); });
     var num = document.createElement("span");
     num.className = "ayNum";
     num.textContent = arNum(idx + 1);
+    num.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      showTafsir(n, idx + 1);
+    });
     sp.appendChild(num);
     p.appendChild(sp);
     p.appendChild(document.createTextNode(" "));
+    ayahEls.push(sp);
   });
   body.appendChild(p);
 
@@ -1834,52 +1856,157 @@ function renderMonths(){
   });
 }
 
-/* ---------- quran audio ---------- */
-var AUDIO_BASE = "https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/";
-var audio = null, audioSurah = 0, audioRepeat = false;
+/* ---------- quran audio (ayah by ayah) ---------- */
+var AYAH_AUDIO = "https://cdn.islamic.network/quran/audio/128/ar.alafasy/";
+var AYAH_OFF = null;
+var audio = null, audioPre = null, audioSurah = 0, audioAyah = 0, audioRepeat = false;
+var audioPlaying = false, audioLoading = false, audioStale = true, audioSuppress = false;
+var ayahEls = [];
 
+function ayahOffset(){
+  if(AYAH_OFF) return AYAH_OFF;
+  var o = [0];
+  for(var i = 0; i < QURAN.length; i++) o.push(o[i] + QURAN[i].length);
+  AYAH_OFF = o;
+  return o;
+}
+function ayahUrl(s, a){
+  var off = ayahOffset();
+  return AYAH_AUDIO + (off[s - 1] + a) + ".mp3";
+}
+function listenMsg(t){
+  var m = $("listenMsg");
+  if(!m) return;
+  if(!t){ m.hidden = true; m.textContent = ""; return; }
+  m.hidden = false; m.textContent = t;
+}
+function markAyah(a, scroll){
+  for(var i = 0; i < ayahEls.length; i++) ayahEls[i].classList.remove("ayOn");
+  if(a < 1 || a > ayahEls.length) return;
+  var el = ayahEls[a - 1];
+  el.classList.add("ayOn");
+  if(scroll && el.scrollIntoView){
+    try { el.scrollIntoView({block: "center", behavior: "smooth"}); }
+    catch(e){ try { el.scrollIntoView(); } catch(e2){} }
+  }
+}
+function audioFail(){
+  audioLoading = false; audioPlaying = false; audioSuppress = false;
+  markAyah(0, false);
+  updateListenBtn();
+  listenMsg("التلاوة مش راضية تشتغل — يمكن مفيش نت أو السيرفر مش متاح دلوقتي. النص لسه بيتقري عادي، وجرّبي تاني بعد شوية.");
+  toast("التلاوة مش شغالة — يمكن مفيش نت");
+}
 function ensureAudio(){
   if(audio) return audio;
   audio = new Audio();
-  audio.preload = "none";
-  audio.addEventListener("play", updateListenBtn);
-  audio.addEventListener("pause", updateListenBtn);
-  audio.addEventListener("ended", function(){ updateListenBtn(); if(audioRepeat && audioSurah){ try { audio.currentTime = 0; audio.play(); } catch(e){} } });
-  audio.addEventListener("error", function(){
+  audio.preload = "auto";
+  audio.addEventListener("playing", function(){
+    audioLoading = false; audioPlaying = true; audioSuppress = false;
+    listenMsg("");
     updateListenBtn();
-    toast("مفيش نت؟ السماع محتاج إنترنت");
+  });
+  audio.addEventListener("pause", function(){
+    if(audioSuppress) return;
+    audioPlaying = false; updateListenBtn();
+  });
+  audio.addEventListener("ended", onAyahEnd);
+  audio.addEventListener("error", function(){
+    if(audioStale || !audio.src) return;
+    audioFail();
   });
   return audio;
 }
 function updateListenBtn(){
   var b = $("listenBtn");
   if(!b) return;
-  var playing = audio && !audio.paused && !audio.ended;
-  b.textContent = playing ? "❚❚" : "▶";
-  if(playing) b.classList.add("playing"); else b.classList.remove("playing");
+  if(audioLoading){
+    b.textContent = "…";
+    b.classList.add("loading");
+    b.classList.remove("playing");
+    b.setAttribute("aria-label", "بيحمّل التلاوة");
+    return;
+  }
+  b.classList.remove("loading");
+  b.textContent = audioPlaying ? "❚❚" : "▶";
+  b.classList.toggle("playing", audioPlaying);
+  b.setAttribute("aria-label", audioPlaying ? "إيقاف مؤقت" : "سماع السورة");
+}
+function preloadNext(s, a){
+  try {
+    var arr = QURAN[s - 1];
+    if(!arr || a + 1 > arr.length) return;
+    if(!audioPre) audioPre = new Audio();
+    audioPre.preload = "auto";
+    audioPre.src = ayahUrl(s, a + 1);
+  } catch(e){}
+}
+function playAyah(s, a, userTap){
+  ensureAudio();
+  var arr = QURAN[s - 1];
+  if(!arr) return;
+  if(a < 1) a = 1;
+  if(a > arr.length) return;
+  audioSurah = s; audioAyah = a; audioStale = false;
+  if(userTap){ audioLoading = true; listenMsg(""); }
+  audioSuppress = true;
+  markAyah(a, true);
+  audio.src = ayahUrl(s, a);
+  var p = audio.play();
+  if(p && p.catch) p.catch(function(){ if(!audioPlaying) audioFail(); });
+  preloadNext(s, a);
+  updateListenBtn();
+}
+function onAyahEnd(){
+  var s = audioSurah, a = audioAyah, arr = QURAN[s - 1] || [];
+  if(audioRepeat){
+    try {
+      audioSuppress = true;
+      audio.currentTime = 0;
+      var rp = audio.play();
+      if(rp && rp.catch) rp.catch(function(){ audioFail(); });
+      return;
+    } catch(e){}
+  }
+  if(a + 1 <= arr.length){ playAyah(s, a + 1, false); return; }
+  audioPlaying = false; audioLoading = false; audioSuppress = false;
+  updateListenBtn();
+  toast("خلصت السورة");
 }
 function setAudioForSurah(n){
-  ensureAudio();
-  audioSurah = n;
-  try { audio.pause(); } catch(e){}
-  audio.src = AUDIO_BASE + n + ".mp3";
+  audioSurah = n; audioAyah = 1; audioStale = true;
+  audioPlaying = false; audioLoading = false; audioSuppress = false;
+  if(audio){ try { audio.pause(); } catch(e){} }
+  if(audioPre){ try { audioPre.removeAttribute("src"); } catch(e){} }
+  listenMsg("");
   updateListenBtn();
 }
 function stopAudio(){
+  audioPlaying = false; audioLoading = false; audioSuppress = false;
   if(audio){ try { audio.pause(); } catch(e){} }
+  listenMsg("");
   updateListenBtn();
 }
+function startFromAyah(s, a){
+  if(audioPlaying && audioSurah === s && audioAyah === a){ toggleAudio(); return; }
+  playAyah(s, a, true);
+}
 function toggleAudio(){
-  if(!audioSurah){ toast("افتحي سورة الأول"); return; }
+  if(!audioSurah || !QURAN[audioSurah - 1]){ toast("افتحي سورة الأول"); return; }
   ensureAudio();
-  if(audio.paused || audio.ended){
-    var p = audio.play();
-    if(p && p.catch) p.catch(function(){ toast("مفيش نت؟ السماع محتاج إنترنت"); });
-  } else {
-    audio.pause();
+  if(audioPlaying){
+    try { audio.pause(); } catch(e){}
+    audioPlaying = false;
     updateListenBtn();
+    return;
   }
-  setTimeout(updateListenBtn, 120);
+  if(!audioStale && audio.src && !audio.ended && audio.currentTime > 0){
+    listenMsg("");
+    var p = audio.play();
+    if(p && p.catch) p.catch(function(){ audioFail(); });
+    return;
+  }
+  playAyah(audioSurah, audioAyah || 1, true);
 }
 
 /* ---------- qibla compass ---------- */
