@@ -817,6 +817,27 @@ html.kids .times b{font-size:19px}
 .scEmpty{font-size:13px;color:var(--mut);padding:6px 2px}
 html.rlight .scRow{background:rgba(255,253,247,.9);border-color:rgba(120,90,40,.16)}
 html.rlight .scRow .nm{color:#241b12}
+
+/* ---------- five tabs ---------- */
+.nav button{flex:1 1 0;min-width:0;white-space:nowrap}
+.nav button:nth-child(4) .ic{-webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20.6%2014.7A8.6%208.6%200%201%201%209.3%203.4a6.9%206.9%200%200%200%2011.3%2011.3z%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20.6%2014.7A8.6%208.6%200%201%201%209.3%203.4a6.9%206.9%200%200%200%2011.3%2011.3z%22%2F%3E%3C%2Fsvg%3E")}
+.nav button:nth-child(5) .ic{-webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%226.6%22%20height%3D%226.6%22%20rx%3D%221.7%22%2F%3E%3Crect%20x%3D%2213.4%22%20y%3D%224%22%20width%3D%226.6%22%20height%3D%226.6%22%20rx%3D%221.7%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2213.4%22%20width%3D%226.6%22%20height%3D%226.6%22%20rx%3D%221.7%22%2F%3E%3Crect%20x%3D%2213.4%22%20y%3D%2213.4%22%20width%3D%226.6%22%20height%3D%226.6%22%20rx%3D%221.7%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%226.6%22%20height%3D%226.6%22%20rx%3D%221.7%22%2F%3E%3Crect%20x%3D%2213.4%22%20y%3D%224%22%20width%3D%226.6%22%20height%3D%226.6%22%20rx%3D%221.7%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2213.4%22%20width%3D%226.6%22%20height%3D%226.6%22%20rx%3D%221.7%22%2F%3E%3Crect%20x%3D%2213.4%22%20y%3D%2213.4%22%20width%3D%226.6%22%20height%3D%226.6%22%20rx%3D%221.7%22%2F%3E%3C%2Fsvg%3E")}
+@media (max-width:392px){
+  .nav button{font-size:10px;gap:4px}
+  .nav button .ic{width:20px;height:20px;-webkit-mask-size:20px 20px;mask-size:20px 20px}
+}
+
+/* ---------- ramadan tab hero ---------- */
+.ramHero{
+  text-align:center;padding:18px 14px 20px;margin:0 0 16px;border-radius:24px;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(243,209,154,.14) 0%,rgba(243,209,154,0) 62%),rgba(255,255,255,.03);
+  border:1px solid rgba(243,209,154,.14);
+}
+.ramHero .kicker{margin:0 0 8px}
+.ramHero h1{font-size:22px;margin:0}
+.ramHero .sub{margin:10px 0 0}
+.ramHero .nums{margin:14px 0 0}
+html.rlight .ramHero{background:rgba(255,253,247,.9);border-color:rgba(120,90,40,.18)}
 </style>
 </head>
 <body>
@@ -900,62 +921,6 @@ html.rlight .scRow .nm{color:#241b12}
       <button type="button" class="tbGo" data-nav="salah" aria-label="تابع الصلاة">‹</button>
     </div>
 
-    <section class="card" id="kpCard">
-      <div class="chead" style="margin-bottom:10px">
-        <h2><span class="dot"></span>خطة الختمة</h2>
-        <span class="hint" id="kpTodayLbl" style="margin:0"></span>
-      </div>
-      <div class="prog"><b id="kpLine">لسه مابدأتيش</b><span id="kpPct">٠٪</span></div>
-      <div class="bar"><i id="kpBar"></i></div>
-      <button class="subBtn" id="kpOpen" type="button" style="margin-top:12px">افتحي الخطة</button>
-    </section>
-
-    <section class="card" id="tkCard">
-      <div class="chead" style="margin-bottom:10px">
-        <h2><span class="dot"></span>مهام النهاردة</h2>
-        <span class="hint" id="tkStreak" style="margin:0"></span>
-      </div>
-      <div class="tasks" id="tkList"></div>
-    </section>
-
-    <section class="card" id="sMonths">
-      <div class="chead" style="margin-bottom:10px">
-        <h2><span class="dot"></span>قبل رمضان</h2>
-      </div>
-      <div class="months" id="months"></div>
-      <p class="hint">تواريخ أم القرى، وفي بلاد كتير الشهر بيبدأ برؤية الهلال وممكن يفرق يوم.</p>
-    </section>
-
-    <section class="card" id="sIftar">
-      <div class="chead">
-        <h2><span class="dot"></span>الإفطار والسحور</h2>
-        <span class="hint" id="iftarCity" style="margin:0"></span>
-      </div>
-      <div class="iftar">
-        <div>
-          <div class="lbl" id="iftarLbl">الإفطار</div>
-          <div class="val" id="iftarVal">—</div>
-        </div>
-        <div class="left" id="iftarLeft"></div>
-      </div>
-      <div class="suhoor">
-        <div><span>السحور لحد الفجر</span><b id="suhoorVal">—</b></div>
-        <div><span>الإمساك</span><b id="imsakVal">—</b></div>
-      </div>
-      <p class="hint" id="prayerNote">بنجيب المواقيت من الإنترنت حسب المدينة اللي تختاريها من تاب الصلاة.</p>
-    </section>
-
-    <section class="card" id="sFast">
-      <div class="chead" style="margin-bottom:8px">
-        <h2><span class="dot"></span>الصيام</h2>
-        <span class="hint" id="fsCount" style="margin:0"></span>
-      </div>
-      <div class="prog"><b id="fsLine">صمت 0 يوم</b><span id="fsPct">0%</span></div>
-      <div class="bar"><i id="fsBar"></i></div>
-      <div class="parts" id="fsParts"></div>
-      <p class="hint">علّمي على كل يوم صمتيه — رمضان أو قضاء.</p>
-    </section>
-
     <section class="card">
       <div class="chead" style="margin-bottom:6px">
         <h2><span class="dot"></span>دعاء النهاردة</h2>
@@ -1034,6 +999,7 @@ html.rlight .scRow .nm{color:#241b12}
         <div class="t"><span>المغرب</span><b>—</b></div>
         <div class="t"><span>العشاء</span><b>—</b></div>
       </div>
+      <p class="hint" id="qiyamLine">تذكير قيام الليل (الثلث الأخير) بيتحسب من المغرب للفجر.</p>
       <p class="hint" id="prayerNote2">المواقيت من Aladhan بطريقة الهيئة المصرية العامة للمساحة. تقدري تغيّري المدينة من «المزيد ← إعدادات».</p>
     </section>
 
@@ -1086,12 +1052,103 @@ html.rlight .scRow .nm{color:#241b12}
       <p class="hint">المصدر: حديث أم حبيبة «من صلّى في يومٍ وليلة ثنتي عشرة ركعة تطوّعًا بُني له بيتٌ في الجنة» — رواه مسلم، وتفصيل الركعات عند الترمذي والنسائي. عدد ركعات الظهر مختلف فيه بين الروايات، فمكتوب اللفظين.</p>
     </section>
 
-    <section class="card">
+  </section>
+
+  <!-- ================= رمضان ================= -->
+  <section class="page" id="page-ramadan">
+    <div class="ramHero">
+      <p class="kicker" id="rmKicker">رمضان ١٤٤٨</p>
+      <h1 id="rmHeadline">—</h1>
+      <p class="sub" id="rmSubline">—</p>
+      <div class="nums" id="rmNums">
+        <div class="num"><b id="rmD">0</b><span id="rmL1">يوم</span></div>
+        <div class="num"><b id="rmH">00</b><span id="rmL2">ساعة</span></div>
+        <div class="num"><b id="rmM">00</b><span id="rmL3">دقيقة</span></div>
+      </div>
+    </div>
+
+    <section class="card" id="sIftar">
+      <div class="chead">
+        <h2><span class="dot"></span>الإفطار والسحور</h2>
+        <span class="hint" id="iftarCity" style="margin:0"></span>
+      </div>
+      <div class="iftar">
+        <div>
+          <div class="lbl" id="iftarLbl">الإفطار</div>
+          <div class="val" id="iftarVal">—</div>
+        </div>
+        <div class="left" id="iftarLeft"></div>
+      </div>
+      <div class="suhoor">
+        <div><span id="suhoorLbl">السحور لحد الفجر</span><b id="suhoorVal">—</b></div>
+        <div><span id="imsakLbl">الإمساك</span><b id="imsakVal">—</b></div>
+      </div>
+      <p class="hint" id="prayerNote">بنجيب المواقيت من الإنترنت حسب المدينة اللي تختاريها من تاب الصلاة.</p>
+    </section>
+
+
+    <section class="card" id="imsCard">
       <div class="moreList">
         <button type="button" class="moreRow" data-go="imsakiya"><span>إمساكية رمضان — الشهر كله</span><b>‹</b></button>
       </div>
       <p class="hint" style="margin:10px 0 0">السحور والإمساك والإفطار لكل يوم في رمضان، لمدينتك.</p>
     </section>
+
+    <section class="card" id="kpCard">
+      <div class="chead" style="margin-bottom:10px">
+        <h2><span class="dot"></span>خطة الختمة</h2>
+        <span class="hint" id="kpTodayLbl" style="margin:0"></span>
+      </div>
+      <div class="prog"><b id="kpLine">لسه مابدأتيش</b><span id="kpPct">٠٪</span></div>
+      <div class="bar"><i id="kpBar"></i></div>
+      <button class="subBtn" id="kpOpen" type="button" style="margin-top:12px">افتحي الخطة</button>
+    </section>
+
+
+    <section class="card" id="tkCard">
+      <div class="chead" style="margin-bottom:10px">
+        <h2><span class="dot"></span>مهام النهاردة</h2>
+        <span class="hint" id="tkStreak" style="margin:0"></span>
+      </div>
+      <div class="tasks" id="tkList"></div>
+    </section>
+
+
+    <section class="card" id="sFitr">
+      <div class="chead" style="margin-bottom:10px">
+        <h2><span class="dot"></span>زكاة الفطر</h2>
+        <span class="hint" style="margin:0">حسبة</span>
+      </div>
+      <div class="fields">
+        <label class="fld"><span>المبلغ للفرد (ج.م)</span><input id="ftPer" type="number" inputmode="decimal" min="0" placeholder="اللي تعرفه"></label>
+        <label class="fld"><span>عدد الأفراد</span><input id="ftN" type="number" inputmode="numeric" min="1" placeholder="عدد أفراد البيت"></label>
+      </div>
+      <div id="ftOut"></div>
+      <p class="hint">التطبيق مش بيحسب سعر الزكاة بنفسه — إنت اللي بتكتب المبلغ اللي تعرفه في بلدك، والحسبة بعدها ضرب في عدد الأفراد.</p>
+      <p class="hint">عن مين؟ عن كل فرد في البيت: نفسه ومَن يعول، الصغير والكبير، الذكر والأنثى. المصدر: حديث ابن عمر رضي الله عنهما «فرض رسول الله ﷺ زكاة الفطر صاعًا من تمر أو صاعًا من شعير على العبد والحر والذكر والأنثى والصغير والكبير من المسلمين» — رواه البخاري (١٥٠٣) ومسلم (٩٨٤).</p>
+      <p class="hint">وقتها: تتطلّع قبل صلاة العيد، وكان الصحابة بيعطوها قبل الفطر بيوم أو يومين — رواه البخاري (١٥١١).</p>
+    </section>
+
+    <section class="card" id="sMonths">
+      <div class="chead" style="margin-bottom:10px">
+        <h2><span class="dot"></span>قبل رمضان</h2>
+      </div>
+      <div class="months" id="months"></div>
+      <p class="hint">تواريخ أم القرى، وفي بلاد كتير الشهر بيبدأ برؤية الهلال وممكن يفرق يوم.</p>
+    </section>
+
+
+    <section class="card" id="sFast">
+      <div class="chead" style="margin-bottom:8px">
+        <h2><span class="dot"></span>الصيام</h2>
+        <span class="hint" id="fsCount" style="margin:0"></span>
+      </div>
+      <div class="prog"><b id="fsLine">صمت 0 يوم</b><span id="fsPct">0%</span></div>
+      <div class="bar"><i id="fsBar"></i></div>
+      <div class="parts" id="fsParts"></div>
+      <p class="hint">علّمي على كل يوم صمتيه — رمضان أو قضاء.</p>
+    </section>
+
   </section>
 
   <!-- ================= القرآن ================= -->
@@ -1374,20 +1431,6 @@ html.rlight .scRow .nm{color:#241b12}
       </p>
     </section>
 
-    <section class="card" id="sFitr">
-      <div class="chead" style="margin-bottom:10px">
-        <h2><span class="dot"></span>زكاة الفطر</h2>
-        <span class="hint" style="margin:0">حسبة</span>
-      </div>
-      <div class="fields">
-        <label class="fld"><span>المبلغ للفرد (ج.م)</span><input id="ftPer" type="number" inputmode="decimal" min="0" placeholder="اللي تعرفه"></label>
-        <label class="fld"><span>عدد الأفراد</span><input id="ftN" type="number" inputmode="numeric" min="1" placeholder="عدد أفراد البيت"></label>
-      </div>
-      <div id="ftOut"></div>
-      <p class="hint">التطبيق مش بيحسب سعر الزكاة بنفسه — إنت اللي بتكتب المبلغ اللي تعرفه في بلدك، والحسبة بعدها ضرب في عدد الأفراد.</p>
-      <p class="hint">عن مين؟ عن كل فرد في البيت: نفسه ومَن يعول، الصغير والكبير، الذكر والأنثى. المصدر: حديث ابن عمر رضي الله عنهما «فرض رسول الله ﷺ زكاة الفطر صاعًا من تمر أو صاعًا من شعير على العبد والحر والذكر والأنثى والصغير والكبير من المسلمين» — رواه البخاري (١٥٠٣) ومسلم (٩٨٤).</p>
-      <p class="hint">وقتها: تتطلّع قبل صلاة العيد، وكان الصحابة بيعطوها قبل الفطر بيوم أو يومين — رواه البخاري (١٥١١).</p>
-    </section>
 
     <section class="card">
       <div class="chead" style="margin-bottom:10px">
@@ -1576,7 +1619,7 @@ html.rlight .scRow .nm{color:#241b12}
 
   <section class="page" id="page-khatma">
     <div class="pageHead">
-      <button class="backTo" type="button" data-go="quran">‹ القرآن</button>
+      <button class="backTo" type="button" data-go="ramadan">‹ رمضان</button>
       <h1>خطة الختمة</h1>
       <p>٦٠٤ صفحة — قسّميها على الأيام اللي تناسبك</p>
     </div>
@@ -1682,7 +1725,7 @@ html.rlight .scRow .nm{color:#241b12}
 
   <section class="page" id="page-imsakiya">
     <div class="pageHead">
-      <button class="backTo" type="button" data-go="salah">‹ الصلاة</button>
+      <button class="backTo" type="button" data-go="ramadan">‹ رمضان</button>
       <h1>إمساكية رمضان</h1>
       <p>السحور والإمساك والإفطار لكل يوم في الشهر</p>
     </div>
@@ -1743,6 +1786,7 @@ html.rlight .scRow .nm{color:#241b12}
   <button type="button" data-page="home" class="on"><i class="ic"></i>الرئيسية</button>
   <button type="button" data-page="salah"><i class="ic"></i>الصلاة</button>
   <button type="button" data-page="quran"><i class="ic"></i>القرآن</button>
+  <button type="button" data-page="ramadan"><i class="ic"></i>رمضان</button>
   <button type="button" data-page="more"><i class="ic"></i>المزيد</button>
 </nav>
 
@@ -1812,6 +1856,12 @@ var SEASON_START = new Date(2026, 11, 10);   // 1 Rajab 1448
 function inSeason(){
   var n = new Date();
   return n >= SEASON_START && n < EID;
+}
+/* رمضان نفسه (ومعه آخر يومين قبله للتجهيز) — كل حاجة بتفترض صيام بتتعلّق بالحالة دي */
+var RAMADAN_LEAD = 2;
+function ramadanMode(){
+  var n = new Date();
+  return n >= new Date(START.getTime() - RAMADAN_LEAD * 86400000) && n < EID;
 }
 
 var CITIES = [
@@ -2239,11 +2289,25 @@ function setNote(txt, warn){
   });
 }
 function applySeason(){
-  var on = inSeason();
-  ["sMonths", "sIftar", "sFast", "sFidya"].forEach(function(id){
-    var el = $(id);
-    if(el) el.style.display = on ? "" : "none";
+  var season = inSeason();
+  [["sMonths", season], ["sFidya", season]].forEach(function(p){
+    var el = $(p[0]);
+    if(el) el.style.display = p[1] ? "" : "none";
   });
+}
+/* لو التاريخ عدّى على بداية/نهاية رمضان والتطبيق مفتوح، بنغيّر الشكل من غير إعادة تحميل */
+var seasonSig = null;
+function seasonTick(){
+  var sig = (inSeason() ? "1" : "0") + (ramadanMode() ? "1" : "0");
+  if(sig === seasonSig) return;
+  seasonSig = sig;
+  applySeason();
+  renderHeader();
+  renderRamadanHero();
+  renderIftar();
+  renderKpCard();
+  renderTasks();
+  renderAlertList();
 }
 function renderHijri(){
   var el = $("hijriLine");
@@ -2274,42 +2338,6 @@ function nextPrayer(){
 function renderHeader(){
   var now = new Date(), nums = $("nums");
   renderHeroNext(); renderTodayBar();
-
-  if(inSeason()){
-    $("kicker").textContent = "رمضان ١٤٤٨";
-    var msLeft = START - now;
-    if(msLeft > 0){
-      nums.style.display = "flex";
-      var d = Math.floor(msLeft/86400000);
-      var h = Math.floor(msLeft/3600000)%24;
-      var m = Math.floor(msLeft/60000)%60;
-      $("headline").innerHTML = 'باقي <span class="big">' + d + '</span> يوم';
-      $("subline").textContent = "الاثنين ٨ فبراير ٢٠٢٧ — والموعد الرسمي بعد استطلاع الهلال";
-      setNums(d, pad(h), pad(m), "يوم", "ساعة", "دقيقة");
-      return;
-    }
-    if(now < EID){
-      var day = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - START)/86400000) + 1;
-      $("headline").innerHTML = 'اليوم <span class="big">' + day + '</span> من رمضان';
-      if(P && P.maghrib != null){
-        var ms = secsUntil(P.maghrib);
-        if(ms > 0){
-          nums.style.display = "flex";
-          var s = Math.floor(ms/1000);
-          setNums(pad(Math.floor(s/3600)), pad(Math.floor(s/60)%60), pad(s%60), "ساعة", "دقيقة", "ثانية");
-          $("subline").textContent = "الإفطار " + fmtTime(P.maghrib) + " — فاضل " + fmtDur(ms);
-        } else {
-          nums.style.display = "none";
-          $("subline").textContent = "تقبّل الله صيامك — الإفطار " + fmtTime(P.maghrib);
-        }
-      } else {
-        nums.style.display = "none";
-        $("subline").textContent = "تقبّل الله صيامك وقيامك";
-      }
-      return;
-    }
-  }
-
   var np = nextPrayer();
   $("kicker").textContent = "مواقيت النهاردة";
   if(np){
@@ -2324,6 +2352,57 @@ function renderHeader(){
     $("subline").textContent = "بنجيب مواقيت الصلاة...";
     nums.style.display = "none";
   }
+}
+function daysToRamadan(){
+  var n = new Date();
+  if(n >= START) return 0;
+  return Math.ceil((START - n) / 86400000);
+}
+/* رمضان ليه هيرو خاص جوه تاب رمضان — بيتعرض طول السنة */
+function renderRamadanHero(){
+  var kick = $("rmKicker"), head = $("rmHeadline"), sub = $("rmSubline"), nums = $("rmNums");
+  if(!head || !kick || !sub) return;
+  var now = new Date();
+  function setN(a, b, c, l1, l2, l3){
+    $("rmD").textContent = a; $("rmH").textContent = b; $("rmM").textContent = c;
+    $("rmL1").textContent = l1; $("rmL2").textContent = l2; $("rmL3").textContent = l3;
+  }
+  if(now < START){
+    var msLeft = START - now;
+    var d = daysToRamadan(), h = Math.floor(msLeft/3600000)%24, m = Math.floor(msLeft/60000)%60;
+    kick.textContent = "رمضان ١٤٤٨";
+    head.innerHTML = 'باقي <span class="big">' + d + '</span> يوم';
+    sub.textContent = "١ رمضان ١٤٤٨ — ٨ فبراير ٢٠٢٧، والموعد الرسمي بعد استطلاع الهلال";
+    nums.style.display = "flex";
+    setN(d, pad(h), pad(m), "يوم", "ساعة", "دقيقة");
+    return;
+  }
+  if(now < EID){
+    var day = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - START)/86400000) + 1;
+    kick.textContent = "رمضان ١٤٤٨";
+    head.innerHTML = 'اليوم <span class="big">' + day + '</span> من رمضان';
+    if(P && P.maghrib != null){
+      var ms = secsUntil(P.maghrib);
+      if(ms > 0){
+        nums.style.display = "flex";
+        var s = Math.floor(ms/1000);
+        setN(pad(Math.floor(s/3600)), pad(Math.floor(s/60)%60), pad(s%60), "ساعة", "دقيقة", "ثانية");
+        sub.textContent = "الإفطار " + fmtTime(P.maghrib) + " — فاضل " + fmtDur(ms);
+      } else {
+        nums.style.display = "none";
+        sub.textContent = "تقبّل الله صيامك — الإفطار " + fmtTime(P.maghrib);
+      }
+    } else {
+      nums.style.display = "none";
+      sub.textContent = "تقبّل الله صيامك وقيامك";
+    }
+    return;
+  }
+  var dd = Math.max(0, Math.ceil((NEXT - now) / 86400000));
+  kick.textContent = "رمضان ١٤٤٩";
+  head.innerHTML = 'باقي <span class="big">' + dd + '</span> يوم';
+  sub.textContent = "ربنا يتقبل منا ومنكم — نشوفك رمضان الجاي";
+  nums.style.display = "none";
 }
 
 /* ---------- prayer times ---------- */
@@ -2366,6 +2445,10 @@ function markNext(){
   if($("salahList")) renderSalah();
 }
 function renderIftar(){
+  var ram = ramadanMode();
+  if($("iftarLbl")) $("iftarLbl").textContent = ram ? "الإفطار" : "المغرب";
+  if($("suhoorLbl")) $("suhoorLbl").textContent = ram ? "السحور لحد الفجر" : "الفجر";
+  if($("imsakLbl")) $("imsakLbl").textContent = "الإمساك";
   if(!P){
     $("iftarVal").textContent = "—";
     $("iftarLeft").innerHTML = "";
@@ -2376,12 +2459,17 @@ function renderIftar(){
   $("iftarVal").textContent = fmtTime(P.maghrib);
   $("suhoorVal").textContent = fmtTime(P.fajr);
   $("imsakVal").textContent = fmtTime(P.imsak);
+  if(!ram){
+    var left = daysToRamadan();
+    $("iftarLeft").innerHTML = left > 0
+      ? ("دي مواقيت النهاردة — باقي <b>" + arNum(left) + "</b> يوم على رمضان")
+      : "رمضان خلص — ربنا يتقبل";
+    return;
+  }
   var ms = secsUntil(P.maghrib);
   if(ms > 0){
-    $("iftarLbl").textContent = "الإفطار";
     $("iftarLeft").innerHTML = "فاضل للإفطار <b>" + fmtDur(ms) + "</b>";
   } else {
-    $("iftarLbl").textContent = "الإفطار";
     $("iftarLeft").innerHTML = "فاضل للسحور <b>" + fmtDur(secsUntil(P.fajr) + 86400000) + "</b>";
   }
 }
@@ -2928,7 +3016,7 @@ function renderStStory(gi, i){
 
 /* ---------- navigation / history (back button) ---------- */
 var navStack = [], navBusy = false;
-var SUBPAGE = {zakat: "more", names: "more", mem: "more", wudu: "more", aware: "more", kids: "more", khatma: "quran", pillars: "more", know: "more", batil: "more", score: "more", imsakiya: "salah"};
+var SUBPAGE = {zakat: "more", names: "more", mem: "more", wudu: "more", aware: "more", kids: "more", khatma: "ramadan", pillars: "more", know: "more", batil: "more", score: "more", imsakiya: "ramadan"};
 
 function navPush(name, closeFn){
   var ok = false;
@@ -3357,7 +3445,7 @@ function applyReading(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 15;
+var APP_VER = 17;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -3476,6 +3564,7 @@ function showPageNow(name){
   if(name === "khatma"){ renderKhatmaPlan(); }
   if(name === "know"){ renderFact(); renderKnowQuiz(); }
   if(name === "score"){ renderScore(); }
+  if(name === "ramadan"){ renderRamadanHero(); renderIftar(); renderKpCard(); renderTasks(); renderFitr(); }
   if(name === "imsakiya"){ loadImsakiya(); }
   if(name === "home"){ renderTasks(); renderKpCard(); }
 }
@@ -3985,7 +4074,14 @@ function startFromAyah(s, a){
   playAyah(s, a, true);
 }
 function toggleAudio(){
-  if(!audioSurah || !QURAN[audioSurah - 1]){ toast("افتحي سورة الأول"); return; }
+  var s = audioSurah || readerSurah || (S.quran && S.quran.s) || 0;
+  if(!s || !QURAN[s - 1]){ toast("افتحي سورة الأول"); return; }
+  if(!audioSurah){
+    audioSurah = s;
+    audioAyah = 1;
+    if(S.player && S.player.s === s && S.player.a) audioAyah = Math.min(S.player.a, QURAN[s - 1].length);
+    audioStale = true;
+  }
   ensureAudio();
   if(audioPlaying){
     audioWant = false;
@@ -4383,6 +4479,12 @@ function lastThirdMin(){
 function applyQiyam(){
   var t = $("qyToggle"), on = qiyamOn();
   if(t){ t.classList.toggle("on", on); t.setAttribute("aria-checked", on ? "true" : "false"); }
+  var ql = $("qiyamLine"), qq = lastThirdMin();
+  if(ql){
+    ql.textContent = qq == null
+      ? "تذكير قيام الليل (الثلث الأخير) بيتحسب من المغرب للفجر."
+      : ("تذكير قيام الليل: الثلث الأخير بيبدأ حوالي " + fmtTime(qq) + (on ? "" : " — التذكير متوقف من الإعدادات."));
+  }
   var n = $("qyNote"), q = lastThirdMin();
   if(n){
     n.textContent = q == null
@@ -4403,11 +4505,12 @@ function alertTimes(){
   if(!P) return [];
   var a = [];
   function add(k, n, t, note){ if(t != null) a.push({k: k, n: n, t: t, note: note || ""}); }
-  add("imsak", "الإمساك", P.imsak, "آخر السحور");
+  var ram = ramadanMode();
+  if(ram) add("imsak", "الإمساك", P.imsak, "آخر السحور");
   add("fajr", "الفجر", P.fajr);
   add("dhuhr", "الظهر", P.dhuhr);
   add("asr", "العصر", P.asr);
-  add("maghrib", "المغرب", P.maghrib, "الإفطار");
+  add("maghrib", "المغرب", P.maghrib, ram ? "الإفطار" : "");
   add("isha", "العشاء", P.isha);
   if(S.taskRemind){
     var mt = hhmm(S.taskRemind);
@@ -5262,6 +5365,7 @@ function init(){
 
   renderDua(); renderHadith(); renderAdh(); renderKhatma(); renderHifz(); renderSadaqa(); renderZakat(); renderFk(); renderSalah(); renderFast(); renderMonths(); renderTasbih(); renderStories(); renderJuz(); renderNames(); renderAware(); renderQuiz(true); renderKidsAdh();
   try { msInit(); } catch(e){}
+  try { seasonTick(); setInterval(seasonTick, 60000); } catch(e){}
   try { mpBind(); restorePlayer(); } catch(e){}
   try {
     renderAyahDay(); applyKids(); applyQiyam(); renderScore();
@@ -5280,7 +5384,7 @@ function init(){
     });
   } catch(e){}
   applySeason(); renderHijri();
-  renderHeader(); loadPrayers();
+  renderHeader(); renderRamadanHero(); loadPrayers();
   document.querySelectorAll("#nav button").forEach(function(b){
     b.addEventListener("click", function(){ showPage(b.getAttribute("data-page")); });
   });
@@ -5457,7 +5561,7 @@ function init(){
   renderQuranCard();
   navResetTab("home");
   setupPWA();
-  setInterval(function(){ renderHeader(); renderIftar(); markNext(); checkAdhan(); checkDhikr(); }, 1000);
+  setInterval(function(){ renderHeader(); renderRamadanHero(); renderIftar(); markNext(); checkAdhan(); checkDhikr(); }, 1000);
   $("bannerClose").addEventListener("click", function(){ $("banner").classList.remove("on"); });
 
   var dk = todayKey();
