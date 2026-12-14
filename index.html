@@ -440,8 +440,8 @@ h2{font-size:17px;font-weight:600;letter-spacing:0;color:var(--ink)}
   isolation:isolate;
 }
 #page-home header::before{
-  content:"";position:absolute;left:-30%;right:-30%;top:-58%;height:150%;
-  background:radial-gradient(closest-side, rgba(243,209,154,.13), rgba(243,209,154,0) 72%);
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 72% at 50% -6%, rgba(243,209,154,.14) 0%, rgba(243,209,154,0) 62%);
   pointer-events:none;z-index:-1;
 }
 #page-home header::after{
@@ -578,7 +578,7 @@ body{padding-bottom:112px}
 .readerTitles span{font-size:11px;color:var(--mut)}
 .readerBody{padding:14px 15px 52px}
 .readerBody .card{padding:20px 17px}
-.sheet{background:rgba(10,13,30,.97);border-radius:26px 26px 0 0;border:1px solid rgba(243,209,154,.16)}
+.sheet{background:#0a0e20;border-radius:26px 26px 0 0;border:1px solid rgba(243,209,154,.16);box-shadow:0 -18px 50px rgba(0,0,0,.75)}
 .sheetBar{background:rgba(14,18,40,.96);border-bottom:1px solid rgba(243,209,154,.12)}
 
 /* ---------- misc polish ---------- */
@@ -613,6 +613,36 @@ body::-webkit-scrollbar,.readerBody::-webkit-scrollbar{width:0}
 .nav button:nth-child(2) .ic{-webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5.2%2020v-7.4a6.8%206.8%200%200%201%2013.6%200V20%22%2F%3E%3Cpath%20d%3D%22M12%203.2c1.35%201.5%202.1%202.5%202.1%203.35%200%201.05-.94%201.75-2.1%201.75s-2.1-.7-2.1-1.75c0-.85.75-1.85%202.1-3.35z%22%2F%3E%3Cpath%20d%3D%22M3.2%2020h17.6%22%2F%3E%3Cpath%20d%3D%22M10.4%2020v-3.1a1.6%201.6%200%200%201%203.2%200V20%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5.2%2020v-7.4a6.8%206.8%200%200%201%2013.6%200V20%22%2F%3E%3Cpath%20d%3D%22M12%203.2c1.35%201.5%202.1%202.5%202.1%203.35%200%201.05-.94%201.75-2.1%201.75s-2.1-.7-2.1-1.75c0-.85.75-1.85%202.1-3.35z%22%2F%3E%3Cpath%20d%3D%22M3.2%2020h17.6%22%2F%3E%3Cpath%20d%3D%22M10.4%2020v-3.1a1.6%201.6%200%200%201%203.2%200V20%22%2F%3E%3C%2Fsvg%3E")}
 .nav button:nth-child(3) .ic{-webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205.6A2.6%202.6%200%200%201%206.6%203H19v18H6.6A2.6%202.6%200%200%200%204%2018.4z%22%2F%3E%3Cpath%20d%3D%22M4%2018.4A2.6%202.6%200%200%201%206.6%2015.8H19%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205.6A2.6%202.6%200%200%201%206.6%203H19v18H6.6A2.6%202.6%200%200%200%204%2018.4z%22%2F%3E%3Cpath%20d%3D%22M4%2018.4A2.6%202.6%200%200%201%206.6%2015.8H19%22%2F%3E%3C%2Fsvg%3E")}
 .nav button:nth-child(4) .ic{-webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%226.6%22%20height%3D%226.6%22%20rx%3D%221.7%22%2F%3E%3Crect%20x%3D%2213.4%22%20y%3D%224%22%20width%3D%226.6%22%20height%3D%226.6%22%20rx%3D%221.7%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2213.4%22%20width%3D%226.6%22%20height%3D%226.6%22%20rx%3D%221.7%22%2F%3E%3Crect%20x%3D%2213.4%22%20y%3D%2213.4%22%20width%3D%226.6%22%20height%3D%226.6%22%20rx%3D%221.7%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%226.6%22%20height%3D%226.6%22%20rx%3D%221.7%22%2F%3E%3Crect%20x%3D%2213.4%22%20y%3D%224%22%20width%3D%226.6%22%20height%3D%226.6%22%20rx%3D%221.7%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2213.4%22%20width%3D%226.6%22%20height%3D%226.6%22%20rx%3D%221.7%22%2F%3E%3Crect%20x%3D%2213.4%22%20y%3D%2213.4%22%20width%3D%226.6%22%20height%3D%226.6%22%20rx%3D%221.7%22%2F%3E%3C%2Fsvg%3E")}
+
+/* ---------- reciter picker ---------- */
+.recBar{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px;border-bottom:1px solid rgba(243,209,154,.10);background:rgba(11,15,34,.92)}
+.recBtn{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.06);border:1px solid rgba(243,209,154,.18);border-radius:99px;padding:6px 13px;color:var(--mut);font-family:inherit;font-size:11.5px;cursor:pointer;min-height:34px;transition:background .16s,border-color .16s}
+.recBtn:active{background:rgba(255,255,255,.1);border-color:rgba(243,209,154,.4)}
+.recBtn svg{color:var(--gold2);flex:0 0 auto}
+.recBtn b{color:var(--gold);font-weight:600;font-size:13px}
+.recBtn i{font-style:normal;color:var(--gold2);font-size:15px;line-height:1;opacity:.75;margin-right:-2px}
+.recRow{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.07);color:var(--ink);font-family:inherit;font-size:15px;padding:14px 4px;cursor:pointer;text-align:right;min-height:50px}
+.recRow:last-child{border-bottom:0}
+.recRow span{flex:1}
+.recRow em{font-style:normal;font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.recRow i{font-style:normal;width:18px;text-align:center;color:var(--gold);font-size:15px}
+.recRow.on span{color:var(--gold);font-weight:600}
+
+/* ---------- more tab: settings + about ---------- */
+.setRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 14px;margin:0 0 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.setRow:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.setRow label,.setRow b{font-size:14.5px;font-weight:600;color:var(--ink)}
+.setCol{flex-direction:column;align-items:stretch;gap:9px}
+.setCol .hint{margin:0}
+.aboutCard{text-align:center;padding:20px 17px}
+.aboutLine{font-size:13px;color:var(--mut);margin:0 0 5px}
+.aboutLine b{color:var(--gold);font-weight:600}
+.aboutBy{font-size:15px;color:var(--ink);margin:12px 0 15px;font-weight:600}
+
+.adhMore{width:100%;margin-top:14px}
+
+#page-more .stHead{margin:4px 2px 8px}
+#page-more > .card{margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -793,7 +823,7 @@ body::-webkit-scrollbar,.readerBody::-webkit-scrollbar{width:0}
     <section class="card">
       <div class="chead">
         <h2><span class="dot"></span>مواقيت اليوم</h2>
-        <select id="city" aria-label="المدينة"></select>
+        <span class="hint" id="cityNow" style="margin:0"></span>
       </div>
       <div class="times" id="times">
         <div class="t"><span>الفجر</span><b>—</b></div>
@@ -803,9 +833,7 @@ body::-webkit-scrollbar,.readerBody::-webkit-scrollbar{width:0}
         <div class="t"><span>المغرب</span><b>—</b></div>
         <div class="t"><span>العشاء</span><b>—</b></div>
       </div>
-      <p class="hint" id="prayerNote2">المواقيت من Aladhan بطريقة الهيئة المصرية العامة للمساحة.</p>
-      <button class="notifBtn" id="notifBtn" type="button">شغّلي تنبيهات الصلاة</button>
-      <p class="hint" id="notifNote">التنبيه بيشتغل والصفحة مفتوحة بس — المتصفح مبيقدرش ينبّه في الخلفية من غير سيرفر. لو وافقت على الإشعارات، هيطلعلك إشعار من الموبايل كمان وقت الأذان.</p>
+      <p class="hint" id="prayerNote2">المواقيت من Aladhan بطريقة الهيئة المصرية العامة للمساحة. تقدري تغيّري المدينة من «المزيد ← إعدادات».</p>
     </section>
 
     <section class="card">
@@ -1005,24 +1033,56 @@ body::-webkit-scrollbar,.readerBody::-webkit-scrollbar{width:0}
   <section class="page" id="page-more">
     <div class="pageHead">
       <h1>المزيد</h1>
-      <p>الزكاة والحكايات والأسماء الحسنى</p>
+      <p>العبادة والتعلّم وإعدادات التطبيق</p>
     </div>
+
+    <h3 class="stHead"><span>العبادة</span></h3>
     <section class="card">
       <div class="moreList">
-        <button type="button" class="moreRow" id="storiesRow"><span>قصص</span><b>‹</b></button>
         <button type="button" class="moreRow" data-go="zakat"><span>الزكاة والصدقة</span><b>‹</b></button>
         <button type="button" class="moreRow" data-go="names"><span>أسماء الله الحسنى</span><b>‹</b></button>
-        <button type="button" class="moreRow" data-go="mem"><span>المحفّظ</span><b>‹</b></button>
         <button type="button" class="moreRow" data-go="wudu"><span>الوضوء خطوة بخطوة</span><b>‹</b></button>
         <button type="button" class="moreRow" data-go="aware"><span>سنن وأشياء تعرفها</span><b>‹</b></button>
-        <button type="button" class="moreRow" data-go="kids"><span>حكايات الصحابة</span><b>‹</b></button>
       </div>
     </section>
 
-    <section class="card" id="installCard" style="display:none">
-      <div class="chead" style="margin-bottom:10px"><h2><span class="dot"></span>تثبيت التطبيق</h2></div>
-      <p class="hint" id="installNote" style="margin:0">تقدر تثبّتي الصفحة على الشاشة الرئيسية وتفتح زي أي تطبيق، وتشتغل من غير نت.</p>
-      <button class="notifBtn" id="installBtn" type="button">ثبّتي على الشاشة الرئيسية</button>
+    <h3 class="stHead"><span>التعلّم</span></h3>
+    <section class="card">
+      <div class="moreList">
+        <button type="button" class="moreRow" id="storiesRow"><span>قصص — الأنبياء والقرآن والصحابة</span><b>‹</b></button>
+        <button type="button" class="moreRow" data-go="mem"><span>المحفّظ</span><b>‹</b></button>
+        <button type="button" class="moreRow" data-go="kids"><span>جزء عمّ والاختبار</span><b>‹</b></button>
+      </div>
+    </section>
+
+    <h3 class="stHead"><span>إعدادات</span></h3>
+    <section class="card">
+      <div class="setRow">
+        <label for="city">المدينة</label>
+        <select id="city" aria-label="المدينة"></select>
+      </div>
+      <div class="setRow setCol">
+        <div>
+          <b>تنبيهات الصلاة</b>
+          <p class="hint" id="notifNote">التنبيه بيشتغل والصفحة مفتوحة بس — المتصفح مبيقدرش ينبّه في الخلفية من غير سيرفر. لو وافقت على الإشعارات، هيطلعلك إشعار من الموبايل كمان وقت الأذان.</p>
+        </div>
+        <button class="notifBtn" id="notifBtn" type="button">شغّلي تنبيهات الصلاة</button>
+      </div>
+      <div class="setRow setCol" id="installCard" style="display:none">
+        <div>
+          <b>تثبيت التطبيق</b>
+          <p class="hint" id="installNote">تقدر تثبّتي الصفحة على الشاشة الرئيسية وتفتح زي أي تطبيق، وتشتغل من غير نت.</p>
+        </div>
+        <button class="notifBtn" id="installBtn" type="button">ثبّتي على الشاشة الرئيسية</button>
+      </div>
+    </section>
+
+    <h3 class="stHead"><span>عن التطبيق</span></h3>
+    <section class="card aboutCard">
+      <p class="aboutLine">رمضان ١٤٤٨ — صفحة العيلة</p>
+      <p class="aboutLine"><span>الإصدار </span><b id="appVer">—</b></p>
+      <p class="aboutBy">من أحمد مجدي</p>
+      <button class="notifBtn" id="shareBtn" type="button">شارك التطبيق</button>
     </section>
   </section>
 
@@ -1111,6 +1171,12 @@ body::-webkit-scrollbar,.readerBody::-webkit-scrollbar{width:0}
     <button id="listenRepeat" type="button" class="listen" aria-label="تكرار"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5A4.5 4.5 0 0 1 8.5 5H18"/><path d="M15.5 2.5 18 5l-2.5 2.5"/><path d="M20 14.5A4.5 4.5 0 0 1 15.5 19H6"/><path d="M8.5 21.5 6 19l2.5-2.5"/></svg></button>
     <button id="listenBtn" type="button" class="listen" aria-label="سماع السورة">▶</button>
   </div>
+  <div class="recBar" id="recBar">
+    <button type="button" class="recBtn" id="recBtn" aria-label="اختاري القارئ">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a2.7 2.7 0 0 1 2.7 2.7v5.3a2.7 2.7 0 0 1-5.4 0V6.2A2.7 2.7 0 0 1 12 3.5z"/><path d="M6.5 11.2a5.5 5.5 0 0 0 11 0"/><path d="M12 16.7V20"/><path d="M9 20h6"/></svg>
+      <span>القارئ</span><b id="recName">العفاسي</b><i aria-hidden="true">‹</i>
+    </button>
+  </div>
   <div class="readerBody" id="readerBody"></div>
 </div>
 
@@ -1137,6 +1203,11 @@ body::-webkit-scrollbar,.readerBody::-webkit-scrollbar{width:0}
     <div class="readerTitles"><b id="stTitle">قصص</b><span id="stSub"></span></div>
   </div>
   <div class="readerBody" id="stBody"></div>
+</div>
+
+<div class="sheet" id="recSheet">
+  <div class="sheetBar"><b>القارئ</b><button id="recClose" type="button">إغلاق</button></div>
+  <div class="sheetBody" id="recBody"></div>
 </div>
 
 <div class="sheet" id="tfSheet">
@@ -1691,6 +1762,7 @@ var ORDER = ["fajr","sunrise","dhuhr","asr","maghrib","isha"];
 
 function renderTimes(){
   if($("iftarCity")) $("iftarCity").textContent = city().name;
+  if($("cityNow")) $("cityNow").textContent = city().name;
   var cells = document.querySelectorAll("#times .t");
   for(var i=0;i<ORDER.length;i++){
     var b = cells[i].querySelector("b");
@@ -1796,6 +1868,7 @@ function renderDua(){
 
 /* ---------- adhkar ---------- */
 var tab = (new Date().getHours() < 12) ? "morning" : "evening";
+var adhMore = false;
 function adhState(){
   var dk = todayKey();
   S.adh = S.adh || {};
@@ -1812,7 +1885,8 @@ function renderAdh(){
   }
   var list = ADHKAR[tab], box = $("adhList");
   box.innerHTML = "";
-  list.forEach(function(item, i){
+  var showN = adhMore ? list.length : Math.min(3, list.length);
+  list.slice(0, showN).forEach(function(item, i){
     var st = adhState();
     var c = st[i] || 0;
     var done = c >= item.n;
@@ -1847,6 +1921,14 @@ function renderAdh(){
     row.appendChild(tap);
     box.appendChild(row);
   });
+  if(list.length > 3){
+    var more = document.createElement("button");
+    more.type = "button";
+    more.className = "ghost adhMore";
+    more.textContent = adhMore ? "اقلبي" : ("شوفي الباقي (" + arNum(list.length - 3) + ")");
+    more.addEventListener("click", function(){ adhMore = !adhMore; renderAdh(); });
+    box.appendChild(more);
+  }
 }
 
 /* ---------- khatma ---------- */
@@ -2273,11 +2355,49 @@ window.addEventListener("popstate", function(ev){
   navPopTo(d);
 });
 
+/* ---------- app version + share ---------- */
+var APP_VER = 7;
+var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
+function renderAbout(){
+  var v = $("appVer");
+  if(v) v.textContent = arNum(APP_VER);
+}
+function shareApp(){
+  var data = {title: "رمضان ١٤٤٨ — صفحة العيلة", text: "صفحة رمضان: المواقيت والقرآن والأذكار والقصص", url: APP_URL};
+  if(navigator.share){
+    navigator.share(data).catch(function(){});
+    return;
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(APP_URL).then(function(){
+      toast("اتنسخ اللينك — ابعته لأي حد");
+    }).catch(function(){ copyFallback(); });
+    return;
+  }
+  copyFallback();
+}
+function copyFallback(){
+  try {
+    var ta = document.createElement("textarea");
+    ta.value = APP_URL;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-100px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, APP_URL.length);
+    var ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    toast(ok ? "اتنسخ اللينك — ابعته لأي حد" : "اللينك: " + APP_URL);
+  } catch(e){
+    toast("اللينك: " + APP_URL);
+  }
+}
+
 /* ---------- home: hero + progress ---------- */
 var tbSig = "";
 function renderHeroNext(){
-  var nm = $("heroNextName"), tm = $("heroNextTime");
+  var nm = $("heroNextName"), tm = $("heroNextTime"), pill = $("heroNext");
   if(!nm || !tm) return;
+  if(pill) pill.style.display = inSeason() ? "" : "none";
   var np = nextPrayer();
   if(!np){ nm.textContent = "—"; tm.textContent = ""; return; }
   var sig = np.name + "|" + np.t;
@@ -2384,6 +2504,8 @@ function setReaderHead(t, s){
 }
 function renderSurahList(){
   readerView = "list";
+  var rb = $("recBar");
+  if(rb) rb.style.display = "none";
   stopAudio();
   setReaderHead("المصحف", "١١٤ سورة");
   var body = $("readerBody");
@@ -2405,6 +2527,9 @@ function renderSurahList(){
 }
 function renderSurah(n){
   readerView = "surah";
+  var rb = $("recBar");
+  if(rb) rb.style.display = "flex";
+  renderRecBar();
   var arr = QURAN[n-1];
   setReaderHead("سورة " + SURAH_NAMES[n-1], arNum(arr.length) + " آية · " + SURAH_TYPE[n-1]);
   var body = $("readerBody");
@@ -2536,7 +2661,31 @@ function renderMonths(){
 }
 
 /* ---------- quran audio (ayah by ayah) ---------- */
-var AYAH_AUDIO = "https://cdn.islamic.network/quran/audio/128/ar.alafasy/";
+var AYAH_AUDIO = "https://cdn.islamic.network/quran/audio/";
+var RECITERS = [
+  {id: "ar.alafasy", n: "مشاري راشد العفاسي", s: "العفاسي", b: 128},
+  {id: "ar.husary", n: "محمود خليل الحصري", s: "الحصري", b: 128},
+  {id: "ar.husarymujawwad", n: "الحصري (مجوّد)", s: "الحصري مجوّد", b: 128},
+  {id: "ar.minshawi", n: "محمد صديق المنشاوي", s: "المنشاوي", b: 128},
+  {id: "ar.mahermuaiqly", n: "ماهر المعيقلي", s: "المعيقلي", b: 128},
+  {id: "ar.shaatree", n: "أبو بكر الشاطري", s: "الشاطري", b: 128},
+  {id: "ar.muhammadayyoub", n: "محمد أيوب", s: "أيوب", b: 128},
+  {id: "ar.ahmedajamy", n: "أحمد بن علي العجمي", s: "العجمي", b: 128},
+  {id: "ar.hudhaify", n: "علي الحذيفي", s: "الحذيفي", b: 128},
+  {id: "ar.abdulbasitmurattal", n: "عبد الباسط عبد الصمد (مرتل)", s: "عبد الباسط", b: 64},
+  {id: "ar.abdurrahmaansudais", n: "عبد الرحمن السديس", s: "السديس", b: 64},
+  {id: "ar.minshawimujawwad", n: "المنشاوي (مجوّد)", s: "المنشاوي مجوّد", b: 64},
+  {id: "ar.saoodshuraym", n: "سعود الشريم", s: "الشريم", b: 64}
+];
+var audioReciter = (function(){
+  var id = S && S.reciter;
+  for(var i = 0; i < RECITERS.length; i++){ if(RECITERS[i].id === id) return id; }
+  return "ar.alafasy";
+})();
+function reciter(){
+  for(var i = 0; i < RECITERS.length; i++){ if(RECITERS[i].id === audioReciter) return RECITERS[i]; }
+  return RECITERS[0];
+}
 var AYAH_OFF = null;
 var audio = null, audioPre = null, audioSurah = 0, audioAyah = 0, audioRepeat = false;
 var audioPlaying = false, audioLoading = false, audioStale = true, audioSuppress = false;
@@ -2550,8 +2699,8 @@ function ayahOffset(){
   return o;
 }
 function ayahUrl(s, a){
-  var off = ayahOffset();
-  return AYAH_AUDIO + (off[s - 1] + a) + ".mp3";
+  var off = ayahOffset(), r = reciter();
+  return AYAH_AUDIO + r.b + "/" + r.id + "/" + (off[s - 1] + a) + ".mp3";
 }
 function listenMsg(t){
   var m = $("listenMsg");
@@ -2686,6 +2835,53 @@ function toggleAudio(){
     return;
   }
   playAyah(audioSurah, audioAyah || 1, true);
+}
+
+/* ---------- reciter picker ---------- */
+function renderRecBar(){
+  var el = $("recName");
+  if(el) el.textContent = reciter().s;
+}
+function renderRecList(){
+  var box = $("recBody");
+  if(!box) return;
+  box.innerHTML = "";
+  RECITERS.forEach(function(r){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "recRow" + (r.id === audioReciter ? " on" : "");
+    var nm = document.createElement("span"); nm.textContent = r.n;
+    var q = document.createElement("em"); q.textContent = arNum(r.b) + " ك";
+    var ck = document.createElement("i"); ck.textContent = (r.id === audioReciter) ? "✓" : "";
+    b.appendChild(nm); b.appendChild(q); b.appendChild(ck);
+    b.addEventListener("click", function(){ setReciter(r.id); });
+    box.appendChild(b);
+  });
+}
+function closeRecNow(){ var s = $("recSheet"); if(s) s.classList.remove("on"); }
+function openRecPicker(){
+  renderRecList();
+  $("recSheet").classList.add("on");
+  navPush("reciter", closeRecNow);
+}
+function closeRec(){
+  if(navBack()) return;
+  closeRecNow();
+}
+function setReciter(id){
+  var found = null;
+  for(var i = 0; i < RECITERS.length; i++){ if(RECITERS[i].id === id) found = RECITERS[i]; }
+  if(!found){ return; }
+  closeRec();
+  if(id === audioReciter) return;
+  audioReciter = id;
+  S.reciter = id;
+  persist();
+  renderRecBar();
+  toast("القارئ: " + found.n);
+  if(audioPlaying && audioSurah && audioAyah){
+    playAyah(audioSurah, audioAyah, true);
+  }
 }
 
 /* ---------- qibla compass ---------- */
@@ -3277,14 +3473,14 @@ function setupPWA(){
   var ua = navigator.userAgent || "";
   var iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   if(iOS){
-    card.style.display = "block";
+    card.style.display = "";
     note.textContent = "على الآيفون: من زرار المشاركة اللي فوق ← «إضافة إلى الشاشة الرئيسية». بعدها هتفتح زي أي تطبيق.";
     btn.style.display = "none";
   }
   window.addEventListener("beforeinstallprompt", function(e){
     e.preventDefault();
     deferredInstall = e;
-    card.style.display = "block";
+    card.style.display = "";
     btn.style.display = "";
   });
   btn.addEventListener("click", function(){
@@ -3323,6 +3519,7 @@ function init(){
   document.querySelectorAll("#adhTabs button").forEach(function(b){
     b.addEventListener("click", function(){
       tab = b.getAttribute("data-tab");
+      adhMore = false;
       renderAdh();
     });
   });
@@ -3423,6 +3620,10 @@ function init(){
     if(readerView === "surah") renderSurahList(); else closeReaderNow();
   });
   $("listenBtn").addEventListener("click", toggleAudio);
+  $("recBtn").addEventListener("click", openRecPicker);
+  $("shareBtn").addEventListener("click", shareApp);
+  renderAbout();
+  $("recClose").addEventListener("click", function(){ closeRec(); });
   $("qbStart").addEventListener("click", qbStart);
   setupNotif();
   $("hdBrowse").addEventListener("click", openHadiths);
