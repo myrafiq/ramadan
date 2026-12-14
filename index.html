@@ -3092,7 +3092,7 @@ function applyReading(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 11;
+var APP_VER = 12;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -3491,14 +3491,18 @@ function ensureAudio(){
   if(audio) return audio;
   audio = new Audio();
   audio.preload = "auto";
+  try { audio.setAttribute("playsinline", ""); audio.setAttribute("webkit-playsinline", ""); } catch(e){}
   audio.addEventListener("playing", function(){
     audioLoading = false; audioPlaying = true; audioSuppress = false;
     listenMsg("");
     updateListenBtn();
+    msMeta(); msState("playing");
   });
   audio.addEventListener("pause", function(){
     if(audioSuppress) return;
     audioPlaying = false; updateListenBtn();
+    msState(msForceNone ? "none" : "paused");
+    msForceNone = false;
   });
   audio.addEventListener("ended", onAyahEnd);
   audio.addEventListener("error", function(){
@@ -3539,6 +3543,7 @@ function playAyah(s, a, userTap){
   if(a > arr.length) return;
   audioSurah = s; audioAyah = a; audioStale = false;
   if(userTap){ audioLoading = true; listenMsg(""); }
+  msMeta(); msState("playing");
   audioSuppress = true;
   markAyah(a, true);
   audio.src = ayahUrl(s, a);
@@ -3565,6 +3570,7 @@ function onAyahEnd(){
 }
 function setAudioForSurah(n){
   audioSurah = n; audioAyah = 1; audioStale = true;
+  msMeta(); msState("none");
   audioPlaying = false; audioLoading = false; audioSuppress = false;
   if(audio){ try { audio.pause(); } catch(e){} }
   if(audioPre){ try { audioPre.removeAttribute("src"); } catch(e){} }
@@ -3573,7 +3579,9 @@ function setAudioForSurah(n){
 }
 function stopAudio(){
   audioPlaying = false; audioLoading = false; audioSuppress = false;
+  msForceNone = true;
   if(audio){ try { audio.pause(); } catch(e){} }
+  msState("none");
   listenMsg("");
   updateListenBtn();
 }
@@ -3597,6 +3605,87 @@ function toggleAudio(){
     return;
   }
   playAyah(audioSurah, audioAyah || 1, true);
+}
+
+/* ---------- media session (lock screen + background playback) ---------- */
+var MS_HANDLERS = {}, msForceNone = false;
+function msSupported(){
+  return !!(navigator.mediaSession && window.MediaMetadata);
+}
+function msArtwork(){
+  var base = location.href.replace(/[^\/]*$/, "");
+  return [
+    {src: base + "icon-192.png", sizes: "192x192", type: "image/png"},
+    {src: base + "icon-512.png", sizes: "512x512", type: "image/png"}
+  ];
+}
+function msSurahName(s){
+  var n = SURAH_NAMES[s - 1] || "";
+  try {
+    n = n.replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g, "").replace(/\u0671/g, "\u0627");
+  } catch(e){}
+  return n;
+}
+function msMeta(){
+  if(!msSupported()) return;
+  if(!audioSurah || !QURAN[audioSurah - 1]) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: "سورة " + msSurahName(audioSurah),
+      artist: reciter().n,
+      album: "القرآن الكريم",
+      artwork: msArtwork()
+    });
+  } catch(e){}
+}
+function msState(st){
+  if(!msSupported()) return;
+  try { navigator.mediaSession.playbackState = st; } catch(e){}
+}
+function msPlay(){
+  ensureAudio();
+  if(audio && audio.src && !audio.ended && audio.currentTime > 0){
+    var p = audio.play();
+    if(p && p.catch) p.catch(function(){ audioFail(); });
+    return;
+  }
+  if(audioSurah && QURAN[audioSurah - 1]){ playAyah(audioSurah, audioAyah || 1, false); return; }
+  toast("افتحي سورة الأول");
+}
+function msPause(){
+  if(audio){ try { audio.pause(); } catch(e){} }
+  audioPlaying = false; updateListenBtn(); msState("paused");
+}
+function msNext(){
+  if(!audioSurah || !QURAN[audioSurah - 1]) return;
+  var arr = QURAN[audioSurah - 1];
+  if(audioAyah < arr.length) playAyah(audioSurah, audioAyah + 1, false);
+  else toast("دي آخر آية في السورة");
+}
+function msPrev(){
+  if(!audioSurah || !QURAN[audioSurah - 1]) return;
+  if(audioAyah > 1){ playAyah(audioSurah, audioAyah - 1, false); return; }
+  if(audio){
+    try {
+      audio.currentTime = 0;
+      var p = audio.play();
+      if(p && p.catch) p.catch(function(){ audioFail(); });
+    } catch(e){}
+  }
+}
+function msInit(){
+  if(!msSupported()) return;
+  MS_HANDLERS = {
+    play: msPlay,
+    pause: msPause,
+    stop: function(){ stopAudio(); },
+    previoustrack: msPrev,
+    nexttrack: msNext
+  };
+  Object.keys(MS_HANDLERS).forEach(function(k){
+    try { navigator.mediaSession.setActionHandler(k, MS_HANDLERS[k]); } catch(e){}
+  });
+  msMeta();
 }
 
 /* ---------- alert schedule (best effort) ---------- */
@@ -3744,6 +3833,7 @@ function setReciter(id){
   if(id === audioReciter) return;
   audioReciter = id;
   S.reciter = id;
+  if(audioSurah) msMeta();
   persist();
   renderRecBar();
   toast("القارئ: " + found.n);
@@ -4447,6 +4537,7 @@ function init(){
   });
 
   renderDua(); renderHadith(); renderAdh(); renderKhatma(); renderHifz(); renderSadaqa(); renderZakat(); renderFk(); renderSalah(); renderFast(); renderMonths(); renderTasbih(); renderStories(); renderJuz(); renderNames(); renderAware(); renderQuiz(true); renderKidsAdh();
+  try { msInit(); } catch(e){}
   applySeason(); renderHijri();
   renderHeader(); loadPrayers();
   document.querySelectorAll("#nav button").forEach(function(b){
