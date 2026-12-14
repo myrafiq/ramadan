@@ -3357,7 +3357,7 @@ function applyReading(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 14;
+var APP_VER = 15;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -3749,36 +3749,114 @@ function markAyah(a, scroll){
     catch(e){ try { el.scrollIntoView(); } catch(e2){} }
   }
 }
-function audioFail(){
+var audioWant = false, audioErr = 0, audioWatch = null;
+var audioAlt = null;
+var SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=";
+
+function clearWatch(){ if(audioWatch){ clearInterval(audioWatch); audioWatch = null; } }
+function audioFail(msg){
+  audioWant = false;
   audioLoading = false; audioPlaying = false; audioSuppress = false;
-  markAyah(0, false);
+  clearWatch();
   updateListenBtn();
-  listenMsg("التلاوة مش راضية تشتغل — يمكن مفيش نت أو السيرفر مش متاح دلوقتي. النص لسه بيتقري عادي، وجرّبي تاني بعد شوية.");
-  toast("التلاوة مش شغالة — يمكن مفيش نت");
+  mpSync();
+  msState("paused");
+  listenMsg("التلاوة وقفت — يمكن مفيش نت أو السيرفر مش متاح دلوقتي. دوس ▶ عشان تكمّل، والنص لسه بيتقري عادي.");
+  toast(msg || "التلاوة وقفت — دوس ▶ عشان تكمّل");
 }
-function ensureAudio(){
-  if(audio) return audio;
-  audio = new Audio();
-  audio.preload = "auto";
-  try { audio.setAttribute("playsinline", ""); audio.setAttribute("webkit-playsinline", ""); } catch(e){}
-  audio.addEventListener("playing", function(){
-    audioLoading = false; audioPlaying = true; audioSuppress = false;
+function startWatch(){
+  clearWatch();
+  var last = -1, idle = 0;
+  audioWatch = setInterval(function(){
+    if(!audioWant || !audio || audio.paused) return;
+    var t = audio.currentTime;
+    if(Math.abs(t - last) < 0.01) idle++; else idle = 0;
+    last = t;
+    if(idle >= 12){ clearWatch(); retryAyah("stall"); }
+  }, 1000);
+}
+function retryAyah(why){
+  if(!audioSurah || !audioWant) return;
+  if(audioErr >= 2){
+    audioErr = 0;
+    var arr = QURAN[audioSurah - 1] || [];
+    if(audioAyah < arr.length){ playAyah(audioSurah, audioAyah + 1, false, true); return; }
+    audioFail("الصوت وقف عند آخر آية — دوس ▶ عشان تكمّل");
+    return;
+  }
+  audioErr++;
+  var s = audioSurah, a = audioAyah;
+  setTimeout(function(){
+    if(!audioWant) return;
+    if(audioSurah !== s || audioAyah !== a) return;
+    playAyah(s, a, false, true);
+  }, 900);
+}
+function mkAudio(){
+  var el = new Audio();
+  el.preload = "auto";
+  try { el.setAttribute("playsinline", ""); el.setAttribute("webkit-playsinline", ""); } catch(e){}
+  el.addEventListener("playing", function(ev){
+    if(ev.target !== audio) return;
+    audioLoading = false; audioPlaying = true; audioSuppress = false; audioErr = 0;
     listenMsg("");
     updateListenBtn();
     msMeta(); msState("playing");
+    startWatch();
+    prefetchAlt();
   });
-  audio.addEventListener("pause", function(){
+  el.addEventListener("pause", function(ev){
+    if(ev.target !== audio) return;
     if(audioSuppress) return;
     audioPlaying = false; updateListenBtn();
     msState(msForceNone ? "none" : "paused");
     msForceNone = false;
+    if(!audioWant) clearWatch();
   });
-  audio.addEventListener("ended", onAyahEnd);
-  audio.addEventListener("error", function(){
-    if(audioStale || !audio.src) return;
-    audioFail();
+  el.addEventListener("ended", function(ev){
+    if(ev.target !== audio) return;
+    onAyahEnd();
   });
+  el.addEventListener("error", function(ev){
+    if(ev.target !== audio) return;
+    if(!audioWant || !audio.src) return;
+    if(audio.error && audio.error.code === 1) return;
+    if(audioSurah && audio.src !== ayahUrl(audioSurah, audioAyah)) return;
+    retryAyah("error");
+  });
+  return el;
+}
+function ensureAudio(){
+  if(audio) return audio;
+  audio = mkAudio();
+  audioAlt = mkAudio();
   return audio;
+}
+/* Chrome and iOS only let an element play after a gesture. Unlocking the spare
+   element once, with a silent clip, keeps the next ayah startable later. */
+function unlockAlt(){
+  if(!audioAlt || audioAlt.__unlocked) return;
+  audioAlt.__unlocked = true;
+  try {
+    audioAlt.src = SILENT;
+    audioAlt.volume = 0;
+    var p = audioAlt.play();
+    if(p && p.catch) p.catch(function(){});
+    audioAlt.pause();
+  } catch(e){}
+}
+function prefetchAlt(){
+  if(!audioAlt || !audioSurah) return;
+  var arr = QURAN[audioSurah - 1] || [];
+  var n = audioAyah + 1;
+  if(n > arr.length) return;
+  if(audioAlt.__s === audioSurah && audioAlt.__a === n) return;
+  try {
+    audioAlt.__s = audioSurah; audioAlt.__a = n;
+    audioAlt.src = ayahUrl(audioSurah, n);
+    audioAlt.volume = 0;
+    audioAlt.load();
+  } catch(e){}
 }
 function updateListenBtn(){
   var b = $("listenBtn");
@@ -3802,57 +3880,100 @@ function updateListenBtn(){
   b.classList.toggle("playing", audioPlaying);
   b.setAttribute("aria-label", audioPlaying ? "إيقاف مؤقت" : "سماع السورة");
 }
-function preloadNext(s, a){
-  try {
-    var arr = QURAN[s - 1];
-    if(!arr || a + 1 > arr.length) return;
-    if(!audioPre) audioPre = new Audio();
-    audioPre.preload = "auto";
-    audioPre.src = ayahUrl(s, a + 1);
-  } catch(e){}
-}
-function playAyah(s, a, userTap){
+function playAyah(s, a, userTap, isRetry){
   ensureAudio();
   var arr = QURAN[s - 1];
   if(!arr) return;
   if(a < 1) a = 1;
   if(a > arr.length) return;
-  audioSurah = s; audioAyah = a; audioStale = false; audioActive = true;
-  if(userTap){ audioLoading = true; listenMsg(""); }
+  if(!isRetry) audioErr = 0;
+  audioSurah = s; audioAyah = a; audioStale = false; audioActive = true; audioWant = true;
+  if(userTap){ audioLoading = true; listenMsg(""); unlockAlt(); }
   msMeta(); msState("playing");
   savePlayer(); mpSync();
   audioSuppress = true;
   markAyah(a, true);
-  audio.src = ayahUrl(s, a);
-  var p = audio.play();
-  if(p && p.catch) p.catch(function(){ if(!audioPlaying) audioFail(); });
-  preloadNext(s, a);
+  var url = ayahUrl(s, a);
+  try { audio.src = url; } catch(e){}
+  if(!audio.src){ retryAyah("nosrc"); return; }
+  var p = null;
+  try { p = audio.play(); } catch(e){ p = null; }
+  if(p && p.catch) p.catch(function(err){
+    audioSuppress = false;
+    if(!audioWant) return;
+    var name = (err && err.name) || "";
+    if(name === "NotAllowedError" || name === "SecurityError"){
+      audioWant = false; audioPlaying = false; audioLoading = false;
+      clearWatch();
+      updateListenBtn(); mpSync(); msState("paused");
+      toast("المتصفح وقف الصوت — دوس ▶ عشان يكمّل");
+      return;
+    }
+    if(name === "AbortError") return;
+    retryAyah("play");
+  });
+  if(p && p.then) p.then(function(){ audioErr = 0; startWatch(); }, function(){});
   updateListenBtn();
 }
+/* hand the next ayah to the already-unlocked spare element: no fresh gesture needed */
+function chainToNext(){
+  var arr = QURAN[audioSurah - 1] || [];
+  var s = audioSurah, n = audioAyah + 1;
+  if(n > arr.length) return false;
+  if(!audioAlt) return false;
+  var alt = audioAlt;
+  if(alt.__s !== s || alt.__a !== n) return false;
+  if(alt.error) return false;
+  try {
+    alt.volume = 1;
+    var p = alt.play();
+    if(p && p.catch) p.catch(function(){ playAyah(s, n, false, true); });
+  } catch(e){ return false; }
+  var old = audio;
+  audio = alt;
+  audioAlt = old;
+  audioSuppress = true;
+  try { old.pause(); } catch(e){}
+  audioSurah = s; audioAyah = n; audioStale = false;
+  audioActive = true; audioWant = true; audioPlaying = true;
+  msMeta(); msState("playing");
+  savePlayer(); mpSync(); markAyah(n, true); updateListenBtn();
+  startWatch();
+  prefetchAlt();
+  return true;
+}
 function onAyahEnd(){
+  clearWatch();
   var s = audioSurah, a = audioAyah, arr = QURAN[s - 1] || [];
   if(audioRepeat){
     try {
       audioSuppress = true;
       audio.currentTime = 0;
       var rp = audio.play();
-      if(rp && rp.catch) rp.catch(function(){ audioFail(); });
+      if(rp && rp.catch) rp.catch(function(){ retryAyah("repeat"); });
       return;
     } catch(e){}
   }
-  if(a + 1 <= arr.length){ playAyah(s, a + 1, false); return; }
+  if(a + 1 <= arr.length){
+    if(chainToNext()) return;
+    playAyah(s, a + 1, false, false);
+    return;
+  }
   audioPlaying = false; audioLoading = false; audioSuppress = false;
-  audioActive = false;
+  audioActive = false; audioWant = false;
   updateListenBtn();
   clearPlayer();
   mpSync();
+  msState("none");
   toast("خلصت السورة");
 }
 function stopAudio(){
   audioPlaying = false; audioLoading = false; audioSuppress = false;
-  audioActive = false;
+  audioActive = false; audioWant = false;
+  clearWatch();
   msForceNone = true;
   if(audio){ try { audio.pause(); } catch(e){} }
+  if(audioAlt){ try { audioAlt.pause(); } catch(e){} }
   msState("none");
   listenMsg("");
   updateListenBtn();
@@ -3867,19 +3988,32 @@ function toggleAudio(){
   if(!audioSurah || !QURAN[audioSurah - 1]){ toast("افتحي سورة الأول"); return; }
   ensureAudio();
   if(audioPlaying){
+    audioWant = false;
     try { audio.pause(); } catch(e){}
     audioPlaying = false;
     updateListenBtn();
     return;
   }
+  audioWant = true;
   if(!audioStale && audio.src && !audio.ended && audio.currentTime > 0){
     listenMsg("");
     var p = audio.play();
-    if(p && p.catch) p.catch(function(){ audioFail(); });
+    if(p && p.catch) p.catch(function(){ playAyah(audioSurah, audioAyah || 1, true); });
     return;
   }
   playAyah(audioSurah, audioAyah || 1, true);
 }
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden) return;
+  updateListenBtn();
+  mpSync();
+  if(audioWant && audio && audio.paused && audioSurah){
+    try {
+      var p = audio.play();
+      if(p && p.catch) p.catch(function(){});
+    } catch(e){}
+  }
+});
 
 /* ---------- media session (lock screen + background playback) ---------- */
 var MS_HANDLERS = {}, msForceNone = false;
