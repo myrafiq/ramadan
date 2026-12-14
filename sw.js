@@ -1,5 +1,5 @@
 /* رمضان ١٤٤٨ — service worker */
-const VERSION = "ramadan-v54";
+const VERSION = "ramadan-v55";
 const CORE = [
   "./index.html",
   "./manifest.json",
