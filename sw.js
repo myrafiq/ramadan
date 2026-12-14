@@ -1,5 +1,5 @@
 /* رمضان ١٤٤٨ — service worker */
-const VERSION = "ramadan-v22";
+const VERSION = "ramadan-v24";
 const CORE = [
   "./index.html",
   "./manifest.json",
@@ -10,9 +10,15 @@ const CORE = [
   "./favicon-32.png"
 ];
 
+/* مهلة قصيرة لطلب الصفحة من النت قبل ما نرجع للمحفوظ */
+const NAV_TIMEOUT = 3500;
+
 self.addEventListener("install", (e) => {
   e.waitUntil(
-    caches.open(VERSION).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())
+    caches.open(VERSION)
+      // reload: نتفادى كاش المتصفح وقت التثبيت
+      .then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: "reload" }))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -24,6 +30,10 @@ self.addEventListener("activate", (e) => {
   );
 });
 
+function timeout(ms) {
+  return new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms));
+}
+
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
@@ -31,18 +41,20 @@ self.addEventListener("fetch", (e) => {
   let url;
   try { url = new URL(req.url); } catch (err) { return; }
 
-  // فتح الصفحة: جرّب النت الأول عشان التحديثات، ولو مفيش نت افتح المحفوظ
+  // فتح الصفحة: النت الأول بمهلة قصيرة، والمحفوظ للطوارئ فقط
   if (req.mode === "navigate") {
+    const net = fetch(req, { cache: "no-store" }).then((res) => {
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(VERSION).then((c) => c.put("./index.html", copy)).catch(() => {});
+      }
+      return res;
+    });
     e.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(VERSION).then((c) => c.put("./index.html", copy)).catch(() => {});
-          return res;
-        })
-        .catch(() =>
-          caches.match("./index.html", { ignoreSearch: true }).then((r) => r || caches.match("./index.html"))
-        )
+      Promise.race([net, timeout(NAV_TIMEOUT)]).catch(() =>
+        caches.match("./index.html", { ignoreSearch: true })
+          .then((r) => r || net)
+      )
     );
     return;
   }
