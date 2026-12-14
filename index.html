@@ -643,6 +643,82 @@ body::-webkit-scrollbar,.readerBody::-webkit-scrollbar{width:0}
 
 #page-more .stHead{margin:4px 2px 8px}
 #page-more > .card{margin-bottom:14px}
+
+/* ---------- alert schedule list ---------- */
+.alertList{display:flex;flex-wrap:wrap;gap:6px}
+.alertList span{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mut);
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:99px;padding:5px 10px}
+.alertList span b{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+.alertList span.past{opacity:.45}
+
+/* ---------- switch, time rows, tasks, khatma ---------- */
+.switch{width:48px;height:28px;border-radius:99px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);position:relative;cursor:pointer;flex:0 0 auto;padding:0;transition:background .18s,border-color .18s}
+.switch i{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#cfd4e4;transition:transform .18s,background .18s;display:block}
+.switch.on{background:var(--goldsoft);border-color:rgba(243,209,154,.45)}
+.switch.on i{background:var(--gold);transform:translateX(-20px)}
+.timeRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.timeRow label{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mut)}
+input[type=time],input[type=number]{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-family:inherit;font-size:13px;padding:8px 10px;min-height:40px;outline:none;font-variant-numeric:tabular-nums}
+input[type=number]{width:100%}
+.tasks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tasks button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:14px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);color:var(--ink);
+  font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .16s,border-color .16s,transform .12s}
+.tasks button:active{transform:scale(.97)}
+.tasks button.on{background:var(--goldsoft);border-color:rgba(243,209,154,.45);color:var(--gold)}
+.tasks button i{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(243,209,154,.35);display:block}
+.tasks button.on i{background:var(--gold);border-color:var(--gold)}
+.kpToday{margin-top:14px}
+.kpToday .subBtn{width:100%}
+.kpList{display:flex;flex-direction:column;gap:2px;max-height:340px;overflow-y:auto}
+.kpRow{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid rgba(255,255,255,.06);font-size:13.5px}
+.kpRow:last-child{border-bottom:0}
+.kpRow .n{flex:0 0 26px;height:26px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--gold)}
+.kpRow .d{flex:1;color:var(--mut);font-size:12px}
+.kpRow .r{font-variant-numeric:tabular-nums;color:var(--ink);font-size:12.5px}
+.kpRow button{background:none;border:1px solid rgba(255,255,255,.12);border-radius:10px;color:var(--mut);font-family:inherit;font-size:11.5px;padding:6px 10px;cursor:pointer;min-height:34px}
+.kpRow.on .d,.kpRow.on .r{color:var(--gold)}
+.kpRow.on button{background:var(--goldsoft);border-color:rgba(243,209,154,.4);color:var(--gold)}
+
+/* ---------- reading comfort ---------- */
+html.rd1 .ayat{font-size:26px}
+html.rd2 .ayat{font-size:29px}
+html.rd1 .storyBody p,html.rd1 .hadithText{font-size:17px}
+html.rd2 .storyBody p,html.rd2 .hadithText{font-size:18.5px}
+html.rd1 .duaText{font-size:20.5px}
+html.rd2 .duaText{font-size:22px}
+html.rlight .reader{background:#f8f2e6}
+html.rlight .readerBar{background:#efe5d2;border-bottom-color:rgba(120,90,40,.18)}
+html.rlight .readerBar button{background:#fffdf7;border-color:rgba(120,90,40,.18);color:#3a2f22}
+html.rlight .readerTitles b{color:#241b12}
+html.rlight .readerTitles span{color:#7b6a52}
+html.rlight .readerBody{color:#2a2118}
+html.rlight .readerBody .card{background:#fffdf7;border-color:rgba(120,90,40,.16);box-shadow:0 10px 26px -18px rgba(90,60,20,.5)}
+html.rlight .readerBody h2{color:#241b12}
+html.rlight .ayat,html.rlight .storyBody p,html.rlight .hadithText,html.rlight .basmala{color:#2a2118}
+html.rlight .listenNote,html.rlight .hint{color:#7b6a52}
+html.rlight .src{color:#8a6a3a}
+html.rlight .ayat .ayNum{color:#8a6a3a;border-color:rgba(120,90,40,.35)}
+html.rlight .ayLink.ayOn{background:rgba(200,160,80,.18);box-shadow:inset 0 0 0 1px rgba(160,120,50,.35)}
+html.rlight .stMor{background:rgba(200,160,80,.14);border-color:rgba(160,120,50,.3);color:#6b4f1e}
+html.rlight .stHead{color:#8a6a3a}
+html.rlight .recBar{background:#efe5d2;border-bottom-color:rgba(120,90,40,.16)}
+html.rlight .recBtn{background:#fffdf7;border-color:rgba(120,90,40,.18);color:#6b5a42}
+html.rlight .recBtn b{color:#8a5a1e}
+html.rlight .sheet{background:#f8f2e6}
+html.rlight .sheetBar{background:#efe5d2;border-bottom-color:rgba(120,90,40,.18)}
+html.rlight .sheetBar b{color:#8a5a1e}
+html.rlight .sheetBar button{background:#fffdf7;border-color:rgba(120,90,40,.2);color:#3a2f22}
+html.rlight .sheetBody{color:#2a2118}
+html.rlight .sheetBody p{color:#2a2118}
+
+/* share achievement icon button in the today bar */
+.todayBar #tbShare{
+  width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;
+  border-radius:12px;background:rgba(243,209,154,.10);border:1px solid rgba(243,209,154,.20);
+  color:var(--gold);
+}
+.todayBar #tbShare:active{background:rgba(243,209,154,.22)}
 </style>
 </head>
 <body>
@@ -720,8 +796,29 @@ body::-webkit-scrollbar,.readerBody::-webkit-scrollbar{width:0}
     <div class="todayBar" id="todayBar">
       <div class="tbTxt"><span>صلّيتي النهاردة</span><b id="tbCount">٠ من ٥</b></div>
       <div class="tbDots" id="tbDots"></div>
+      <button type="button" class="tbGo" id="tbShare" aria-label="شارك إنجاز النهاردة">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.6 12 3.8l3.8 3.8"/><path d="M5 14v5.2A1.8 1.8 0 0 0 6.8 21h10.4A1.8 1.8 0 0 0 19 19.2V14"/></svg>
+      </button>
       <button type="button" class="tbGo" data-nav="salah" aria-label="تابع الصلاة">‹</button>
     </div>
+
+    <section class="card" id="kpCard">
+      <div class="chead" style="margin-bottom:10px">
+        <h2><span class="dot"></span>خطة الختمة</h2>
+        <span class="hint" id="kpTodayLbl" style="margin:0"></span>
+      </div>
+      <div class="prog"><b id="kpLine">لسه مابدأتيش</b><span id="kpPct">٠٪</span></div>
+      <div class="bar"><i id="kpBar"></i></div>
+      <button class="subBtn" id="kpOpen" type="button" style="margin-top:12px">افتحي الخطة</button>
+    </section>
+
+    <section class="card" id="tkCard">
+      <div class="chead" style="margin-bottom:10px">
+        <h2><span class="dot"></span>مهام النهاردة</h2>
+        <span class="hint" id="tkStreak" style="margin:0"></span>
+      </div>
+      <div class="tasks" id="tkList"></div>
+    </section>
 
     <section class="card" id="sMonths">
       <div class="chead" style="margin-bottom:10px">
@@ -929,6 +1026,65 @@ body::-webkit-scrollbar,.readerBody::-webkit-scrollbar{width:0}
   </section>
 
   <!-- ================= الزكاة ================= -->
+
+  <section class="page" id="page-pillars">
+    <div class="pageHead">
+      <button class="backTo" type="button" data-go="more">‹ المزيد</button>
+      <h1>أركان الإسلام والإيمان والصلاة</h1>
+      <p>الأسس اللي بيتبنى عليها دينك، بمصادرها</p>
+    </div>
+
+    <h3 class="stHead"><span>أركان الإسلام الخمسة</span></h3>
+    <section class="card">
+      <div class="wuduList">
+        <div class="nameItem"><b>1</b><span><strong>الشهادتان</strong> — «أشهد أن لا إله إلا الله، وأشهد أن محمدًا رسول الله». أول حاجة بيدخل بيها الواحد في الإسلام.</span></div>
+        <div class="nameItem"><b>2</b><span><strong>الصلاة</strong> — خمس صلوات في اليوم والليلة.</span></div>
+        <div class="nameItem"><b>3</b><span><strong>الزكاة</strong> — حقّ في المال بيتطلّع كل سنة للفقرا والمحتاجين.</span></div>
+        <div class="nameItem"><b>4</b><span><strong>الصوم</strong> — صيام شهر رمضان.</span></div>
+        <div class="nameItem"><b>5</b><span><strong>الحج</strong> — حجّ البيت الحرام مرة واحدة في العمر، لمَن يقدر عليه.</span></div>
+      </div>
+      <p class="hint">المصدر: حديث ابن عمر رضي الله عنهما أن رسول الله ﷺ قال: «بُني الإسلام على خمس: شهادة أن لا إله إلا الله وأن محمدًا رسول الله، وإقام الصلاة، وإيتاء الزكاة، والحج، وصوم رمضان» — رواه البخاري (٨) ومسلم (١٦). وحديث جبريل في صحيح مسلم (٨) في بيان الإسلام.</p>
+    </section>
+
+    <h3 class="stHead"><span>أركان الإيمان الستة</span></h3>
+    <section class="card">
+      <div class="wuduList">
+        <div class="nameItem"><b>1</b><span><strong>الإيمان بالله</strong> — إنه سبحانه واحد، مفيش شريك ليه، وهو الخالق والمدبّر.</span></div>
+        <div class="nameItem"><b>2</b><span><strong>ملائكته</strong> — مخلوقات خلقها الله من نور، وبتعمل اللي يأمرها بيه.</span></div>
+        <div class="nameItem"><b>3</b><span><strong>كتبه</strong> — اللي أنزلها على رسله، وآخرها القرآن.</span></div>
+        <div class="nameItem"><b>4</b><span><strong>رسله</strong> — اللي بعتهم الله للناس يبلّغوهم، وآخرهم محمد ﷺ.</span></div>
+        <div class="nameItem"><b>5</b><span><strong>اليوم الآخر</strong> — البعث بعد الموت، والحساب، والجنة والنار.</span></div>
+        <div class="nameItem"><b>6</b><span><strong>القدر خيره وشره</strong> — إن كل اللي بيقع في الكون بقضاء الله وقدره.</span></div>
+      </div>
+      <p class="hint">المصدر: حديث جبريل عليه السلام، قال فيه النبي ﷺ: «أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر، وتؤمن بالقدر خيره وشره» — رواه مسلم (٨).</p>
+      <p class="ayat">لَّيْسَ ٱلْبِرَّ أَن تُوَلُّوا۟ وُجُوهَكُمْ قِبَلَ ٱلْمَشْرِقِ وَٱلْمَغْرِبِ وَلَٰكِنَّ ٱلْبِرَّ مَنْ ءَامَنَ بِٱللَّهِ وَٱلْيَوْمِ ٱلْـَٔاخِرِ وَٱلْمَلَٰٓئِكَةِ وَٱلْكِتَٰبِ وَٱلنَّبِيِّـۧنَ</p>
+      <p class="hint">سورة البقرة، الآية ١٧٧. الآية ذكرت خمسة من الستة — الإيمان بالله واليوم الآخر والملائكة والكتاب والنبيين — والقدَر جاء في حديث جبريل.</p>
+    </section>
+
+    <h3 class="stHead"><span>أركان الصلاة</span></h3>
+    <section class="card">
+      <p class="hint">المذاهب عدّت أركان الصلاة بشكل مختلف، لأن الحنفية بيفرّقوا بين «الأركان» و«الواجبات»: فالحنفية عدّوا الأركان ستة (بدائع الصنائع للكاساني)، والمالكية خمسة عشر (مختصر خليل)، والشافعية ثلاثة عشر (المنهاج)، والحنابلة أربعة عشر (كشاف القناع والمغني). والعدّ اللي تحت هو عدّ الحنابلة، وهو الأشمل عند الجمهور.</p>
+      <div class="wuduList">
+        <div class="nameItem"><b>1</b><span>تكبيرة الإحرام — «الله أكبر» اللي بتبدأ بيها الصلاة.</span></div>
+        <div class="nameItem"><b>2</b><span>القيام في الفرض — الوقوف للقادر عليه في الصلاة المفروضة.</span></div>
+        <div class="nameItem"><b>3</b><span>قراءة الفاتحة — في كل ركعة للإمام والمنفرد.</span></div>
+        <div class="nameItem"><b>4</b><span>الركوع.</span></div>
+        <div class="nameItem"><b>5</b><span>الاعتدال بعده — إنك تقوم من الركوع.</span></div>
+        <div class="nameItem"><b>6</b><span>السجود — سجدتين في كل ركعة.</span></div>
+        <div class="nameItem"><b>7</b><span>الاعتدال عنه — إنك ترفع من السجود.</span></div>
+        <div class="nameItem"><b>8</b><span>الجلوس بين السجدتين.</span></div>
+        <div class="nameItem"><b>9</b><span>الطمأنينة — إنك تثبت في كل ركن فعلي ولو لحظة، مش تنقر الصلاة.</span></div>
+        <div class="nameItem"><b>10</b><span>التشهد الأخير.</span></div>
+        <div class="nameItem"><b>11</b><span>الصلاة على النبي ﷺ بعد التشهد الأخير — عند أكثر الحنابلة.</span></div>
+        <div class="nameItem"><b>12</b><span>الجلوس للتشهد الأخير وللتسليمتين.</span></div>
+        <div class="nameItem"><b>13</b><span>التسليمتان.</span></div>
+        <div class="nameItem"><b>14</b><span>ترتيب الأركان — إنك تجيبهم بالترتيب ده.</span></div>
+      </div>
+      <p class="hint">المصدر: «الملخص الفقهي» لصالح الفوزان (ج١، ص١٢٥) و«الفقه الإسلامي وأدلته» للزحيلي (ج٢، الفصل الخامس: أركان الصلاة). وفيه: «والفرض أو الركن لا يسقط عمدًا ولا سهوًا ولا جهلًا».</p>
+      <p class="hint">أما الحنفية فالفرض عندهم ستة: التحريمة والقيام والقراءة والركوع والسجود والقعدة الأخيرة، وما بعدها عندهم واجبات أو سنن. يعني الخلاف في العدّ أكتر منه في المعنى.</p>
+    </section>
+  </section>
+
   <section class="page" id="page-zakat">
     <div class="pageHead">
       <button class="backTo" type="button" data-go="more">‹ المزيد</button>
@@ -1051,6 +1207,7 @@ body::-webkit-scrollbar,.readerBody::-webkit-scrollbar{width:0}
       <div class="moreList">
         <button type="button" class="moreRow" id="storiesRow"><span>قصص — الأنبياء والقرآن والصحابة</span><b>‹</b></button>
         <button type="button" class="moreRow" data-go="mem"><span>المحفّظ</span><b>‹</b></button>
+        <button type="button" class="moreRow" data-go="pillars"><span>أركان الإسلام والإيمان والصلاة</span><b>‹</b></button>
         <button type="button" class="moreRow" data-go="kids"><span>جزء عمّ والاختبار</span><b>‹</b></button>
       </div>
     </section>
@@ -1067,7 +1224,50 @@ body::-webkit-scrollbar,.readerBody::-webkit-scrollbar{width:0}
           <p class="hint" id="notifNote">التنبيه بيشتغل والصفحة مفتوحة بس — المتصفح مبيقدرش ينبّه في الخلفية من غير سيرفر. لو وافقت على الإشعارات، هيطلعلك إشعار من الموبايل كمان وقت الأذان.</p>
         </div>
         <button class="notifBtn" id="notifBtn" type="button">شغّلي تنبيهات الصلاة</button>
+        <p class="hint" id="notifStatus"></p>
+        <div class="alertList" id="alertList"></div>
       </div>
+      <div class="setRow setCol">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <b>تذكير استغفار</b>
+          <button class="switch" id="dhToggle" type="button" role="switch" aria-checked="false" aria-label="تذكير الاستغفار"><i></i></button>
+        </div>
+        <div id="dhCfg" hidden>
+          <div class="chips" id="dhEvery">
+            <button type="button" data-m="30">كل نص ساعة</button>
+            <button type="button" data-m="60">كل ساعة</button>
+            <button type="button" data-m="180">كل ٣ ساعات</button>
+          </div>
+          <div class="timeRow">
+            <label>من <input type="time" id="dhFrom"></label>
+            <label>لـ <input type="time" id="dhTo"></label>
+          </div>
+          <p class="hint" id="dhNote"></p>
+        </div>
+      </div>
+
+      <div class="setRow setCol">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <b>تذكير المهام</b>
+          <input type="time" id="tkRemind" aria-label="وقت تذكير المهام">
+        </div>
+        <p class="hint" id="tkRemindNote"></p>
+      </div>
+
+      <div class="setRow setCol">
+        <b>القراءة</b>
+        <div class="chips" id="rdSize">
+          <button type="button" data-sz="0">صغير</button>
+          <button type="button" data-sz="1">متوسط</button>
+          <button type="button" data-sz="2">كبير</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <span class="hint" style="margin:0">وضع النهار (ورق فاتح)</span>
+          <button class="switch" id="rdLight" type="button" role="switch" aria-checked="false" aria-label="وضع النهار"><i></i></button>
+        </div>
+        <p class="hint" style="margin:0">بيتطبّق على المصحف والقصص والأحاديث والتفسير.</p>
+      </div>
+
       <div class="setRow setCol" id="installCard" style="display:none">
         <div>
           <b>تثبيت التطبيق</b>
@@ -1083,6 +1283,48 @@ body::-webkit-scrollbar,.readerBody::-webkit-scrollbar{width:0}
       <p class="aboutLine"><span>الإصدار </span><b id="appVer">—</b></p>
       <p class="aboutBy">من أحمد مجدي</p>
       <button class="notifBtn" id="shareBtn" type="button">شارك التطبيق</button>
+    </section>
+  </section>
+
+  <section class="page" id="page-khatma">
+    <div class="pageHead">
+      <button class="backTo" type="button" data-go="quran">‹ القرآن</button>
+      <h1>خطة الختمة</h1>
+      <p>٦٠٤ صفحة — قسّميها على الأيام اللي تناسبك</p>
+    </div>
+
+    <section class="card" id="kpSetup">
+      <div class="chead" style="margin-bottom:10px"><h2><span class="dot"></span>اختاري الوتيرة</h2></div>
+      <div class="chips" id="kpPace">
+        <button type="button" data-per="10">١٠ صفحات/يوم</button>
+        <button type="button" data-per="20">٢٠ صفحة/يوم</button>
+        <button type="button" data-per="40">٤٠ صفحة/يوم</button>
+      </div>
+      <div style="margin-top:14px">
+        <label for="kpDays" style="display:block;font-size:12.5px;color:var(--mut);margin-bottom:7px">أو حدّدي عدد الأيام</label>
+        <input id="kpDays" type="number" min="1" max="604" inputmode="numeric" placeholder="٣٠" style="width:100%;text-align:center;font-size:15px;letter-spacing:1px">
+      </div>
+      <button class="subBtn" id="kpStart" type="button" style="margin-top:12px;width:100%">ابدئي الخطة</button>
+      <p class="hint">الخطة بتبدأ من النهاردة، وكل يوم ليه صفحة محددة. لو فاتك يوم تقدر تعلّمي عليه بعدين.</p>
+    </section>
+
+    <section class="card" id="kpMain" hidden>
+      <div class="chead" style="margin-bottom:10px">
+        <h2><span class="dot"></span>التقدّم</h2>
+        <span class="hint" id="kpDaysLbl" style="margin:0"></span>
+      </div>
+      <div class="prog"><b id="kpMainLine">—</b><span id="kpMainPct">٠٪</span></div>
+      <div class="bar"><i id="kpMainBar"></i></div>
+      <div class="kpToday" id="kpTodayBox">
+        <p class="hint" id="kpTodayTxt"></p>
+        <button class="subBtn" id="kpMark" type="button">تمّت صفحات النهاردة</button>
+      </div>
+      <button class="ghost" id="kpReset" type="button" style="margin-top:12px">ابدئي خطة جديدة</button>
+    </section>
+
+    <section class="card" id="kpDaysCard" hidden>
+      <div class="chead" style="margin-bottom:6px"><h2><span class="dot"></span>أيام الخطة</h2></div>
+      <div class="kpList" id="kpList"></div>
     </section>
   </section>
 
@@ -1617,6 +1859,7 @@ function load(){
   try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e){ return {}; }
 }
 var S = load();
+if(S.taskRemind === undefined) S.taskRemind = "20:00";
 function persist(){
   if(LS_OK){ try { localStorage.setItem(KEY, JSON.stringify(S)); return; } catch(e){} }
   mem = S;
@@ -1630,7 +1873,7 @@ function dayIndex(){ var n = new Date(); return Math.floor(Date.UTC(n.getFullYea
 function inRamadan(d){ d = d || new Date(); return d >= START && d < EID; }
 function city(){ for(var i=0;i<CITIES.length;i++){ if(CITIES[i].id === S.city) return CITIES[i]; } return CITIES[0]; }
 function money(n){ n = Math.round(n*100)/100; var p = String(n).split("."); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); return p.join("."); }
-function fmtTime(min){ if(min == null) return "—"; return arNum(pad(Math.floor(min/60)) + ":" + pad(min%60)); }
+function fmtTime(min){ if(min == null) return "—"; min = Math.round(min); return arNum(pad(Math.floor(min/60)) + ":" + pad(min%60)); }
 function fmtDur(ms){
   var s = Math.max(0, Math.floor(ms/1000));
   var h = Math.floor(s/3600), m = Math.floor(s/60)%60;
@@ -1811,6 +2054,7 @@ function loadPrayers(){
   if(cached){
     P = cached.t; P_KEY = ck; P_CITY = c.id;
     renderTimes(); renderIftar();
+    afterTimes();
     setNote("مواقيت " + c.name + " النهاردة (محفوظة).", false);
   } else {
     if(P_KEY !== ck){ P = null; }
@@ -1840,6 +2084,7 @@ function loadPrayers(){
       if(hj) S.hijri = {d: hj.day, m: hj.month.ar, y: hj.year, key: todayKey()};
       persist();
       renderTimes(); renderIftar(); renderHijri();
+      afterTimes();
       setNote("مواقيت " + c.name + " النهاردة — من Aladhan (طريقة الهيئة المصرية العامة للمساحة).", false);
     })
     .catch(function(){
@@ -2075,6 +2320,29 @@ function checkAdhan(){
       showBanner("فاضل نص ساعة على الفجر", "اقفلي السحور — الإمساك " + fmtTime(P.imsak));
       pushNotification("فاضل نص ساعة على الفجر", "اقفلي السحور — الإمساك " + fmtTime(P.imsak));
       try { if(navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch(e){}
+    }
+  }
+
+  if(P.imsak != null){
+    var ki = dk + ":imsak";
+    if(cur >= P.imsak && cur - P.imsak < 1.2 && !(S.fired && S.fired[ki])){
+      S.fired = S.fired || {};
+      S.fired[ki] = 1;
+      persist();
+      showBanner("وقت الإمساك", "آخر وقت للسحور " + fmtTime(P.imsak));
+      pushNotification("وقت الإمساك", "آخر وقت للسحور " + fmtTime(P.imsak));
+      try { if(navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch(e){}
+    }
+  }
+
+  if(S.taskRemind){
+    var tm2 = hhmm(S.taskRemind), ktk = dk + ":tasks";
+    if(tm2 != null && cur >= tm2 && cur - tm2 < 1.2 && !(S.fired && S.fired[ktk])){
+      S.fired = S.fired || {};
+      S.fired[ktk] = 1;
+      persist();
+      showBanner("مهام النهاردة", "شوفي اللي فاضل في كارت مهام النهاردة");
+      pushNotification("مهام النهاردة", "شوفي اللي فاضل في كارت مهام النهاردة");
     }
   }
 }
@@ -2320,7 +2588,7 @@ function renderStStory(gi, i){
 
 /* ---------- navigation / history (back button) ---------- */
 var navStack = [], navBusy = false;
-var SUBPAGE = {zakat: "more", names: "more", mem: "more", wudu: "more", aware: "more", kids: "more"};
+var SUBPAGE = {zakat: "more", names: "more", mem: "more", wudu: "more", aware: "more", kids: "more", khatma: "quran", pillars: "more"};
 
 function navPush(name, closeFn){
   var ok = false;
@@ -2355,8 +2623,207 @@ window.addEventListener("popstate", function(ev){
   navPopTo(d);
 });
 
+/* ---------- khatma plan ---------- */
+var TOTAL_PAGES = 604;
+function kp(){ return (S.kp && S.kp.per) ? S.kp : null; }
+function kpDays(){ var p = kp(); return p ? Math.ceil(TOTAL_PAGES / p.per) : 0; }
+function kpDonePages(){
+  var p = kp(); if(!p) return 0;
+  var n = 0;
+  for(var k in (p.done || {})){ n += p.done[k]; }
+  return Math.min(TOTAL_PAGES, n);
+}
+function kpDayInfo(i){
+  var p = kp(); if(!p) return null;
+  var st = new Date(p.start + "T00:00:00");
+  var d = new Date(st.getFullYear(), st.getMonth(), st.getDate() + i);
+  var from = i * p.per + 1, to = Math.min(TOTAL_PAGES, (i + 1) * p.per);
+  return {i: i, date: d, key: todayKey(d), from: from, to: to, pages: Math.max(0, to - from + 1)};
+}
+function kpTodayIdx(){
+  var p = kp(); if(!p) return 0;
+  var st = new Date(p.start + "T00:00:00"), now = new Date();
+  var a = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.max(0, Math.round((a - st) / 86400000));
+}
+function kpStartPlan(per){
+  per = Math.max(1, Math.min(TOTAL_PAGES, Math.round(per || 20)));
+  S.kp = {per: per, start: todayKey(), done: {}};
+  persist();
+  renderKhatmaPlan(); renderKpCard();
+  toast("الخطة بدأت — " + arNum(per) + " صفحة كل يوم");
+}
+function kpMarkDay(i, on){
+  var p = kp(); if(!p) return;
+  var d = kpDayInfo(i); if(!d) return;
+  p.done = p.done || {};
+  if(on === undefined) on = !p.done[d.key];
+  if(on) p.done[d.key] = d.pages; else delete p.done[d.key];
+  persist();
+  renderKhatmaPlan(); renderKpCard();
+}
+function renderKpCard(){
+  var line = $("kpLine");
+  if(!line) return;
+  var p = kp();
+  if(!p){
+    line.textContent = "لسه مابدأتيش";
+    $("kpPct").textContent = "٠٪";
+    $("kpBar").style.width = "0%";
+    $("kpTodayLbl").textContent = "";
+    return;
+  }
+  var done = kpDonePages(), pct = Math.round(done / TOTAL_PAGES * 100);
+  line.textContent = "خلصتي " + arNum(done) + " من " + arNum(TOTAL_PAGES) + " صفحة";
+  $("kpPct").textContent = arNum(pct) + "٪";
+  $("kpBar").style.width = pct + "%";
+  var t = kpDayInfo(kpTodayIdx());
+  $("kpTodayLbl").textContent = (t && p.done && p.done[t.key]) ? "النهاردة ✓" : ("النهاردة: " + arNum(t ? t.pages : 0) + " صفحة");
+}
+function renderKhatmaPlan(){
+  var p = kp();
+  var setup = $("kpSetup"), main = $("kpMain"), days = $("kpDaysCard");
+  if(!setup) return;
+  setup.hidden = !!p; main.hidden = !p; days.hidden = !p;
+  if(!p) return;
+  var done = kpDonePages(), pct = Math.round(done / TOTAL_PAGES * 100);
+  $("kpDaysLbl").textContent = arNum(p.per) + " صفحة/يوم · " + arNum(kpDays()) + " يوم";
+  $("kpMainLine").textContent = "خلصتي " + arNum(done) + " من " + arNum(TOTAL_PAGES);
+  $("kpMainPct").textContent = arNum(pct) + "٪";
+  $("kpMainBar").style.width = pct + "%";
+  var i = kpTodayIdx(), t = kpDayInfo(i);
+  var isDone = !!(p.done && p.done[t.key]);
+  $("kpTodayTxt").textContent = "النهاردة (يوم " + arNum(i + 1) + "): صفحة " + arNum(t.from) + " لـ " + arNum(t.to) +
+    (isDone ? " — تمّت ✓" : (" — فاضل " + arNum(t.pages) + " صفحة"));
+  $("kpMark").textContent = isDone ? "شيل علامة النهاردة" : "تمّت صفحات النهاردة";
+  var box = $("kpList");
+  box.innerHTML = "";
+  var n = kpDays();
+  for(var k = 0; k < n; k++){
+    (function(k){
+      var d = kpDayInfo(k);
+      var row = document.createElement("div");
+      row.className = "kpRow" + (p.done && p.done[d.key] ? " on" : "");
+      var nn = document.createElement("span"); nn.className = "n"; nn.textContent = arNum(k + 1);
+      var dd = document.createElement("span"); dd.className = "d";
+      dd.textContent = arNum(d.date.getDate()) + " " + AR_MONTHS[d.date.getMonth()];
+      var rr = document.createElement("span"); rr.className = "r"; rr.textContent = arNum(d.from) + "–" + arNum(d.to);
+      var bb = document.createElement("button"); bb.type = "button";
+      bb.textContent = (p.done && p.done[d.key]) ? "✓" : "تمّ";
+      bb.addEventListener("click", function(){ kpMarkDay(k); });
+      row.appendChild(nn); row.appendChild(dd); row.appendChild(rr); row.appendChild(bb);
+      box.appendChild(row);
+    })(k);
+  }
+}
+
+/* ---------- daily tasks ---------- */
+var TASKS = [["fast", "صيام"], ["quran", "قرآن"], ["qiyam", "قيام"], ["sadaqa", "صدقة"], ["adhkar", "أذكار"], ["sila", "صلة رحم"]];
+function taskDay(k){ S.tasks = S.tasks || {}; return S.tasks[k] || {}; }
+function taskCount(k){ var d = taskDay(k), n = 0; TASKS.forEach(function(t){ if(d[t[0]]) n++; }); return n; }
+function taskStreak(){
+  var n = 0, d = new Date();
+  if(taskCount(todayKey(d)) < 3) d.setDate(d.getDate() - 1);
+  for(var i = 0; i < 400; i++){
+    if(taskCount(todayKey(d)) >= 3){ n++; d.setDate(d.getDate() - 1); } else break;
+  }
+  return n;
+}
+function renderTasks(){
+  var box = $("tkList");
+  if(!box) return;
+  var dk = todayKey(), d = taskDay(dk);
+  box.innerHTML = "";
+  TASKS.forEach(function(t){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = d[t[0]] ? "on" : "";
+    b.setAttribute("aria-pressed", d[t[0]] ? "true" : "false");
+    var i = document.createElement("i");
+    var s = document.createElement("span"); s.textContent = t[1];
+    b.appendChild(i); b.appendChild(s);
+    b.addEventListener("click", function(){
+      var day = taskDay(todayKey());
+      if(day[t[0]]) delete day[t[0]]; else day[t[0]] = 1;
+      S.tasks[todayKey()] = day;
+      persist(); renderTasks();
+    });
+    box.appendChild(b);
+  });
+  var st = taskStreak();
+  $("tkStreak").textContent = st ? ("الستريك: " + arNum(st) + " يوم") : "";
+}
+
+/* ---------- dhikr reminders ---------- */
+var DHIKR_SET = ["أستغفر الله وأتوب إليه", "أستغفر الله العظيم", "سبحان الله وبحمده", "لا إله إلا الله", "اللهم صلِّ على محمد"];
+function dh(){
+  S.dh = S.dh || {on: false, every: 60, from: "07:00", to: "23:00", ix: 0, last: 0};
+  if(S.dh.ix == null) S.dh.ix = 0;
+  return S.dh;
+}
+function hhmm(s){
+  var m = /^(\d{1,2}):(\d{2})$/.exec(String(s || ""));
+  return m ? (+m[1]) * 60 + (+m[2]) : null;
+}
+function dhikrWindow(){
+  var d = dh(), f = hhmm(d.from), t = hhmm(d.to);
+  if(f == null || t == null) return true;
+  var now = nowSecs() / 60;
+  return f <= t ? (now >= f && now <= t) : (now >= f || now <= t);
+}
+function renderDhikrCfg(){
+  var d = dh(), tg = $("dhToggle");
+  if(!tg) return;
+  tg.classList.toggle("on", !!d.on);
+  tg.setAttribute("aria-checked", d.on ? "true" : "false");
+  $("dhCfg").hidden = !d.on;
+  document.querySelectorAll("#dhEvery button").forEach(function(b){
+    b.classList.toggle("on", (+b.getAttribute("data-m")) === d.every);
+  });
+  $("dhFrom").value = d.from;
+  $("dhTo").value = d.to;
+  var allowed = notifSupported() && Notification.permission === "granted";
+  var note = $("dhNote");
+  if(!d.on) note.textContent = "";
+  else if(!allowed) note.textContent = "الإشعارات مش مسموحة — اضغطي «شغّلي تنبيهات الصلاة» فوق ووافقي، وبعدها التذكير هيشتغل.";
+  else note.textContent = "بيشتغل والصفحة مفتوحة بس، زي تنبيهات الصلاة. لو قفلتي الصفحة مش هيجيلك تذكير — مفيش سيرفر.";
+}
+function fireDhikr(){
+  var d = dh();
+  var txt = DHIKR_SET[(d.ix || 0) % DHIKR_SET.length];
+  d.ix = ((d.ix || 0) + 1) % DHIKR_SET.length;
+  d.last = nowSecs() / 60;
+  persist();
+  pushNotification("تذكير", txt);
+  toast(txt);
+}
+function checkDhikr(){
+  var d = dh();
+  if(!d.on) return;
+  if(!notifSupported() || Notification.permission !== "granted") return;
+  var now = nowSecs() / 60;
+  if(!d.last || now < d.last) d.last = 0;
+  if(!dhikrWindow()) return;
+  if(!d.last || now - d.last >= d.every) fireDhikr();
+}
+
+/* ---------- reading comfort ---------- */
+function applyReading(){
+  var h = document.documentElement;
+  var sz = (S.read && S.read.size) || 0;
+  h.classList.toggle("rd1", sz === 1);
+  h.classList.toggle("rd2", sz === 2);
+  var light = !!(S.read && S.read.light);
+  h.classList.toggle("rlight", light);
+  document.querySelectorAll("#rdSize button").forEach(function(b){
+    b.classList.toggle("on", (+b.getAttribute("data-sz")) === sz);
+  });
+  var tg = $("rdLight");
+  if(tg){ tg.classList.toggle("on", light); tg.setAttribute("aria-checked", light ? "true" : "false"); }
+}
+
 /* ---------- app version + share ---------- */
-var APP_VER = 7;
+var APP_VER = 8;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -2376,20 +2843,43 @@ function shareApp(){
   }
   copyFallback();
 }
-function copyFallback(){
+function copyText(txt){
   try {
     var ta = document.createElement("textarea");
-    ta.value = APP_URL;
+    ta.value = txt;
     ta.setAttribute("readonly", "");
     ta.style.position = "fixed"; ta.style.top = "-100px"; ta.style.opacity = "0";
     document.body.appendChild(ta);
-    ta.select(); ta.setSelectionRange(0, APP_URL.length);
+    ta.select(); ta.setSelectionRange(0, txt.length);
     var ok = document.execCommand("copy");
     document.body.removeChild(ta);
-    toast(ok ? "اتنسخ اللينك — ابعته لأي حد" : "اللينك: " + APP_URL);
+    toast(ok ? "اتنسخ — ابعته لأي حد" : txt);
   } catch(e){
-    toast("اللينك: " + APP_URL);
+    toast(txt);
   }
+}
+function copyFallback(){ copyText(APP_URL); }
+function shareAchievement(){
+  var dk = todayKey();
+  var st = (S.salah && S.salah[dk]) || {};
+  var n = 0;
+  FIVE.forEach(function(p){ if(st[p[0]]) n++; });
+  var pages = (kp() && S.kp.done && S.kp.done[dk]) ? S.kp.done[dk] : 0;
+  var streak = taskStreak();
+  var bits = ["صلّيت " + arNum(n) + " من " + arNum(5)];
+  if(pages) bits.push("وقرأت " + arNum(pages) + " صفحة");
+  if(streak) bits.push("والستريك " + arNum(streak) + " يوم");
+  var txt = "النهاردة " + bits.join("، ") + ".";
+  if(navigator.share){
+    navigator.share({title: "إنجاز النهاردة", text: txt, url: APP_URL}).catch(function(){});
+    return;
+  }
+  var full = txt + "\n" + APP_URL;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(full).then(function(){ toast("اتنسخ — ابعته لأي حد"); }).catch(function(){ copyText(full); });
+    return;
+  }
+  copyText(full);
 }
 
 /* ---------- home: hero + progress ---------- */
@@ -2449,6 +2939,8 @@ function showPageNow(name){
   if(name === "mem"){ renderMem(); }
   if(name === "aware"){ renderAware(); }
   if(name === "zakat"){ renderZakat(); renderFk(); renderSadaqa(); }
+  if(name === "khatma"){ renderKhatmaPlan(); }
+  if(name === "home"){ renderTasks(); renderKpCard(); }
 }
 
 /* ---------- fasting ---------- */
@@ -2835,6 +3327,112 @@ function toggleAudio(){
     return;
   }
   playAyah(audioSurah, audioAyah || 1, true);
+}
+
+/* ---------- alert schedule (best effort) ---------- */
+var catchUpDone = false;
+function afterTimes(){
+  renderNotifStatus();
+  scheduleAlerts();
+  if(!catchUpDone){ catchUpDone = true; catchUpAlerts(); }
+}
+function alertTimes(){
+  if(!P) return [];
+  var a = [];
+  function add(k, n, t, note){ if(t != null) a.push({k: k, n: n, t: t, note: note || ""}); }
+  add("imsak", "الإمساك", P.imsak, "آخر السحور");
+  add("fajr", "الفجر", P.fajr);
+  add("dhuhr", "الظهر", P.dhuhr);
+  add("asr", "العصر", P.asr);
+  add("maghrib", "المغرب", P.maghrib, "الإفطار");
+  add("isha", "العشاء", P.isha);
+  if(S.taskRemind){
+    var mt = hhmm(S.taskRemind);
+    if(mt != null) a.push({k: "tasks", n: "مهام اليوم", t: mt, note: ""});
+  }
+  return a;
+}
+function alertsSupported(){
+  try {
+    return notifSupported() && ("showTrigger" in Notification.prototype) && (typeof TimestampTrigger !== "undefined");
+  } catch(e){ return false; }
+}
+function renderAlertList(){
+  var box = $("alertList");
+  if(!box) return;
+  box.innerHTML = "";
+  var list = alertTimes(), cur = nowSecs() / 60;
+  list.forEach(function(a){
+    var sp = document.createElement("span");
+    var nm = document.createElement("em");
+    nm.style.fontStyle = "normal";
+    nm.textContent = a.n + (a.note ? " (" + a.note + ")" : "");
+    var tm = document.createElement("b");
+    tm.textContent = fmtTime(a.t);
+    sp.appendChild(nm); sp.appendChild(tm);
+    if(a.t < cur) sp.className = "past";
+    box.appendChild(sp);
+  });
+  if(!list.length){
+    var s = document.createElement("span");
+    s.textContent = "المواقيت لسه ماجاتش — لازم نت";
+    box.appendChild(s);
+  }
+}
+function renderNotifStatus(){
+  var st = $("notifStatus");
+  if(!st) return;
+  var allowed = notifSupported() && Notification.permission === "granted";
+  if(!notifSupported()){ st.textContent = "المتصفح ده مش بيدعم الإشعارات، فالتنبيه هيبان جوه الصفحة بس."; }
+  else if(!allowed){ st.textContent = "لسه محتاج إذن الإشعارات. اضغطي الزرار اللي فوق — الصفحة مش بتطلب الإذن لوحدها."; }
+  else if(alertsSupported()){
+    st.textContent = "المتصفح بيدعم جدولة التنبيهات، فهنحاول نجدول تنبيهات النهاردة حتى لو الصفحة مقفولة. الجدولة دي مش مضمونة — لو النظام قفل المتصفح ممكن التنبيه مايجيش.";
+  } else {
+    st.textContent = "المتصفح ده مش بيدعم جدولة التنبيهات والصفحة مقفولة. يعني التنبيه هيشتغل والصفحة مفتوحة بس، ولو قفلتيها ممكن يفوتك — مفيش سيرفر ينبّهك.";
+  }
+  renderAlertList();
+}
+function scheduleAlerts(){
+  renderNotifStatus();
+  if(!alertsSupported()) return;
+  if(Notification.permission !== "granted") return;
+  if(!("serviceWorker" in navigator)) return;
+  navigator.serviceWorker.ready.then(function(reg){
+    var now = Date.now(), d = new Date(), n = 0;
+    alertTimes().forEach(function(a){
+      var ts = new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(a.t / 60), a.t % 60, 0).getTime();
+      if(ts <= now + 30000) return;
+      try {
+        reg.showNotification("تنبيه " + a.n, {
+          body: a.note ? (a.note + " — " + fmtTime(a.t)) : ("معاد " + fmtTime(a.t)),
+          tag: "rmd-" + a.k + "-" + todayKey(),
+          lang: "ar", dir: "rtl",
+          vibrate: [140, 80, 140],
+          showTrigger: new TimestampTrigger(ts),
+          data: {url: "./index.html"}
+        });
+        n++;
+      } catch(e){}
+    });
+    if(n > 0){
+      var st = $("notifStatus");
+      if(st) st.textContent = "اتجدول " + arNum(n) + " تنبيه للنهاردة. لو النظام قفل المتصفح خالص ممكن مايجوش — مفيش ضمان من غير سيرفر.";
+    }
+  }).catch(function(){});
+}
+function catchUpAlerts(){
+  if(!P) return;
+  var cur = nowSecs() / 60, dk = todayKey();
+  alertTimes().forEach(function(a){
+    var k = dk + ":" + a.k;
+    if(cur - a.t >= 0 && cur - a.t <= 20 && !(S.fired && S.fired[k])){
+      S.fired = S.fired || {};
+      S.fired[k] = 1;
+      persist();
+      showBanner("فاتك تنبيه " + a.n, "المعاد كان " + fmtTime(a.t));
+      pushNotification("تنبيه " + a.n, "المعاد كان " + fmtTime(a.t));
+    }
+  });
 }
 
 /* ---------- reciter picker ---------- */
@@ -3445,6 +4043,8 @@ function setupNotif(){
     if(Notification.permission === "granted"){ toast("التنبيهات شغالة"); return; }
     Notification.requestPermission().then(function(p){
       renderNotif();
+      renderNotifStatus();
+      if(p === "granted"){ scheduleAlerts(); }
       toast(p === "granted" ? "تمام، هينبّهك وقت الأذان" : "مفيش إذن — التنبيه هيفضل جوه الصفحة");
     }).catch(function(){ toast("مش قادرين نطلب الإذن"); });
   });
@@ -3622,7 +4222,62 @@ function init(){
   $("listenBtn").addEventListener("click", toggleAudio);
   $("recBtn").addEventListener("click", openRecPicker);
   $("shareBtn").addEventListener("click", shareApp);
+  $("tbShare").addEventListener("click", shareAchievement);
+  $("kpOpen").addEventListener("click", function(){ showPage("khatma"); });
+  $("kpStart").addEventListener("click", function(){
+    var v = parseInt($("kpDays").value, 10);
+    var per = (v > 0) ? Math.ceil(TOTAL_PAGES / Math.min(TOTAL_PAGES, v)) : 20;
+    kpStartPlan(per);
+  });
+  document.querySelectorAll("#kpPace button").forEach(function(b){
+    b.addEventListener("click", function(){ kpStartPlan(+b.getAttribute("data-per")); });
+  });
+  $("kpMark").addEventListener("click", function(){ kpMarkDay(kpTodayIdx()); });
+  $("kpReset").addEventListener("click", function(){
+    S.kp = null; persist(); renderKhatmaPlan(); renderKpCard(); toast("اتلغت الخطة");
+  });
+  $("dhToggle").addEventListener("click", function(){
+    var d = dh();
+    d.on = !d.on;
+    d.last = d.on ? nowSecs() / 60 : 0;
+    persist();
+    renderDhikrCfg();
+    if(d.on && (!notifSupported() || Notification.permission !== "granted")) toast("فعّلت التذكير — بس محتاج إذن الإشعارات");
+    else toast(d.on ? "التذكير شغال" : "التذكير وقف");
+  });
+  document.querySelectorAll("#dhEvery button").forEach(function(b){
+    b.addEventListener("click", function(){
+      dh().every = +b.getAttribute("data-m");
+      dh().last = nowSecs() / 60;
+      persist(); renderDhikrCfg();
+    });
+  });
+  $("dhFrom").addEventListener("change", function(){ dh().from = this.value || "07:00"; persist(); renderDhikrCfg(); });
+  $("dhTo").addEventListener("change", function(){ dh().to = this.value || "23:00"; persist(); renderDhikrCfg(); });
+  $("tkRemind").addEventListener("change", function(){
+    S.taskRemind = this.value || "";
+    persist(); renderNotifStatus(); scheduleAlerts();
+  });
+  document.querySelectorAll("#rdSize button").forEach(function(b){
+    b.addEventListener("click", function(){
+      S.read = S.read || {};
+      S.read.size = +b.getAttribute("data-sz");
+      persist(); applyReading();
+    });
+  });
+  $("rdLight").addEventListener("click", function(){
+    S.read = S.read || {};
+    S.read.light = !S.read.light;
+    persist(); applyReading();
+  });
   renderAbout();
+  renderTasks();
+  renderKpCard();
+  applyReading();
+  renderDhikrCfg();
+  $("tkRemind").value = S.taskRemind || "20:00";
+  renderNotifStatus();
+  if($("tkRemindNote")) $("tkRemindNote").textContent = "التذكير بيشتغل بنفس طريقة تنبيهات الصلاة: والصفحة مفتوحة مضمون، ومقفولة مش مضمون.";
   $("recClose").addEventListener("click", function(){ closeRec(); });
   $("qbStart").addEventListener("click", qbStart);
   setupNotif();
@@ -3693,7 +4348,7 @@ function init(){
   renderQuranCard();
   navResetTab("home");
   setupPWA();
-  setInterval(function(){ renderHeader(); renderIftar(); markNext(); checkAdhan(); }, 1000);
+  setInterval(function(){ renderHeader(); renderIftar(); markNext(); checkAdhan(); checkDhikr(); }, 1000);
   $("bannerClose").addEventListener("click", function(){ $("banner").classList.remove("on"); });
 
   var dk = todayKey();
