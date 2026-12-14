@@ -2262,7 +2262,7 @@ function todayKey(d){ d = d || new Date(); return d.getFullYear() + "-" + pad(d.
 function dayIndex(){ var n = new Date(); return Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 86400000); }
 function inRamadan(d){ d = d || new Date(); return d >= START && d < EID; }
 function city(){ for(var i=0;i<CITIES.length;i++){ if(CITIES[i].id === S.city) return CITIES[i]; } return CITIES[0]; }
-function money(n){ n = Math.round(n*100)/100; var p = String(n).split("."); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); return p.join("."); }
+function money(n){ n = Math.round(n*100)/100; var p = String(n).split("."); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); return arNum(p.join(".")); }
 function fmtTime(min){ if(min == null) return "—"; min = Math.round(min); return arNum(pad(Math.floor(min/60)) + ":" + pad(min%60)); }
 function fmtDur(ms){
   var s = Math.max(0, Math.floor(ms/1000));
@@ -2322,7 +2322,7 @@ function renderHijri(){
 /* ---------- header countdown ---------- */
 function setNums(a, b, c, l1, l2, l3){
   var sp = document.querySelectorAll(".nums .num span");
-  $("nD").textContent = a; $("nH").textContent = b; $("nM").textContent = c;
+  $("nD").textContent = arNum(a); $("nH").textContent = arNum(b); $("nM").textContent = arNum(c);
   if(l1){ sp[0].textContent = l1; sp[1].textContent = l2; sp[2].textContent = l3; }
 }
 function nextPrayer(){
@@ -2356,7 +2356,7 @@ function renderHeader(){
 function daysToRamadan(){
   var n = new Date();
   if(n >= START) return 0;
-  return Math.ceil((START - n) / 86400000);
+  return Math.floor((START - n) / 86400000);
 }
 /* رمضان ليه هيرو خاص جوه تاب رمضان — بيتعرض طول السنة */
 function renderRamadanHero(){
@@ -2364,7 +2364,7 @@ function renderRamadanHero(){
   if(!head || !kick || !sub) return;
   var now = new Date();
   function setN(a, b, c, l1, l2, l3){
-    $("rmD").textContent = a; $("rmH").textContent = b; $("rmM").textContent = c;
+    $("rmD").textContent = arNum(a); $("rmH").textContent = arNum(b); $("rmM").textContent = arNum(c);
     $("rmL1").textContent = l1; $("rmL2").textContent = l2; $("rmL3").textContent = l3;
   }
   if(now < START){
@@ -2871,7 +2871,7 @@ function renderHifz(){
 /* ---------- zakat ---------- */
 var GOLD_NISAB_G = 85, ZAKAT_RATE = 0.025;
 function znum(id){ var v = parseFloat($(id).value); return (isFinite(v) && v > 0) ? v : 0; }
-function zkg(n){ return String(Math.round(n*100)/100); }
+function zkg(n){ return arNum(String(Math.round(n*100)/100)); }
 function renderZakat(){
   var cash = znum("zkCash"), gold = znum("zkGold"), gp = znum("zkGoldPrice");
   var silver = znum("zkSilver"), sp = znum("zkSilverPrice");
@@ -3445,7 +3445,7 @@ function applyReading(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 17;
+var APP_VER = 18;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -4346,13 +4346,13 @@ function renderImsakiya(c){
     var h = document.createElement("span"); h.className = "h";
     var hb = document.createElement("b"); hb.textContent = day.wd || "رمضان";
     h.appendChild(hb);
-    h.appendChild(document.createTextNode("رمضان · " + (parts.length === 3 ? parts[0] + "/" + parts[1] : "")));
+    h.appendChild(document.createTextNode("رمضان · " + (parts.length === 3 ? arNum(parts[0] + "/" + parts[1]) : "")));
     var ti = document.createElement("span"); ti.className = "t";
     var ei = document.createElement("em"); ei.textContent = "إمساك";
-    ti.appendChild(ei); ti.appendChild(document.createTextNode(String(day.imsak).split(" ")[0]));
+    ti.appendChild(ei); ti.appendChild(document.createTextNode(arNum(String(day.imsak).split(" ")[0])));
     var tf = document.createElement("span"); tf.className = "t if";
     var ef = document.createElement("em"); ef.textContent = "إفطار";
-    tf.appendChild(ef); tf.appendChild(document.createTextNode(String(day.maghrib).split(" ")[0]));
+    tf.appendChild(ef); tf.appendChild(document.createTextNode(arNum(String(day.maghrib).split(" ")[0])));
     row.appendChild(d); row.appendChild(h); row.appendChild(ti); row.appendChild(tf);
     box.appendChild(row);
   });
@@ -4761,10 +4761,10 @@ function hadithSrc(h){
   return "من " + h.c + " — حديث رقم " + h.r + (n ? " · الراوي: " + n : "");
 }
 var HADITH_DAY = [
-  ["صحيح البخاري", 127], ["صحيح مسلم", 320], ["صحيح مسلم", 242],
-  ["صحيح البخاري", 221], ["صحيح مسلم", 155], ["صحيح مسلم", 191],
-  ["صحيح مسلم", 224], ["صحيح البخاري", 245], ["صحيح البخاري", 157],
-  ["صحيح مسلم", 271], ["صحيح البخاري", 210], ["صحيح البخاري", 234]
+  ["صحيح البخاري", 38], ["صحيح البخاري", 37], ["صحيح البخاري", 35],
+  ["صحيح البخاري", 13], ["صحيح البخاري", 69], ["صحيح البخاري", 55],
+  ["صحيح البخاري", 12], ["صحيح مسلم", 267], ["صحيح مسلم", 256],
+  ["صحيح مسلم", 246], ["صحيح مسلم", 4], ["صحيح مسلم", 282]
 ];
 function dayHadith(){
   if(typeof HADITHS === "undefined" || !HADITHS.length) return null;
@@ -4960,6 +4960,7 @@ function showTafsir(s, a){
       var d = j && j.data;
       if(!d || !d.text) throw new Error("empty");
       var nm = (d.edition && d.edition.name) ? d.edition.name : "تفسير الميسر";
+      nm = String(nm).replace(/\u06CC/g, "\u064A").replace(/\u0649/g, "\u064A");
       $("tfTitle").textContent = nm;
       body.innerHTML = "";
       var p = document.createElement("p");
