@@ -719,6 +719,24 @@ html.rlight .sheetBody p{color:#2a2118}
   color:var(--gold);
 }
 .todayBar #tbShare:active{background:rgba(243,209,154,.22)}
+
+/* ---------- knowledge hub ---------- */
+.kEntry{padding:11px 0;border-top:1px solid rgba(255,255,255,.07)}
+.kEntry:first-of-type{border-top:0;padding-top:4px}
+.kEntry b{display:block;font-size:13.5px;color:var(--ink);font-weight:600;margin-bottom:4px}
+.kEntry p{margin:0;font-size:13px;line-height:1.8;color:var(--mut)}
+.kEntry .src,.factBox .src{display:inline-block;margin-top:6px;font-size:10.5px;line-height:1.6;color:var(--gold);opacity:.8}
+.factBox{padding:14px 15px;border-radius:16px;background:rgba(243,209,154,.07);border:1px solid rgba(243,209,154,.16)}
+.factBox p{margin:0;font-size:14px;line-height:1.85;color:var(--ink)}
+.qText{margin:0 0 12px;font-size:14px;line-height:1.8;color:var(--ink)}
+.qOpts{display:flex;flex-direction:column;gap:9px}
+.qOpt{width:100%;text-align:right;font-family:inherit;font-size:13.5px;line-height:1.6;padding:12px 14px;border-radius:14px;cursor:pointer;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);transition:.15s}
+.qOpt:active{background:rgba(243,209,154,.18);border-color:rgba(243,209,154,.4)}
+.qRes b{display:block;font-size:14px;margin-bottom:6px}
+.qRes.ok b{color:#8fd6a8}
+.qRes.no b{color:var(--gold)}
+.qRes p{margin:0 0 12px}
+.qRes .subBtn{width:100%}
 </style>
 </head>
 <body>
@@ -1027,6 +1045,86 @@ html.rlight .sheetBody p{color:#2a2118}
 
   <!-- ================= الزكاة ================= -->
 
+
+  <section class="page" id="page-know">
+    <div class="pageHead">
+      <button class="backTo" type="button" data-go="more">‹ المزيد</button>
+      <h1>معرفة</h1>
+      <p>معلومات مختصرة بمصادرها، وحاجة تعرفيها كل يوم</p>
+    </div>
+
+    <section class="card">
+      <div class="chead" style="margin-bottom:6px">
+        <h2><span class="dot"></span>هل تعلم</h2>
+        <span class="hint" id="factCount" style="margin:0"></span>
+      </div>
+      <div class="factBox">
+        <p id="factText">—</p>
+        <span class="src" id="factSrc"></span>
+      </div>
+      <button class="subBtn" id="factNext" type="button" style="margin-top:12px;width:100%">حاجة تانية</button>
+    </section>
+
+    <h3 class="stHead"><span>بطاقات</span></h3>
+
+    <section class="card">
+      <div class="chead" style="margin-bottom:4px"><h2><span class="dot"></span>السيرة النبوية في لمحة</h2></div>
+      <div class="kEntry"><b>مولده</b><p>اتولد في مكة عام الفيل. أبوه عبد الله مات وهو لسه في بطن أمه.</p><span class="src">سيرة ابن هشام</span></div>
+      <div class="kEntry"><b>بعثته</b><p>نزل عليه الوحي في غار حراء وهو عنده أربعين سنة، وأول ما نزل: «اقرأ باسم ربك الذي خلق».</p><span class="src">صحيح البخاري (٣)</span></div>
+      <div class="kEntry"><b>هجرته</b><p>هاجر من مكة للمدينة سنة ٦٢٢م، ومنها بدأ التقويم الهجري.</p><span class="src">سيرة ابن هشام</span></div>
+      <div class="kEntry"><b>وفاته</b><p>اتوفى في المدينة سنة ١١ هـ، وله ثلاث وستين سنة.</p><span class="src">رواه مسلم</span></div>
+    </section>
+
+    <section class="card">
+      <div class="chead" style="margin-bottom:4px"><h2><span class="dot"></span>القرآن</h2></div>
+      <div class="kEntry"><b>عدد السور</b><p>١١٤ سورة.</p><span class="src">مصحف المدينة النبوية</span></div>
+      <div class="kEntry"><b>أول ما نزل</b><p>أول خمس آيات من سورة العلق: «اقرأ باسم ربك الذي خلق».</p><span class="src">صحيح البخاري (٣)</span></div>
+      <div class="kEntry"><b>أطول سورة</b><p>سورة البقرة، ٢٨٦ آية.</p><span class="src">مصحف المدينة النبوية</span></div>
+      <div class="kEntry"><b>أعظم آية</b><p>آية الكرسي في سورة البقرة (٢٥٥).</p><span class="src">رواه مسلم (٨١٠)</span></div>
+      <div class="kEntry"><b>عدد الآيات</b><p>٦٢٣٦ آية على العدّ الكوفي. وأهل مكة والبصرة والشام لهم عدّ مختلف، فالخلاف في العدّ مش في النص.</p><span class="src">مصحف المدينة النبوية</span></div>
+    </section>
+
+    <section class="card">
+      <div class="chead" style="margin-bottom:4px"><h2><span class="dot"></span>الأنبياء والرسل</h2></div>
+      <div class="kEntry"><b>عددهم</b><p>المشهور في حديث أبي ذر رضي الله عنه: الأنبياء مئة ألف وأربعة وعشرون ألفًا، والرسل منهم ثلاث مئة وثلاثة عشر.</p><span class="src">رواه أحمد وابن حبان والترمذي</span></div>
+      <div class="kEntry"><b>ملاحظة على العدد</b><p>الحديث فيه خلاف: ابن حبان صحّحه، وابن الجوزي عدّه موضوعًا، والألباني صحّحه لغيره، وابن باز واللجنة الدائمة قالوا العدد مايتعرفش إلا بالوحي. فخدي العدد كمشهور مش كحاجة متفق عليها.</p><span class="src">تفسير ابن كثير، وفتاوى اللجنة الدائمة</span></div>
+      <div class="kEntry"><b>أولهم</b><p>آدم عليه السلام، وهو نبي. وأول الرسل نوح عليه السلام.</p><span class="src">حديث الشفاعة، البخاري ومسلم</span></div>
+      <div class="kEntry"><b>آخرهم</b><p>محمد ﷺ، وهو خاتم النبيين.</p><span class="src">سورة الأحزاب، الآية ٤٠</span></div>
+    </section>
+
+    <section class="card">
+      <div class="chead" style="margin-bottom:4px"><h2><span class="dot"></span>الصحابة</h2></div>
+      <div class="kEntry"><b>الخلفاء الراشدون</b><p>أبو بكر الصديق، وعمر بن الخطاب، وعثمان بن عفان، وعلي بن أبي طالب، بالترتيب ده.</p><span class="src">حديث «عليكم بسنتي وسنة الخلفاء الراشدين»، رواه أبو داود والترمذي</span></div>
+      <div class="kEntry"><b>العشرة المبشّرون بالجنة</b><p>أبو بكر، وعمر، وعثمان، وعلي، وطلحة بن عبيد الله، والزبير بن العوام، وسعد بن أبي وقاص، وأبو عبيدة بن الجراح، وعبد الرحمن بن عوف، وسعيد بن زيد.</p><span class="src">رواه الترمذي وابن ماجه</span></div>
+      <div class="kEntry"><b>أمهات المؤمنين</b><p>ومن أشهرهن خديجة بنت خويلد وعائشة بنت أبي بكر رضي الله عنهن، وكلاهما من أمهات المؤمنين.</p><span class="src">سورة الأحزاب، الآية ٦، وسيرة ابن هشام</span></div>
+    </section>
+
+    <section class="card">
+      <div class="chead" style="margin-bottom:4px"><h2><span class="dot"></span>الأركان والمصطلحات</h2></div>
+      <div class="kEntry"><b>الفرض</b><p>اللي أمر بيه الشرع على وجه الإلزام، وتركه إثم.</p><span class="src">«الملخص الفقهي» لصالح الفوزان</span></div>
+      <div class="kEntry"><b>السنة</b><p>اللي مش على وجه الإلزام، وتركه مايأثمش. وعند الحنفية في قسم تالت اسمه «الواجب» بيقرب من الفرض في الإثم.</p><span class="src">«الملخص الفقهي»، وبدائع الصنائع للكاساني</span></div>
+      <div class="kEntry"><b>التوحيد</b><p>إفراد الله بالعبادة، ومعناه كلمة «لا إله إلا الله».</p><span class="src">حديث معاذ: «حق الله على العباد أن يعبدوه ولا يشركوا به شيئًا»، متفق عليه</span></div>
+      <div class="kEntry"><b>العبادة</b><p>اسم جامع لكل ما يحبه الله ويرضاه من الأقوال والأعمال، الظاهرة والباطنة.</p><span class="src">«العبودية» لابن تيمية</span></div>
+    </section>
+
+    <section class="card">
+      <div class="chead" style="margin-bottom:4px"><h2><span class="dot"></span>أيام ومواسم</h2></div>
+      <div class="kEntry"><b>رمضان</b><p>شهر الصيام، وفيه أنزل القرآن.</p><span class="src">سورة البقرة، الآية ١٨٥</span></div>
+      <div class="kEntry"><b>ليلة القدر</b><p>في العشر الأواخر من رمضان، وهي «خير من ألف شهر». والليلة نفسها محدش يعرفها بالتحديد.</p><span class="src">سورة القدر، وصحيح البخاري (٢٠١٧)</span></div>
+      <div class="kEntry"><b>العشر من ذي الحجة</b><p>«ما من أيام العمل الصالح فيها أفضل منه في هذه العشر»، وفيها يوم عرفة.</p><span class="src">صحيح البخاري (٩٦٩)</span></div>
+      <div class="kEntry"><b>عاشوراء</b><p>اليوم العاشر من محرم، وصيامه يكفّر سنة ماضية.</p><span class="src">رواه مسلم (١١٦٢)</span></div>
+    </section>
+
+    <section class="card" id="quizCard">
+      <div class="chead" style="margin-bottom:8px">
+        <h2><span class="dot"></span>اختبار صغير</h2>
+        <span class="hint" id="quizProg" style="margin:0"></span>
+      </div>
+      <div id="quizBox"></div>
+      <p class="hint" id="quizBest"></p>
+    </section>
+  </section>
+
   <section class="page" id="page-pillars">
     <div class="pageHead">
       <button class="backTo" type="button" data-go="more">‹ المزيد</button>
@@ -1082,6 +1180,62 @@ html.rlight .sheetBody p{color:#2a2118}
       </div>
       <p class="hint">المصدر: «الملخص الفقهي» لصالح الفوزان (ج١، ص١٢٥) و«الفقه الإسلامي وأدلته» للزحيلي (ج٢، الفصل الخامس: أركان الصلاة). وفيه: «والفرض أو الركن لا يسقط عمدًا ولا سهوًا ولا جهلًا».</p>
       <p class="hint">أما الحنفية فالفرض عندهم ستة: التحريمة والقيام والقراءة والركوع والسجود والقعدة الأخيرة، وما بعدها عندهم واجبات أو سنن. يعني الخلاف في العدّ أكتر منه في المعنى.</p>
+    </section>
+  </section>
+
+
+  <section class="page" id="page-batil">
+    <div class="pageHead">
+      <button class="backTo" type="button" data-go="more">‹ المزيد</button>
+      <h1>مبطلات الصلاة والصيام</h1>
+      <p>اللي بيبطّل الصلاة، واللي بيبطّل الصيام، واللي مابيبطّلش</p>
+    </div>
+
+    <p class="hint" style="margin:0 0 14px">الصفحة دي ملخّص من مراجع فقهية منشورة، مش فتوى. لو عندك حالة معيّنة، اسأل شيخ تثق فيه.</p>
+
+    <h3 class="stHead"><span>مبطلات الصلاة</span></h3>
+    <section class="card">
+      <div class="wuduList">
+        <div class="nameItem"><b>1</b><span><strong>الكلام العمد</strong> — لو اتكلمت في الصلاة بكلام ناس عمدًا، بطلت. والنبي ﷺ قال: «إن هذه الصلاة لا يصلح فيها شيء من كلام الناس».</span></div>
+        <div class="nameItem"><b>2</b><span><strong>الضحك بالصوت</strong> — القهقهة تبطل الصلاة عند الجمهور، أما التبسّم الخفيف فمايبطلهاش.</span></div>
+        <div class="nameItem"><b>3</b><span><strong>الأكل والشرب عمدًا</strong> — ولو حاجة صغيرة.</span></div>
+        <div class="nameItem"><b>4</b><span><strong>ترك ركن أو واجب</strong> — الركن مايتجبرش بسجود السهو، فلازم تجيبه أو تعيد الصلاة. أما الواجب فيتجبر بسجود السهو.</span></div>
+        <div class="nameItem"><b>5</b><span><strong>استدبار القبلة عمدًا</strong> — لو حوّلت جسمك عن القبلة باختيارك.</span></div>
+        <div class="nameItem"><b>6</b><span><strong>الحدث</strong> — أصغر أو أكبر. قال ﷺ: «لا يقبل الله صلاة أحدكم إذا أحدث حتى يتوضأ».</span></div>
+        <div class="nameItem"><b>7</b><span><strong>النجاسة</strong> — في البدن أو الثوب أو المكان، مع القدرة على إزالتها.</span></div>
+        <div class="nameItem"><b>8</b><span><strong>كشف العورة مع القدرة</strong> — لو قدرت تسترها وستترتها.</span></div>
+      </div>
+      <p class="hint">المصادر: صحيح مسلم (٥٣٧) في الكلام، وصحيح البخاري (١٣٥) في الحدث، وسورة البقرة الآية ١٤٤ في القبلة، وسورة الأعراف الآية ٣١ في السترة. وتفاصيل الباقي من «الفقه الإسلامي وأدلته» للزحيلي (ج٢، فصل مبطلات الصلاة).</p>
+      <p class="hint">المذاهب بتختلف في تفاصيل: الضحك الخفيف، والكلام ناسيًا أو جاهلًا، وحكم ترك الواجب (عند الحنابلة يجبره سجود السهو، وعند الحنفية الواجب قريب من الفرض في الإثم). فلو المسألة تخصّك، اسأل.</p>
+    </section>
+
+    <h3 class="stHead"><span>مبطلات الصيام</span></h3>
+    <section class="card">
+      <div class="wuduList">
+        <div class="nameItem"><b>1</b><span><strong>الأكل والشرب عمدًا</strong> — ولو قليل، ولو مش أكل حقيقي زي حبة دوا بتتبلع.</span></div>
+        <div class="nameItem"><b>2</b><span><strong>الجماع</strong> — بيبطل الصوم، وفيه قضاء وكفارة (عتق رقبة، أو صيام شهرين متتابعين، أو إطعام ستين مسكينًا على الترتيب).</span></div>
+        <div class="nameItem"><b>3</b><span><strong>القيء العمد</strong> — لو استقيت باختيارك. أما لو غلبك القيء من غير اختيارك فمايبطّلش.</span></div>
+        <div class="nameItem"><b>4</b><span><strong>الحيض والنفاس</strong> — بيبطل الصوم، وفيه قضاء بعد الشهر.</span></div>
+        <div class="nameItem"><b>5</b><span><strong>إنزال المني عمدًا</strong> — بتقبيل أو لمس أو استمناء أو تكرار نظر. وفيه قضاء من غير كفارة.</span></div>
+        <div class="nameItem"><b>6</b><span><strong>الإبر المغذية والمحاليل</strong> — بتفطّر لأنها في معنى الأكل والشرب. أما الإبر غير المغذية فمابتفطّرش.</span></div>
+        <div class="nameItem"><b>7</b><span><strong>الإغماء</strong> — فيه خلاف بين أهل العلم، وفي ناس قالوا إنه يفطّر. فمش مسألة متفق عليها.</span></div>
+      </div>
+      <p class="hint">المصادر: سورة البقرة الآية ١٨٧ في الأكل والشرب والجماع، والآية ١٨٤ في قضاء أيام الحيض، وحديث «من استقاء عمدًا فليقض» رواه أبو داود والترمذي، وحديث «أليست إذا حاضت لم تصل ولم تصوم» رواه البخاري. وتفاصيل المفطرات من «الملخص الفقهي» لصالح الفوزان (ج١، باب في مفسدات الصوم).</p>
+    </section>
+
+    <h3 class="stHead"><span>اللي مابيبطّلش الصوم</span></h3>
+    <section class="card">
+      <div class="wuduList">
+        <div class="nameItem"><b>1</b><span><strong>الأكل والشرب ناسيًا</strong> — قال ﷺ: «من نسي وهو صائم فأكل أو شرب فليتم صومه، فإنما أطعمه الله وسقاه».</span></div>
+        <div class="nameItem"><b>2</b><span><strong>الغسل والاغتسال</strong> — تقدر تغتسل من الجنابة وتصوم عادي.</span></div>
+        <div class="nameItem"><b>3</b><span><strong>المضمضة والاستنشاق</strong> — بشرط ما تبالغش، قال ﷺ: «وبالغ في الاستنشاق إلا أن تكون صائمًا».</span></div>
+        <div class="nameItem"><b>4</b><span><strong>الحقن غير المغذية</strong> — في العضل أو تحت الجلد، على ما في «الملخص الفقهي».</span></div>
+        <div class="nameItem"><b>5</b><span><strong>السحور لحد الفجر</strong> — «وكلوا واشربوا حتى يتبين لكم الخيط الأبيض من الخيط الأسود من الفجر».</span></div>
+        <div class="nameItem"><b>6</b><span><strong>الاحتلام</strong> — لو حصل وأنت نايم، صيامك صحيح، وبس تغتسل.</span></div>
+        <div class="nameItem"><b>7</b><span><strong>دم الاستحاضة</strong> — مايبطّلش الصوم، بخلاف دم الحيض.</span></div>
+      </div>
+      <p class="hint">المصادر: حديث الناسي في صحيح البخاري (١٩٣٣) ومسلم (١١٥٥)، وحديث الاستنشاق رواه أبو داود والترمذي، وآية السحور في سورة البقرة الآية ١٨٧، وباقي التفاصيل من «الملخص الفقهي» لصالح الفوزان (ج١، باب في مفسدات الصوم).</p>
+      <p class="hint">وفي مسائل معاصرة زي القطرة ومنظار المعدة والحقن، آراء المعاصرين مختلفة. لو حاجة منهم تخصّك، اسأل عالم تثق فيه.</p>
     </section>
   </section>
 
@@ -1207,7 +1361,9 @@ html.rlight .sheetBody p{color:#2a2118}
       <div class="moreList">
         <button type="button" class="moreRow" id="storiesRow"><span>قصص — الأنبياء والقرآن والصحابة</span><b>‹</b></button>
         <button type="button" class="moreRow" data-go="mem"><span>المحفّظ</span><b>‹</b></button>
+        <button type="button" class="moreRow" data-go="know"><span>معرفة — بطاقات ومعلومات</span><b>‹</b></button>
         <button type="button" class="moreRow" data-go="pillars"><span>أركان الإسلام والإيمان والصلاة</span><b>‹</b></button>
+        <button type="button" class="moreRow" data-go="batil"><span>مبطلات الصلاة والصيام</span><b>‹</b></button>
         <button type="button" class="moreRow" data-go="kids"><span>جزء عمّ والاختبار</span><b>‹</b></button>
       </div>
     </section>
@@ -2588,7 +2744,7 @@ function renderStStory(gi, i){
 
 /* ---------- navigation / history (back button) ---------- */
 var navStack = [], navBusy = false;
-var SUBPAGE = {zakat: "more", names: "more", mem: "more", wudu: "more", aware: "more", kids: "more", khatma: "quran", pillars: "more"};
+var SUBPAGE = {zakat: "more", names: "more", mem: "more", wudu: "more", aware: "more", kids: "more", khatma: "quran", pillars: "more", know: "more", batil: "more"};
 
 function navPush(name, closeFn){
   var ok = false;
@@ -2622,6 +2778,119 @@ window.addEventListener("popstate", function(ev){
   navBusy = false;
   navPopTo(d);
 });
+
+/* ---------- knowledge hub ---------- */
+var FACTS = [
+  {t: "القرآن ١١٤ سورة، وأطول سورة فيه البقرة (٢٨٦ آية).", s: "مصحف المدينة النبوية"},
+  {t: "أول ما نزل من القرآن خمس آيات من سورة العلق: «اقرأ باسم ربك الذي خلق».", s: "صحيح البخاري (٣)"},
+  {t: "آية الكرسي في سورة البقرة هي أعظم آية في كتاب الله.", s: "رواه مسلم (٨١٠)"},
+  {t: "نزل الوحي على النبي ﷺ وهو عنده أربعين سنة، في غار حراء.", s: "صحيح البخاري (٣)"},
+  {t: "النبي ﷺ اتوفى وله ثلاث وستين سنة، في المدينة سنة ١١ هـ.", s: "رواه مسلم"},
+  {t: "أول الأنبياء آدم عليه السلام، وأول الرسل نوح عليه السلام.", s: "حديث الشفاعة، البخاري ومسلم"},
+  {t: "آخر الأنبياء محمد ﷺ، وهو خاتم النبيين.", s: "سورة الأحزاب، الآية ٤٠"},
+  {t: "الخلفاء الراشدون بالترتيب: أبو بكر، ثم عمر، ثم عثمان، ثم علي.", s: "رواه أبو داود والترمذي"},
+  {t: "صيام يوم عاشوراء يكفّر سنة ماضية.", s: "رواه مسلم (١١٦٢)"},
+  {t: "ليلة القدر في العشر الأواخر من رمضان، والليلة نفسها محدش يعرفها بالتحديد.", s: "صحيح البخاري (٢٠١٧)"},
+  {t: "الهجرة كانت سنة ٦٢٢م، ومنها بدأ التقويم الهجري.", s: "سيرة ابن هشام"},
+  {t: "العشر الأول من ذي الحجة أحب الأيام للعمل الصالح، وفيها يوم عرفة.", s: "صحيح البخاري (٩٦٩)"}
+];
+var QUIZ = [
+  {q: "كم عدد سور القرآن؟", o: ["١١٤ سورة", "١٠٠ سورة", "٦٠٤ سور"], a: 0, why: "القرآن ١١٤ سورة، وأطولها البقرة."},
+  {q: "إيه أول ما نزل من القرآن؟", o: ["سورة الفاتحة", "أول خمس آيات من سورة العلق", "سورة البقرة"], a: 1, why: "أول ما نزل «اقرأ باسم ربك الذي خلق» من سورة العلق."},
+  {q: "إيه أعظم آية في كتاب الله؟", o: ["آية الكرسي", "آية الدين", "آية المواريث"], a: 0, why: "آية الكرسي في سورة البقرة، والحديث في صحيح مسلم (٨١٠)."},
+  {q: "نزل الوحي على النبي ﷺ وهو عنده كام سنة؟", o: ["٣٠ سنة", "٤٠ سنة", "٥٠ سنة"], a: 1, why: "نزل عليه الوحي في غار حراء وهو عنده أربعين سنة."},
+  {q: "مين أول الأنبياء؟", o: ["نوح عليه السلام", "آدم عليه السلام", "إبراهيم عليه السلام"], a: 1, why: "آدم أول الأنبياء، وأول الرسل نوح عليه السلام."},
+  {q: "مين آخر الأنبياء؟", o: ["عيسى عليه السلام", "محمد ﷺ", "موسى عليه السلام"], a: 1, why: "محمد ﷺ خاتم النبيين، وسورة الأحزاب الآية ٤٠."},
+  {q: "مين أول الرسل؟", o: ["آدم عليه السلام", "نوح عليه السلام", "إدريس عليه السلام"], a: 1, why: "آدم نبي، وأول رسول بعثه الله نوح عليه السلام."},
+  {q: "مين الخلفاء الراشدون بالترتيب؟", o: ["أبو بكر، عمر، عثمان، علي", "عمر، أبو بكر، علي، عثمان", "علي، عثمان، عمر، أبو بكر"], a: 0, why: "الترتيب: أبو بكر الصديق، ثم عمر، ثم عثمان، ثم علي رضي الله عنهم."},
+  {q: "صيام يوم عاشوراء يكفّر إيه؟", o: ["سنة ماضية", "شهر", "يوم واحد"], a: 0, why: "عاشوراء هو العاشر من محرم، وصيامه يكفّر سنة ماضية."},
+  {q: "ليلة القدر في أنهي عشر من رمضان؟", o: ["العشر الأوائل", "العشر الأواخر", "أول ليلة في الشهر"], a: 1, why: "النبي ﷺ قال: «تحرّوا ليلة القدر في العشر الأواخر من رمضان»."}
+];
+function knowS(){
+  S.know = S.know || {};
+  var k = S.know;
+  if(k.fi == null) k.fi = 0;
+  if(k.qi == null) k.qi = 0;
+  if(k.qs == null) k.qs = 0;
+  if(k.best == null) k.best = 0;
+  return k;
+}
+function renderFact(){
+  var k = knowS(), f = FACTS[k.fi % FACTS.length];
+  $("factText").textContent = f.t;
+  $("factSrc").textContent = "المصدر: " + f.s;
+  $("factCount").textContent = arNum((k.fi % FACTS.length) + 1) + " من " + arNum(FACTS.length);
+}
+function nextFact(){
+  var k = knowS();
+  k.fi = (k.fi + 1) % FACTS.length;
+  persist();
+  renderFact();
+}
+function renderKnowQuiz(){
+  var k = knowS(), box = $("quizBox");
+  if(!box) return;
+  if(k.qi >= QUIZ.length && k.qs > k.best){ k.best = k.qs; persist(); }
+  box.innerHTML = "";
+  $("quizBest").textContent = k.best ? ("أحسن نتيجة: " + arNum(k.best) + " من " + arNum(QUIZ.length)) : "";
+  if(k.qi >= QUIZ.length){
+    $("quizProg").textContent = "";
+    var d = document.createElement("div");
+    d.className = "qRes ok";
+    var h = document.createElement("b");
+    h.textContent = "خلصتي الاختبار — جاوبتي " + arNum(k.qs) + " من " + arNum(QUIZ.length);
+    var p = document.createElement("p");
+    p.className = "hint";
+    p.textContent = k.qs >= 8 ? "ما شاء الله، شكلك قريتي البطاقات كويس." : (k.qs >= 5 ? "كويس. راجعي البطاقات اللي فوق وجرّبي تاني." : "عادي، اقرئي البطاقات اللي فوق وبعدها جرّبي تاني.");
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "subBtn"; b.textContent = "ابدئي من جديد";
+    b.addEventListener("click", function(){
+      var kk = knowS(); kk.qi = 0; kk.qs = 0; persist(); renderKnowQuiz();
+    });
+    d.appendChild(h); d.appendChild(p); d.appendChild(b);
+    box.appendChild(d);
+    return;
+  }
+  $("quizProg").textContent = arNum(k.qi + 1) + " من " + arNum(QUIZ.length);
+  var q = QUIZ[k.qi];
+  var qt = document.createElement("p");
+  qt.className = "qText";
+  qt.textContent = q.q;
+  box.appendChild(qt);
+  var wrap = document.createElement("div");
+  wrap.className = "qOpts";
+  q.o.forEach(function(txt, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "qOpt"; b.textContent = txt;
+    b.addEventListener("click", function(){ answerKnowQuiz(i); });
+    wrap.appendChild(b);
+  });
+  box.appendChild(wrap);
+}
+function answerKnowQuiz(i){
+  var k = knowS();
+  if(k.qi >= QUIZ.length) return;
+  var q = QUIZ[k.qi], ok = (i === q.a);
+  if(ok) k.qs++;
+  k.qi++;
+  persist();
+  var box = $("quizBox");
+  box.innerHTML = "";
+  var r = document.createElement("div");
+  r.className = "qRes " + (ok ? "ok" : "no");
+  var h = document.createElement("b");
+  h.textContent = ok ? "برافو ✓" : ("قريب — الصح: " + q.o[q.a]);
+  var p = document.createElement("p");
+  p.className = "hint";
+  p.textContent = q.why;
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "subBtn";
+  b.textContent = (k.qi >= QUIZ.length) ? "شوفي النتيجة" : "السؤال اللي بعده";
+  b.addEventListener("click", function(){ renderKnowQuiz(); });
+  r.appendChild(h); r.appendChild(p); r.appendChild(b);
+  box.appendChild(r);
+  $("quizProg").textContent = "";
+}
 
 /* ---------- khatma plan ---------- */
 var TOTAL_PAGES = 604;
@@ -2823,7 +3092,7 @@ function applyReading(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 8;
+var APP_VER = 10;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -2940,6 +3209,7 @@ function showPageNow(name){
   if(name === "aware"){ renderAware(); }
   if(name === "zakat"){ renderZakat(); renderFk(); renderSadaqa(); }
   if(name === "khatma"){ renderKhatmaPlan(); }
+  if(name === "know"){ renderFact(); renderKnowQuiz(); }
   if(name === "home"){ renderTasks(); renderKpCard(); }
 }
 
@@ -4223,6 +4493,7 @@ function init(){
   $("recBtn").addEventListener("click", openRecPicker);
   $("shareBtn").addEventListener("click", shareApp);
   $("tbShare").addEventListener("click", shareAchievement);
+  $("factNext").addEventListener("click", nextFact);
   $("kpOpen").addEventListener("click", function(){ showPage("khatma"); });
   $("kpStart").addEventListener("click", function(){
     var v = parseInt($("kpDays").value, 10);
@@ -4275,6 +4546,8 @@ function init(){
   renderKpCard();
   applyReading();
   renderDhikrCfg();
+  renderFact();
+  renderKnowQuiz();
   $("tkRemind").value = S.taskRemind || "20:00";
   renderNotifStatus();
   if($("tkRemindNote")) $("tkRemindNote").textContent = "التذكير بيشتغل بنفس طريقة تنبيهات الصلاة: والصفحة مفتوحة مضمون، ومقفولة مش مضمون.";
