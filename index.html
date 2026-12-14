@@ -303,8 +303,7 @@ select{
 .stLbl{font-size:12px;color:var(--gold2);margin:2px 0 6px}
 .stMor{background:var(--goldsoft);border:1px solid rgba(232,201,138,.28);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.9;color:var(--gold);margin:4px 0 12px}
 .stList{padding-bottom:8px}
-.speakBtn{width:100%;display:block;margin-top:12px}
-.speakBtn.playing{background:var(--goldsoft);color:var(--gold);border-color:rgba(232,201,138,.4)}
+.speakWide{width:100%;display:block;margin-top:12px}
 
 /* ---------- hadith browse ---------- */
 .hdSearch{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:13px;color:var(--ink);font-family:inherit;font-size:14px;padding:11px 13px;outline:none;margin:0 0 10px}
@@ -1017,7 +1016,7 @@ html.rlight .ramHero{background:rgba(255,253,247,.9);border-color:rgba(120,90,40
       </div>
       <p class="hadithText" id="hdText">—</p>
       <p class="src" id="hdSrc"></p>
-      <button class="subBtn speakBtn" id="hdBrowse" type="button">تصفحي كل الأحاديث</button>
+      <button class="subBtn speakWide" id="hdBrowse" type="button">تصفحي كل الأحاديث</button>
     </section>
 
     <section class="card">
@@ -1558,10 +1557,10 @@ html.rlight .ramHero{background:rgba(255,253,247,.9);border-color:rgba(120,90,40
         <h2><span class="dot"></span>أذكار صغيرة</h2>
       </div>
       <div id="kidsAdh"></div>
-      <p class="hint">نفس الأذكار اللي في الرئيسية، بس كبيرة وبسيطة. دوسي «اسمع» تسمعيها.</p>
+      <p class="hint">نفس الأذكار اللي في الرئيسية، بس كبيرة وبسيطة.</p>
     </section>
     <div id="stories"></div>
-    <p class="hint">كل حكاية مختصرة ومصدرها مكتوب تحتها. زر «اسمع» بيستخدم صوت الموبايل، فلو مفيش صوت عربي متاح هيقولك.</p>
+    <p class="hint">كل حكاية مختصرة ومصدرها مكتوب تحتها.</p>
   </section>
 
   <section class="page" id="page-sahaba">
@@ -1604,7 +1603,7 @@ html.rlight .ramHero{background:rgba(255,253,247,.9);border-color:rgba(120,90,40
     </div>
 
     <div class="kidTiles" id="kidTiles" hidden>
-      <button type="button" class="kidTile" data-go="kids"><b>قصص</b><span>اقرا واسمع</span></button>
+      <button type="button" class="kidTile" data-go="kids"><b>قصص</b><span>اقرا القصص</span></button>
       <button type="button" class="kidTile" data-go="know"><b>معرفة</b><span>معلومات واختبار</span></button>
       <button type="button" class="kidTile" data-go="names"><b>أسماء الله</b><span>٩٩ اسم</span></button>
       <button type="button" class="kidTile" data-go="wudu"><b>الوضوء</b><span>خطوة بخطوة</span></button>
@@ -1695,7 +1694,7 @@ html.rlight .ramHero{background:rgba(255,253,247,.9);border-color:rgba(120,90,40
           <b>وضع أطفال</b>
           <button class="switch" id="kidToggle" type="button" role="switch" aria-checked="false" aria-label="وضع أطفال"><i></i></button>
         </div>
-        <p class="hint">خط أكبر، زراير أسهل، وقوايم أقصر، وزرار «اسمع القصة» في القصص.</p>
+        <p class="hint">خط أكبر، زراير أسهل، وقوايم أقصر.</p>
       </div>
 
       <div class="setRow setCol">
@@ -3425,7 +3424,6 @@ function stCloseNow(){
   stMode = "stories";
   $("stReader").classList.remove("on");
   document.documentElement.style.overflow = "";
-  if("speechSynthesis" in window){ try { speechSynthesis.cancel(); } catch(e){} }
 }
 function stClose(){
   if(navBack()) return;
@@ -3513,15 +3511,7 @@ function renderStStory(gi, i){
   src.className = "src";
   src.textContent = "المصدر: " + st.s;
   card.appendChild(src);
-  var sp = document.createElement("button");
-  sp.type = "button";
-  sp.className = "subBtn speakBtn";
-  sp.textContent = "اسمع القصة";
-  sp.addEventListener("click", function(){
-    var ftxt = (st.f ? st.f.map(function(r){ return r[0] + ": " + r[1]; }).join(". ") + ". " : "");
-    speakStory(st.t + ". " + ftxt + st.p.join(" ") + (st.k ? " العبرة: " + st.k : ""), sp);
-  });
-  card.appendChild(sp);
+  
   body.appendChild(card);
   body.scrollTop = 0;
   navPush("stories-story", function(){ renderStList(); });
@@ -3958,7 +3948,7 @@ function applyReading(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 49;
+var APP_VER = 51;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -4392,6 +4382,7 @@ var RECITERS = [
   {id: "ar.muhammadayyoub", n: "محمد أيوب", s: "أيوب", b: 128},
   {id: "ar.ahmedajamy", n: "أحمد بن علي العجمي", s: "العجمي", b: 128},
   {id: "ar.hudhaify", n: "علي الحذيفي", s: "الحذيفي", b: 128},
+  {id: "ar.hanirifai", n: "هاني الرفاعي", s: "الرفاعي", b: 64},
   {id: "ar.abdulbasitmurattal", n: "عبد الباسط عبد الصمد (مرتل)", s: "عبد الباسط", b: 64},
   {id: "ar.abdurrahmaansudais", n: "عبد الرحمن السديس", s: "السديس", b: 64},
   {id: "ar.minshawimujawwad", n: "المنشاوي (مجوّد)", s: "المنشاوي مجوّد", b: 64},
@@ -4542,7 +4533,7 @@ function prefetchAlt(){
   if(n > arr.length) return;
   if(audioAlt.__s === audioSurah && audioAlt.__a === n) return;
   try {
-    audioAlt.__s = audioSurah; audioAlt.__a = n;
+    audioAlt.__s = audioSurah; audioAlt.__a = n; audioAlt.__r = audioReciter;
     audioAlt.src = ayahUrl(audioSurah, n);
     audioAlt.volume = 0;
     audioAlt.load();
@@ -4612,7 +4603,7 @@ function chainToNext(){
   if(n > arr.length) return false;
   if(!audioAlt) return false;
   var alt = audioAlt;
-  if(alt.__s !== s || alt.__a !== n) return false;
+  if(alt.__s !== s || alt.__a !== n || alt.__r !== audioReciter) return false;
   if(alt.error) return false;
   try {
     alt.volume = 1;
@@ -5251,8 +5242,13 @@ function setReciter(id){
   persist();
   renderRecBar();
   toast("القارئ: " + found.n);
+  if(audioAlt){
+    try { audioAlt.pause(); } catch(e){}
+    try { audioAlt.__s = 0; audioAlt.__a = 0; audioAlt.__r = null; audioAlt.removeAttribute("src"); } catch(e){}
+  }
   if(audioPlaying && audioSurah && audioAyah){
     playAyah(audioSurah, audioAyah, true);
+    prefetchAlt();
   }
 }
 
@@ -5482,36 +5478,7 @@ function renderTasbih(){
     : "دوسي في أي حتة في الدايرة وهيعدّ لوحده.";
 }
 
-/* ---------- stories + speech ---------- */
-var AR_VOICE = null, VOICES_READY = false;
-function pickVoice(){
-  if(!("speechSynthesis" in window)) return;
-  var vs = speechSynthesis.getVoices() || [];
-  for(var i=0;i<vs.length;i++){
-    if(String(vs[i].lang||"").toLowerCase().indexOf("ar") === 0){ AR_VOICE = vs[i]; break; }
-  }
-  VOICES_READY = true;
-}
-if("speechSynthesis" in window){
-  pickVoice();
-  speechSynthesis.onvoiceschanged = pickVoice;
-}
-function speakStory(text, btn){
-  if(!("speechSynthesis" in window)){ toast("الموبايل ده مش بيدعم القراءة الصوتية"); return; }
-  if(speechSynthesis.speaking || speechSynthesis.pending){
-    speechSynthesis.cancel();
-    if(btn){ btn.textContent = "اسمع القصة"; btn.classList.remove("playing"); }
-    return;
-  }
-  var u = new SpeechSynthesisUtterance(text);
-  if(AR_VOICE){ u.voice = AR_VOICE; u.lang = AR_VOICE.lang; }
-  else { u.lang = "ar-EG"; toast("جهازك مفيهوش صوت عربي — بنجرّب الصوت الافتراضي. تقدر تنزّل صوت عربي من إعدادات الجهاز."); }
-  u.rate = 0.9;
-  u.onend = function(){ if(btn){ btn.textContent = "اسمع القصة"; btn.classList.remove("playing"); } };
-  u.onerror = function(){ if(btn){ btn.textContent = "اسمع القصة"; btn.classList.remove("playing"); } };
-  if(btn){ btn.textContent = "وقّف"; btn.classList.add("playing"); }
-  speechSynthesis.speak(u);
-}
+/* ---------- stories (reading only) ---------- */
 function renderStories(){
   var box = $("stories");
   if(!box || typeof STORIES === "undefined") return;
@@ -5534,12 +5501,6 @@ function renderStories(){
     src.className = "src";
     src.textContent = "المصدر: " + st.s;
     card.appendChild(src);
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "subBtn speakBtn";
-    b.textContent = "اسمع";
-    b.addEventListener("click", function(){ speakStory(st.t + ". " + st.p.join(" "), b); });
-    card.appendChild(b);
     box.appendChild(card);
   });
 }
@@ -5744,11 +5705,6 @@ function renderKidsAdh(){
     var p = document.createElement("p");
     p.textContent = a.t;
     d.appendChild(p);
-    var b = document.createElement("button");
-    b.type = "button";
-    b.textContent = "اسمع";
-    b.addEventListener("click", function(){ speakStory(a.t, b); });
-    d.appendChild(b);
     box.appendChild(d);
   });
 }
