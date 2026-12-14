@@ -312,6 +312,30 @@ select{
 .sheetBody{padding:14px;overflow-y:auto}
 .tfText{font-size:15px;line-height:2;margin:0 0 10px;color:var(--ink)}
 
+.juzGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.juzBtn{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;color:var(--ink);font-family:inherit;font-size:15.5px;padding:13px 10px;cursor:pointer;text-align:right;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.juzBtn span{color:var(--gold);font-size:11.5px;font-variant-numeric:tabular-nums}
+.juzBtn:active{transform:scale(.98)}
+.readerBar button.listen.on{background:var(--goldsoft);color:var(--gold);border-color:rgba(232,201,138,.45)}
+
+.qzQ{font-size:17px;line-height:1.9;margin:0 0 12px;font-weight:600}
+.qzOpts{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.qzOpt{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;color:var(--ink);font-family:inherit;font-size:15px;padding:13px 14px;cursor:pointer;text-align:right}
+.qzOpt.right{background:rgba(138,212,169,.16);border-color:rgba(138,212,169,.5)}
+.qzOpt.wrong{background:rgba(230,120,120,.14);border-color:rgba(230,120,120,.45)}
+.kidAdh{background:var(--card2);border-radius:15px;padding:12px 13px;margin-bottom:9px}
+.kidAdh p{margin:0 0 8px;font-size:16px;line-height:1.9}
+.kidAdh button{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--gold);border-radius:10px;font-family:inherit;font-size:12px;padding:6px 12px;cursor:pointer}
+
+.wuduList{margin-bottom:12px}
+.wuduList .nameItem{align-items:flex-start;gap:12px}
+.wuduList .nameItem b{color:var(--gold);font-size:15px;min-width:22px;text-align:center}
+.wuduList .nameItem span{color:var(--ink);font-size:15px;line-height:1.95;text-align:right;flex:1}
+
+.memVerse{font-size:17px;line-height:2.1;margin:0 0 10px;padding:10px 12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:13px;cursor:pointer}
+.memVerse.masked{color:var(--gold)}
+.memVerse span{display:block;font-size:11px;color:var(--mut);margin-top:6px}
+
 footer{text-align:center;color:rgba(159,168,191,.7);font-size:11.5px;padding:22px 10px 0;line-height:2}
 footer .madeBy{color:var(--gold2);font-size:12.5px;letter-spacing:.02em}
 footer .sep{color:var(--gold2);opacity:.5;margin:0 6px}
@@ -663,8 +687,34 @@ footer .sep{color:var(--gold2);opacity:.5;margin:0 6px}
     <div class="pageHead">
       <button class="backTo" type="button" data-go="more">‹ المزيد</button>
       <h1>حكايات</h1>
-      <p>حكايات صحابة للأطفال</p>
+      <p>جزء عمّ وحكايات الصحابة</p>
     </div>
+    <section class="card">
+      <div class="chead" style="margin-bottom:10px">
+        <h2><span class="dot"></span>جزء عمّ</h2>
+        <span class="hint" style="margin:0">37 سورة</span>
+      </div>
+      <div class="juzGrid" id="juzList"></div>
+      <p class="hint">دوسي على أي سورة تتفتح كبيرة، وفيه زر ▶ للسماع وزر 🔁 يكرر السورة لوحدها لحد ما تحفظيها.</p>
+    </section>
+    <section class="card">
+      <div class="chead" style="margin-bottom:10px">
+        <h2><span class="dot"></span>لعبة الأسئلة</h2>
+        <span class="hint" id="qzScore" style="margin:0"></span>
+      </div>
+      <p class="qzQ" id="qzQ">—</p>
+      <div class="qzOpts" id="qzOpts"></div>
+      <p class="hint" id="qzFeed"></p>
+      <button class="mainBtn" id="qzNext" type="button" style="display:none">السؤال اللي بعده</button>
+    </section>
+
+    <section class="card">
+      <div class="chead" style="margin-bottom:10px">
+        <h2><span class="dot"></span>أذكار صغيرة</h2>
+      </div>
+      <div id="kidsAdh"></div>
+      <p class="hint">نفس الأذكار اللي في الرئيسية، بس كبيرة وبسيطة. دوسي «اسمع» تسمعيها.</p>
+    </section>
     <div id="stories"></div>
     <p class="hint">كل حكاية مختصرة ومصدرها مكتوب تحتها. زر «اسمع» بيستخدم صوت الموبايل، فلو مفيش صوت عربي متاح هيقولك.</p>
   </section>
@@ -678,6 +728,8 @@ footer .sep{color:var(--gold2);opacity:.5;margin:0 6px}
       <div class="moreList">
         <button type="button" class="moreRow" data-go="zakat"><span>الزكاة والصدقة</span><b>‹</b></button>
         <button type="button" class="moreRow" data-go="names"><span>أسماء الله الحسنى</span><b>‹</b></button>
+        <button type="button" class="moreRow" data-go="mem"><span>المحفّظ</span><b>‹</b></button>
+        <button type="button" class="moreRow" data-go="wudu"><span>الوضوء خطوة بخطوة</span><b>‹</b></button>
         <button type="button" class="moreRow" data-go="aware"><span>سنن وأشياء تعرفها</span><b>‹</b></button>
         <button type="button" class="moreRow" data-go="kids"><span>حكايات الصحابة</span><b>‹</b></button>
       </div>
@@ -703,6 +755,51 @@ footer .sep{color:var(--gold2);opacity:.5;margin:0 6px}
     <p class="hint">كل بند مأخوذ من مصدر منشور ومكتوب تحته. سبت الأخطاء الشائعة في الصلاة والوضوء لأنها مسائل فقهية فيها خلاف بين المذاهب، ومش مكانها هنا.</p>
   </section>
 
+  <section class="page" id="page-wudu">
+    <div class="pageHead">
+      <button class="backTo" type="button" data-go="more">‹ المزيد</button>
+      <h1>الوضوء خطوة بخطوة</h1>
+      <p>من آية الوضوء وحديث صفة وضوء النبي ﷺ</p>
+    </div>
+    <section class="card">
+      <div class="wuduList">
+        <div class="nameItem"><b>1</b><span>اغسلي كفّيكِ ثلاث مرات قبل ما تبدأي.</span></div>
+        <div class="nameItem"><b>2</b><span>المضمضة: حطّي مية في فمك وحرّكيها وارميها. والاستنشاق: مية في المناخير وترميها.</span></div>
+        <div class="nameItem"><b>3</b><span>اغسلي وجهك كله ثلاث مرات، من الجبهة للذقن ومن الأذن للأذن.</span></div>
+        <div class="nameItem"><b>4</b><span>اغسلي إيديكِ للكوعين ثلاث مرات، وابدئي باليمين.</span></div>
+        <div class="nameItem"><b>5</b><span>امسحي راسك مرة واحدة، وامسحي ودانك معاه.</span></div>
+        <div class="nameItem"><b>6</b><span>اغسلي رجليكِ للكعبين ثلاث مرات، وابدئي باليمين.</span></div>
+      </div>
+      <p class="hint">المصدر: «يا أيها الذين آمنوا إذا قمتم إلى الصلاة فاغسلوا وجوهكم وأيديكم إلى المرافق وامسحوا برؤوسكم وأرجلكم إلى الكعبين» — سورة المائدة، الآية 6، وحديث عثمان بن عفان في صفة وضوء النبي ﷺ — رواه البخاري ومسلم.</p>
+      <p class="hint">الخطوات دي هي المتفق عليها. سبت النية والترتيب والموالاة وعدد المرات في بعض الخطوات لأنها مسائل فيها خلاف بين المذاهب.</p>
+    </section>
+  </section>
+
+  <section class="page" id="page-mem">
+    <div class="pageHead">
+      <button class="backTo" type="button" data-go="more">‹ المزيد</button>
+      <h1>المحفّظ</h1>
+      <p>اختاري سورة، غطّي أول الكلام، واختبر نفسك</p>
+    </div>
+    <section class="card">
+      <div class="chead" style="margin-bottom:10px">
+        <h2><span class="dot"></span>السورة</h2>
+        <select id="memSurah" aria-label="السورة"></select>
+      </div>
+      <div class="chips" id="memMode">
+        <button type="button" data-m="first" class="on">غطّي أول كلمة</button>
+        <button type="button" data-m="half">غطّي نص الآية</button>
+      </div>
+      <div class="due" id="memDue"></div>
+      <div id="memVerses"></div>
+      <div class="rowBtns" style="margin-top:12px">
+        <button class="mainBtn" id="memDone" type="button">حفظتها</button>
+        <button class="subBtn" id="memReviewed" type="button">راجعتها النهاردة</button>
+      </div>
+      <p class="hint">دوسي على أي آية تتفتح وتتأكدي من نفسك. السور اللي بقالها ٣ أيام من غير مراجعة بتطلعلك فوق.</p>
+    </section>
+  </section>
+
   <footer>
     رمضان كريم — تقبّل الله منا ومنكم<br>
     <span class="madeBy">من أحمد مجدي</span><br>
@@ -721,6 +818,7 @@ footer .sep{color:var(--gold2);opacity:.5;margin:0 6px}
   <div class="readerBar">
     <button id="readerBack" type="button">رجوع</button>
     <div class="readerTitles"><b id="readerTitle">المصحف</b><span id="readerSub"></span></div>
+    <button id="listenRepeat" type="button" class="listen" aria-label="تكرار">🔁</button>
     <button id="listenBtn" type="button" class="listen" aria-label="سماع السورة">▶</button>
   </div>
   <div class="readerBody" id="readerBody"></div>
@@ -1521,15 +1619,16 @@ function showPage(name){
   for(var i=0;i<pages.length;i++){
     pages[i].classList.toggle("on", pages[i].id === "page-" + name);
   }
-  var navName = (name === "zakat" || name === "kids" || name === "names" || name === "aware") ? "more" : name;
+  var navName = (name === "zakat" || name === "kids" || name === "names" || name === "aware" || name === "wudu" || name === "mem") ? "more" : name;
   var btns = document.querySelectorAll("#nav button");
   for(var j=0;j<btns.length;j++){
     btns[j].classList.toggle("on", btns[j].getAttribute("data-page") === navName);
   }
   window.scrollTo(0, 0);
   if(name === "quran"){ renderKhatma(); renderHifz(); renderAdh(); renderQuranCard(); }
-  if(name === "kids"){ renderStories(); }
+  if(name === "kids"){ renderStories(); renderJuz(); renderQuiz(false); renderKidsAdh(); }
   if(name === "names"){ renderNames(); }
+  if(name === "mem"){ renderMem(); }
   if(name === "aware"){ renderAware(); }
   if(name === "zakat"){ renderZakat(); renderFk(); renderSadaqa(); }
 }
@@ -1716,7 +1815,7 @@ function renderMonths(){
 
 /* ---------- quran audio ---------- */
 var AUDIO_BASE = "https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/";
-var audio = null, audioSurah = 0;
+var audio = null, audioSurah = 0, audioRepeat = false;
 
 function ensureAudio(){
   if(audio) return audio;
@@ -1724,7 +1823,7 @@ function ensureAudio(){
   audio.preload = "none";
   audio.addEventListener("play", updateListenBtn);
   audio.addEventListener("pause", updateListenBtn);
-  audio.addEventListener("ended", updateListenBtn);
+  audio.addEventListener("ended", function(){ updateListenBtn(); if(audioRepeat && audioSurah){ try { audio.currentTime = 0; audio.play(); } catch(e){} } });
   audio.addEventListener("error", function(){
     updateListenBtn();
     toast("مفيش نت؟ السماع محتاج إنترنت");
@@ -2098,6 +2197,206 @@ function renderAware(){
   box.appendChild(card);
 }
 
+/* ---------- juz amma for kids ---------- */
+function renderJuz(){
+  var box = $("juzList");
+  if(!box || typeof QURAN === "undefined") return;
+  box.innerHTML = "";
+  for(var n=78;n<=114;n++){
+    (function(num){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "juzBtn";
+      var t = document.createElement("b");
+      t.textContent = SURAH_NAMES[num-1];
+      t.style.fontWeight = "600";
+      var c = document.createElement("span");
+      c.textContent = QURAN[num-1].length + " آية";
+      b.appendChild(t);
+      b.appendChild(c);
+      b.addEventListener("click", function(){ openReader(); renderSurah(num); });
+      box.appendChild(b);
+    })(n);
+  }
+}
+
+/* ---------- kids quiz ---------- */
+var qzList = [], qzIdx = 0, qzScore = 0, qzLocked = false;
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function buildQuiz(){
+  var qs = [];
+  for(var i=0;i<4;i++){
+    var k = Math.floor(Math.random()*NAMES.length);
+    var right = NAMES[k][1];
+    var opts = [right];
+    var guard = 0;
+    while(opts.length < 3 && guard++ < 200){
+      var j = Math.floor(Math.random()*NAMES.length);
+      if(NAMES[j][1] !== right && opts.indexOf(NAMES[j][1]) < 0) opts.push(NAMES[j][1]);
+    }
+    qs.push({q:"إيه معنى اسم الله «" + NAMES[k][0] + "»؟", o:shuffle(opts), a:right});
+  }
+  FIVE.forEach(function(p){
+    var opts = ["2 ركعة","3 ركعات","4 ركعات"];
+    qs.push({q:"صلاة " + p[1] + " المفروضة كام ركعة؟", o:shuffle(opts.slice()), a:p[2] + " ركعة".replace("ركعة", p[2] === 3 ? "ركعات" : (p[2] === 2 ? "ركعة" : "ركعات"))});
+  });
+  var nums = [];
+  while(nums.length < 3){
+    var s = 78 + Math.floor(Math.random()*37);
+    if(nums.indexOf(s) < 0) nums.push(s);
+  }
+  nums.forEach(function(s){
+    var right = QURAN[s-1].length + " آية";
+    var opts = [right];
+    var guard = 0;
+    while(opts.length < 3 && guard++ < 200){
+      var o = (2 + Math.floor(Math.random()*40)) + " آية";
+      if(o !== right && opts.indexOf(o) < 0) opts.push(o);
+    }
+    qs.push({q:"سورة " + SURAH_NAMES[s-1] + " فيها كام آية؟", o:shuffle(opts), a:right});
+  });
+  return shuffle(qs);
+}
+function renderQuiz(reset){
+  if(reset || !qzList.length){ qzList = buildQuiz(); qzIdx = 0; qzScore = 0; }
+  qzLocked = false;
+  $("qzScore").textContent = "نتيجتك: " + qzScore + " من " + qzIdx;
+  $("qzFeed").textContent = "";
+  $("qzNext").style.display = "none";
+  var q = qzList[qzIdx % qzList.length];
+  $("qzQ").textContent = q.q;
+  var box = $("qzOpts");
+  box.innerHTML = "";
+  q.o.forEach(function(opt){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "qzOpt";
+    b.textContent = opt;
+    b.addEventListener("click", function(){
+      if(qzLocked) return;
+      qzLocked = true;
+      var right = (opt === q.a);
+      if(right){ qzScore++; b.classList.add("right"); $("qzFeed").textContent = "صح! ربنا يبارك فيكي."; }
+      else {
+        b.classList.add("wrong");
+        $("qzFeed").textContent = "غلط — الصح: " + q.a;
+        [].forEach.call(box.children, function(x){ if(x.textContent === q.a) x.classList.add("right"); });
+      }
+      qzIdx++;
+      $("qzScore").textContent = "نتيجتك: " + qzScore + " من " + qzIdx;
+      $("qzNext").style.display = "block";
+      $("qzNext").textContent = (qzIdx % qzList.length === 0) ? "ابدأي من الأول" : "السؤال اللي بعده";
+    });
+    box.appendChild(b);
+  });
+}
+function renderKidsAdh(){
+  var box = $("kidsAdh");
+  if(!box || typeof ADHKAR === "undefined") return;
+  box.innerHTML = "";
+  var picks = ADHKAR.morning.filter(function(a){ return a.t.length <= 95; }).slice(0, 5);
+  picks.forEach(function(a){
+    var d = document.createElement("div");
+    d.className = "kidAdh";
+    var p = document.createElement("p");
+    p.textContent = a.t;
+    d.appendChild(p);
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "اسمع";
+    b.addEventListener("click", function(){ speakStory(a.t, b); });
+    d.appendChild(b);
+    box.appendChild(d);
+  });
+}
+
+/* ---------- memorisation coach ---------- */
+var memMode = "first", memOpen = {};
+function memState(){ S.mem = S.mem || {}; return S.mem; }
+function memSurah(){ return Number($("memSurah").value) || 78; }
+function maskVerse(t, mode){
+  var w = t.split(" ");
+  if(w.length < 3) return "… " + w[w.length-1];
+  if(mode === "half") return "… " + w.slice(Math.ceil(w.length/2)).join(" ");
+  return "… " + w.slice(1).join(" ");
+}
+function renderMemDue(){
+  var st = memState(), due = [];
+  Object.keys(st).forEach(function(k){
+    if(st[k] && st[k].done) due.push({s: Number(k), d: daysSince(st[k].last)});
+  });
+  due.sort(function(a,b){ return b.d - a.d; });
+  var box = $("memDue");
+  box.innerHTML = "";
+  var lbl = document.createElement("p");
+  lbl.className = "lbl";
+  lbl.textContent = "للمراجعة";
+  box.appendChild(lbl);
+  if(!due.length){
+    var p = document.createElement("p");
+    p.className = "empty";
+    p.textContent = "لسه مفيش سورة محفوظة. ابدئي بسورة صغيرة زي الإخلاص أو الفلق.";
+    box.appendChild(p);
+    return;
+  }
+  due.slice(0,3).forEach(function(x){
+    var row = document.createElement("div");
+    row.className = "row";
+    var sp = document.createElement("span");
+    sp.textContent = "سورة " + SURAH_NAMES[x.s-1] + (x.d >= 999 ? " — لسه متراجعتيش" : " — بقالها " + x.d + " يوم");
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "افتحي";
+    b.addEventListener("click", function(){ $("memSurah").value = String(x.s); memOpen = {}; renderMem(); });
+    row.appendChild(sp);
+    row.appendChild(b);
+    box.appendChild(row);
+  });
+}
+function renderMem(){
+  var box = $("memSurah");
+  if(box && !box.options.length){
+    for(var n=78;n<=114;n++){
+      var o = document.createElement("option");
+      o.value = String(n);
+      o.textContent = SURAH_NAMES[n-1] + " (" + QURAN[n-1].length + " آية)";
+      box.appendChild(o);
+    }
+  }
+  renderMemDue();
+  var s = memSurah();
+  var verses = QURAN[s-1];
+  var cont = $("memVerses");
+  cont.innerHTML = "";
+  verses.forEach(function(t, i){
+    var key = s + ":" + i;
+    var d = document.createElement("div");
+    d.className = "memVerse" + (memOpen[key] ? "" : " masked");
+    d.textContent = memOpen[key] ? t : maskVerse(t, memMode);
+    var num = document.createElement("span");
+    num.textContent = "آية " + (i+1);
+    d.appendChild(num);
+    d.addEventListener("click", function(){
+      memOpen[key] = !memOpen[key];
+      renderMem();
+    });
+    cont.appendChild(d);
+  });
+}
+function memMark(kind){
+  var s = memSurah(), st = memState();
+  st[s] = st[s] || {};
+  if(kind === "done") st[s].done = 1;
+  st[s].last = todayKey();
+  persist();
+  renderMemDue();
+  renderHifz();
+  toast(kind === "done" ? "ربنا يثبتك" : "اتسجلت المراجعة");
+}
+
 /* ---------- init ---------- */
 function init(){
   var sel = $("city");
@@ -2177,7 +2476,7 @@ function init(){
     $(id).addEventListener("input", renderFk);
   });
 
-  renderDua(); renderHadith(); renderAdh(); renderKhatma(); renderHifz(); renderSadaqa(); renderZakat(); renderFk(); renderSalah(); renderFast(); renderMonths(); renderTasbih(); renderStories(); renderNames(); renderAware();
+  renderDua(); renderHadith(); renderAdh(); renderKhatma(); renderHifz(); renderSadaqa(); renderZakat(); renderFk(); renderSalah(); renderFast(); renderMonths(); renderTasbih(); renderStories(); renderJuz(); renderNames(); renderAware(); renderQuiz(true); renderKidsAdh();
   applySeason(); renderHijri();
   renderHeader(); loadPrayers();
   document.querySelectorAll("#nav button").forEach(function(b){
@@ -2198,6 +2497,24 @@ function init(){
   $("qbStart").addEventListener("click", qbStart);
   $("hdBrowse").addEventListener("click", openHadiths);
   $("tfClose").addEventListener("click", function(){ $("tfSheet").classList.remove("on"); });
+  $("memSurah").addEventListener("change", function(){ memOpen = {}; renderMem(); });
+  document.querySelectorAll("#memMode button").forEach(function(b){
+    b.addEventListener("click", function(){
+      memMode = b.getAttribute("data-m");
+      memOpen = {};
+      document.querySelectorAll("#memMode button").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      renderMem();
+    });
+  });
+  $("memDone").addEventListener("click", function(){ memMark("done"); });
+  $("memReviewed").addEventListener("click", function(){ memMark("review"); });
+  $("qzNext").addEventListener("click", function(){ if(qzIdx && qzIdx % qzList.length === 0){ renderQuiz(true); } else { renderQuiz(false); } });
+  $("listenRepeat").addEventListener("click", function(){
+    audioRepeat = !audioRepeat;
+    this.classList.toggle("on", audioRepeat);
+    toast(audioRepeat ? "التكرار شغال" : "التكرار وقف");
+  });
   $("hdBack").addEventListener("click", closeHadiths);
   $("hdSearch").addEventListener("input", function(){ hdQuery = this.value; hdShown = 20; renderHdList(); });
   document.querySelectorAll("#hdChips button").forEach(function(b){
