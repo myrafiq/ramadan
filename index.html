@@ -188,6 +188,7 @@ select{
 .sl{border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:14px;padding:9px 2px 8px;text-align:center;cursor:pointer;font-family:inherit;color:var(--mut);font-size:11px;transition:.15s}
 .sl b{display:block;font-size:12.5px;color:var(--ink);font-weight:600;margin-bottom:2px}
 .sl em{display:block;font-style:normal;font-size:10px;color:var(--mut);font-variant-numeric:tabular-nums;margin-bottom:6px}
+.sl .rk{display:block;font-style:normal;font-size:9.5px;color:var(--gold2);margin:-1px 0 6px}
 .sl .tick{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:11px;color:transparent}
 .sl.done{background:var(--goldsoft);border-color:rgba(227,192,137,.35)}
 .sl.done .tick{background:linear-gradient(180deg,var(--gold),var(--gold2));border-color:transparent;color:#20180c;font-weight:700}
@@ -533,6 +534,20 @@ footer .sep{color:var(--gold2);opacity:.5;margin:0 6px}
       <div class="salah" id="salahList"></div>
       <div class="week" id="salahWeek"></div>
       <p class="hint">تعلّمي على كل صلاة صلّيتها، والشريط تحت بيوريكي آخر أسبوع.</p>
+    </section>
+
+    <section class="card">
+      <div class="chead" style="margin-bottom:10px">
+        <h2><span class="dot"></span>السنن الرواتب</h2>
+      </div>
+      <div class="names">
+        <div class="nameItem"><b>الفجر</b><span>ركعتان قبلها</span></div>
+        <div class="nameItem"><b>الظهر</b><span>أربع قبلها وركعتان بعدها (وفي رواية: ركعتان قبلها)</span></div>
+        <div class="nameItem"><b>العصر</b><span>مفيش ليها سنة راتبة</span></div>
+        <div class="nameItem"><b>المغرب</b><span>ركعتان بعدها</span></div>
+        <div class="nameItem"><b>العشاء</b><span>ركعتان بعدها، وبعدها الوتر</span></div>
+      </div>
+      <p class="hint">المصدر: حديث أم حبيبة «من صلّى في يومٍ وليلة ثنتي عشرة ركعة تطوّعًا بُني له بيتٌ في الجنة» — رواه مسلم، وتفصيل الركعات عند الترمذي والنسائي. عدد ركعات الظهر مختلف فيه بين الروايات، فمكتوب اللفظين.</p>
     </section>
   </section>
 
@@ -1274,7 +1289,7 @@ function renderSadaqa(){
 }
 
 /* ---------- salah tracker ---------- */
-var FIVE = [["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
+var FIVE = [["fajr","الفجر",2],["dhuhr","الظهر",4],["asr","العصر",4],["maghrib","المغرب",3],["isha","العشاء",4]];
 
 function salahDay(dk){
   S.salah = S.salah || {};
@@ -1291,7 +1306,7 @@ function renderSalah(){
     var b = document.createElement("button");
     b.type = "button";
     b.className = "sl" + (done ? " done" : "");
-    b.innerHTML = "<b>" + p[1] + "</b><em>" + (P ? fmtTime(P[p[0]]) : "—") + "</em><span class=\"tick\">✓</span>";
+    b.innerHTML = "<b>" + p[1] + "</b><em>" + (P ? fmtTime(P[p[0]]) : "—") + "</em><i class=\"rk\">" + p[2] + " ركعة</i><span class=\"tick\">✓</span>";
     b.setAttribute("aria-pressed", done ? "true" : "false");
     b.addEventListener("click", function(){
       var s = salahDay(todayKey());
