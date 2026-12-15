@@ -1005,6 +1005,9 @@ html.rlight .rdBar button.on{color:#5a3f14;border-color:rgba(150,110,40,.45)}
 .qsTxt b{color:var(--gold);font-weight:400;background:rgba(232,201,138,.14);border-radius:5px;padding:0 2px}
 .ayLink.ayHit{background:rgba(232,201,138,.2);border-radius:7px;box-shadow:inset 0 0 0 1px rgba(232,201,138,.45);border-bottom-color:transparent}
 
+.tfPlayRow{padding:10px 14px 0}
+.tfPlayRow button{width:100%}
+
 /* ================= day (light) theme: whole app ================= */
 /* top alert banner: it kept its dark navy background in day mode, so its dark text vanished */
 html.rlight .banner{background:linear-gradient(180deg,#fff8ea,#fdf1dc);border-color:rgba(138,90,30,.34);box-shadow:0 12px 30px rgba(90,60,20,.16)}
@@ -2210,6 +2213,7 @@ html.rlight #tsChips button.on{background:rgba(160,120,50,.20);border-color:rgba
 
 <div class="sheet" id="tfSheet">
   <div class="sheetBar"><b id="tfTitle">تفسير الميسر</b><button id="tfClose" type="button">إغلاق</button></div>
+  <div class="tfPlayRow"><button id="tfPlay" class="notifBtn" type="button">اسمّع من الآية دي</button></div>
   <div class="sheetBody" id="tfBody"></div>
 </div>
 
@@ -5311,7 +5315,7 @@ function swipeInit(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 68;
+var APP_VER = 69;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -5624,7 +5628,7 @@ function renderSurah(n){
 
   var note = document.createElement("p");
   note.className = "listenNote";
-  note.textContent = "دوسي على أي آية تسمعيها من عندها — والرقم اللي جنبها بيفتح التفسير.";
+  note.textContent = "دوسي على أي آية يفتحلك تفسيرها — والسماع من جوه التفسير.";
   body.appendChild(note);
 
   var note2 = document.createElement("p");
@@ -5653,7 +5657,7 @@ function renderSurah(n){
     sp.className = "ayLink";
     sp.setAttribute("data-a", idx + 1);
     sp.textContent = t + " ";
-    sp.addEventListener("click", function(){ startFromAyah(n, idx + 1); });
+    sp.addEventListener("click", function(){ showTafsir(n, idx + 1); });
     var num = document.createElement("span");
     num.className = "ayNum";
     num.textContent = arNum(idx + 1);
@@ -6910,9 +6914,13 @@ function renderNames(){
 
 /* ---------- tafsir ---------- */
 function closeTafsirNow(){ $("tfSheet").classList.remove("on"); }
+var tfCur = null;
 function showTafsir(s, a){
   var sheet = $("tfSheet"), body = $("tfBody");
   if(!sheet || !body) return;
+  tfCur = {s: s, a: a};
+  var pl = $("tfPlay");
+  if(pl){ pl.hidden = false; pl.textContent = "اسمّع من الآية " + arNum(a); }
   $("tfTitle").textContent = "تفسير الميسر";
   body.innerHTML = '<p class="hint">بنجيب التفسير...</p>';
   sheet.classList.add("on");
@@ -7836,6 +7844,12 @@ function init(){
   $("tfClose").addEventListener("click", function(){
     if(navBack()) return;
     closeTafsirNow();
+  });
+  if($("tfPlay")) $("tfPlay").addEventListener("click", function(){
+    if(!tfCur) return;
+    var ps = tfCur.s, pa = tfCur.a;
+    closeTafsirNow();
+    startFromAyah(ps, pa);
   });
   $("memSurah").addEventListener("change", function(){ memOpen = {}; renderMem(); });
   if($("memJuz")) $("memJuz").addEventListener("change", function(){
