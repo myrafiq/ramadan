@@ -991,6 +991,20 @@ html.rlight .rdBar button.on{color:#5a3f14;border-color:rgba(150,110,40,.45)}
 
 
 
+/* ---------- Quran text search ---------- */
+.qsIn{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-family:inherit;font-size:15px;padding:11px 13px;outline:none;text-align:right;margin:0 0 8px;box-sizing:border-box}
+.qsIn::placeholder{color:var(--mut);opacity:.9}
+.qsIn:focus{border-color:rgba(232,201,138,.5)}
+#qsResults{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.qsRow{display:block;width:100%;text-align:right;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-family:inherit;cursor:pointer;color:var(--ink)}
+.qsRow:active{background:rgba(232,201,138,.1)}
+.qsTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.qsName{font-size:12.5px;color:var(--gold2);font-weight:600}
+.qsNum{font-size:11px;color:var(--gold);border:1px solid rgba(232,201,138,.35);border-radius:999px;padding:1px 8px;font-variant-numeric:tabular-nums}
+.qsTxt{display:block;font-size:15.5px;line-height:2;font-family:"Amiri",serif;color:var(--ink)}
+.qsTxt b{color:var(--gold);font-weight:400;background:rgba(232,201,138,.14);border-radius:5px;padding:0 2px}
+.ayLink.ayHit{background:rgba(232,201,138,.2);border-radius:7px;box-shadow:inset 0 0 0 1px rgba(232,201,138,.45);border-bottom-color:transparent}
+
 /* ================= day (light) theme: whole app ================= */
 /* top alert banner: it kept its dark navy background in day mode, so its dark text vanished */
 html.rlight .banner{background:linear-gradient(180deg,#fff8ea,#fdf1dc);border-color:rgba(138,90,30,.34);box-shadow:0 12px 30px rgba(90,60,20,.16)}
@@ -1421,6 +1435,16 @@ html.rlight #tsChips button.on{background:rgba(160,120,50,.20);border-color:rgba
       <h1>القرآن</h1>
       <p>المصحف والختمة والتحفيظ</p>
     </div>
+
+    <section class="card">
+      <div class="chead" style="margin-bottom:10px">
+        <h2><span class="dot"></span>بحث في المصحف</h2>
+        <span class="hint" style="margin:0" id="qsCount">٦٢٣٦ آية</span>
+      </div>
+      <input id="qsInput" class="qsIn" type="search" placeholder="اكتب كلمة أو جملة… مثلاً: الصبر" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="بحث في نص المصحف">
+      <p class="hint" id="qsHint">بيبحث في نص المصحف كله من غير نت، وبيتجاهل التشكيل وهمزات الألف.</p>
+      <div id="qsResults"></div>
+    </section>
 
     <section class="card">
       <div class="chead" style="margin-bottom:10px">
@@ -5262,7 +5286,7 @@ function swipeInit(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 66;
+var APP_VER = 67;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -6893,6 +6917,163 @@ function showTafsir(s, a){
     .catch(function(){
       body.innerHTML = '<p class="hint warn">محتاج نت — التفسير بيتجاب من الإنترنت. النص اللي فوق شغال من غيره.</p>';
     });
+}
+
+/* ---------- search the Qur'an text (offline, no server) ---------- */
+var QS = { idx: null, timer: 0 };
+function qsNorm(s){
+  return String(s)
+    .replace(/([\u0648\u064A])\u0670/g, "\u0627")
+    .replace(/\u0670/g, "\u0627")
+    .replace(/[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u08D3-\u08FF]/g, "")
+    .replace(/\u0640/g, "")
+    .replace(/[\u0622\u0623\u0625\u0671\u0627]/g, "\u0627")
+    .replace(/\u0649/g, "\u064A")
+    .replace(/\u0626/g, "\u064A")
+    .replace(/\u0624/g, "\u0648")
+    .replace(/\u0629/g, "\u0647")
+    .replace(/[^\u0621-\u064A\s]+/g, " ")
+    .replace(/\u0627+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+function qsBuild(){
+  if(QS.idx) return QS.idx;
+  if(typeof QURAN === "undefined") return (QS.idx = []);
+  var idx = [];
+  for(var s=1;s<=114;s++){
+    var arr = QURAN[s-1] || [];
+    for(var i=0;i<arr.length;i++) idx.push([s, i+1, qsNorm(arr[i])]);
+  }
+  QS.idx = idx;
+  return idx;
+}
+function qsMap(orig){
+  var norm = "", map = [], i = 0, n = orig.length;
+  while(i < n){
+    var c = orig.charAt(i), d = orig.charAt(i+1), code = c.charCodeAt(0);
+    if((c === "\u0648" || c === "\u064A") && d === "\u0670"){ i += 2; continue; }
+    if(code === 0x0670 || code === 0x0627 || code === 0x0622 || code === 0x0623 || code === 0x0625 || code === 0x0671){ i++; continue; }
+    if(code === 0x0649 || code === 0x0626){ norm += "\u064A"; map.push(i); i++; continue; }
+    if(code === 0x0624){ norm += "\u0648"; map.push(i); i++; continue; }
+    if(code === 0x0629){ norm += "\u0647"; map.push(i); i++; continue; }
+    if(code === 0x0640 || code === 0x20){ i++; continue; }
+    if((code >= 0x0610 && code <= 0x061A) || (code >= 0x064B && code <= 0x065F) || (code >= 0x06D6 && code <= 0x06ED) || (code >= 0x08D3 && code <= 0x08FF)){ i++; continue; }
+    if(code >= 0x0621 && code <= 0x064A){ norm += c; map.push(i); }
+    i++;
+  }
+  return { n: norm, map: map };
+}
+function qsSnippet(el, orig, flat){
+  var m = qsMap(orig), at = flat ? m.n.indexOf(flat) : -1;
+  var a = 0, b = orig.length;
+  if(at >= 0 && flat.length){
+    var os = m.map[at], oe = m.map[Math.min(m.map.length-1, at + flat.length - 1)] + 1;
+    var isMark = function(ch){
+      var c = ch.charCodeAt(0);
+      return (c >= 0x0610 && c <= 0x061A) || (c >= 0x064B && c <= 0x065F) || c === 0x0670 || c === 0x0640 ||
+             c === 0x0627 || c === 0x0622 || c === 0x0623 || c === 0x0625 || c === 0x0671 || (c >= 0x06D6 && c <= 0x06ED);
+    };
+    while(os > 0 && isMark(orig.charAt(os-1))) os--;
+    while(oe < orig.length && isMark(orig.charAt(oe))) oe++;
+    var st = Math.max(0, os - 70), en = Math.min(orig.length, oe + 110);
+    var sp = orig.indexOf(" ", st); if(sp > 0 && sp < os) st = sp + 1;
+    var sp2 = orig.lastIndexOf(" ", en); if(sp2 > oe) en = sp2;
+    a = st; b = en;
+    if(a > 0) el.appendChild(document.createTextNode("… "));
+    el.appendChild(document.createTextNode(orig.slice(a, os)));
+    var bb = document.createElement("b"); bb.textContent = orig.slice(os, oe); el.appendChild(bb);
+    el.appendChild(document.createTextNode(orig.slice(oe, b)));
+    if(b < orig.length) el.appendChild(document.createTextNode(" …"));
+  } else {
+    el.textContent = orig.length > 190 ? orig.slice(0,190) + " …" : orig;
+  }
+}
+function qsRun(q){
+  var box = $("qsResults"); if(!box) return;
+  var cnt = $("qsCount");
+  var nq = qsNorm(q);
+  box.innerHTML = "";
+  if(nq.length < 2){ if(cnt) cnt.textContent = "٦٢٣٦ آية"; return; }
+  var idx = qsBuild();
+  var words = nq.split(" "), hits = [];
+  for(var i=0;i<idx.length;i++){
+    var hay = idx[i][2], ok = true;
+    for(var w=0;w<words.length;w++){ if(hay.indexOf(words[w]) < 0){ ok = false; break; } }
+    if(!ok) continue;
+    hits.push([idx[i][0], idx[i][1], hay.indexOf(nq) >= 0 ? 2 : 1]);
+  }
+  hits.sort(function(x,y){ return (y[2]-x[2]) || (x[0]-y[0]) || (x[1]-y[1]); });
+  var loose = 0;
+  if(words.length > 1){
+    var phraseHits = [];
+    for(var p2=0;p2<hits.length;p2++) if(hits[p2][2] === 2) phraseHits.push(hits[p2]);
+    if(phraseHits.length){ loose = hits.length - phraseHits.length; hits = phraseHits; }
+  }
+  var total = hits.length;
+  if(cnt) cnt.textContent = total ? (arNum(total) + " آية") : "مفيش نتيجة";
+  if(!total){
+    var none = document.createElement("p");
+    none.className = "hint";
+    none.textContent = "مفيش آية فيها «" + q.trim() + "». جرّب كلمة أقصر أو من غير همزة.";
+    box.appendChild(none);
+    return;
+  }
+  var flat = nq.replace(/ /g, ""), LIMIT = 40, shown = Math.min(total, LIMIT);
+  for(var k=0;k<shown;k++){
+    var s = hits[k][0], a = hits[k][1];
+    var row = document.createElement("button");
+    row.type = "button"; row.className = "qsRow";
+    var top = document.createElement("span"); top.className = "qsTop";
+    var nm = document.createElement("span"); nm.className = "qsName";
+    nm.textContent = "سورة " + SURAH_NAMES[s-1];
+    var num = document.createElement("span"); num.className = "qsNum";
+    num.textContent = "آية " + arNum(a);
+    top.appendChild(nm); top.appendChild(num);
+    var txt = document.createElement("span"); txt.className = "qsTxt";
+    qsSnippet(txt, QURAN[s-1][a-1], flat);
+    row.appendChild(top); row.appendChild(txt);
+    (function(ss,aa){ row.addEventListener("click", function(){ qsOpen(ss,aa); }); })(s,a);
+    box.appendChild(row);
+  }
+  if(total > shown){
+    var more = document.createElement("p");
+    more.className = "hint";
+    more.textContent = "فيه " + arNum(total - shown) + " آية كمان — قرّب البحث شوية (كلمة زيادة) وهتظهر.";
+    box.appendChild(more);
+  }
+  if(loose){
+    var lo = document.createElement("p");
+    lo.className = "hint";
+    lo.textContent = "وفيه " + arNum(loose) + " آية فيها الكلمات دي بس مش ورا بعضها، فمش ظاهرة هنا.";
+    box.appendChild(lo);
+  }
+}
+function qsOpen(s, a){
+  var inp = $("qsInput"); if(inp) inp.blur();
+  openReader();
+  renderSurah(s);
+  setTimeout(function(){
+    var body = $("readerBody");
+    var el = ayahEls[a-1];
+    if(!body || !el) return;
+    var top = el.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 120;
+    body.scrollTop = Math.max(0, top);
+    el.classList.add("ayHit");
+    setTimeout(function(){ el.classList.remove("ayHit"); }, 3200);
+  }, 90);
+}
+if($("qsInput")){
+  $("qsInput").addEventListener("input", function(){
+    var v = this.value;
+    clearTimeout(QS.timer);
+    QS.timer = setTimeout(function(){ qsRun(v); }, 180);
+  });
+  $("qsInput").addEventListener("keydown", function(ev){
+    if(ev.key === "Enter" || ev.keyCode === 13){
+      clearTimeout(QS.timer); qsRun(this.value); this.blur();
+    }
+  });
 }
 
 /* ---------- awareness ---------- */
