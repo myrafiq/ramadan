@@ -5120,10 +5120,44 @@ function renderKpCard(){
   var t = kpDayInfo(kpTodayIdx());
   $("kpTodayLbl").textContent = (t && p.done && p.done[t.key]) ? "النهاردة ✓" : ("النهاردة: " + arNum(t ? t.pages : 0) + " صفحة");
 }
+function renderKpPos(){
+  var main = $("kpMain");
+  if(!main) return;
+  var box = $("kpPos");
+  if(!box){
+    box = document.createElement("div");
+    box.id = "kpPos";
+    box.className = "setRow setCol";
+    main.insertBefore(box, main.firstChild ? main.firstChild.nextSibling : null);
+  }
+  box.innerHTML = "";
+  var pos = posNow();
+  var b = document.createElement("b");
+  b.textContent = "موضعك";
+  box.appendChild(b);
+  var line = document.createElement("p");
+  line.className = "hint";
+  if(!pos){
+    line.textContent = "لسه مفتحتيش المصحف من جوه التطبيق. أول ما تقري، موضعك هيتسجل لوحده.";
+    box.appendChild(line);
+    return;
+  }
+  var j = juzOfSurah(pos.s);
+  var d = pos.t ? Math.floor((Date.now() - pos.t) / 86400000) : 0;
+  line.textContent = "سورة " + SURAH_NAMES[pos.s-1] + " — آية " + arNum(pos.a) + " · الجزء " + arNum(j) +
+    (d > 0 ? (" · آخر قراءة قبل " + arNum(d) + " يوم") : " · آخر قراءة النهاردة");
+  box.appendChild(line);
+  var go = document.createElement("button");
+  go.type = "button"; go.className = "notifBtn";
+  go.textContent = "كمّلي من هنا";
+  go.addEventListener("click", function(){ openAt(pos.s, pos.a, true); });
+  box.appendChild(go);
+}
 function renderKhatmaPlan(){
   var p = kp();
   var setup = $("kpSetup"), main = $("kpMain"), days = $("kpDaysCard");
   if(!setup) return;
+  renderKpPos();
   setup.hidden = !!p; main.hidden = !p; days.hidden = !p;
   if(!p) return;
   var done = kpDonePages(), pct = Math.round(done / TOTAL_PAGES * 100);
@@ -5337,7 +5371,7 @@ function swipeInit(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 71;
+var APP_VER = 72;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -5599,10 +5633,12 @@ function openReader(){
   if(!qDirect) navPush("quran-list", closeReaderNow);
 }
 function closeReaderNow(){
+  try{ capturePos(); }catch(e){}
   $("reader").classList.remove("on");
   document.documentElement.style.overflow = "";
   renderQuranCard();
   mpSync();
+  if(typeof renderKhatmaPlan === "function"){ try{ renderKhatmaPlan(); }catch(e){} }
 }
 function closeReader(){
   if(navBack()) return;
@@ -7106,6 +7142,42 @@ function qsRun(q){
     lo.textContent = "وفيه " + arNum(loose) + " آية فيها الكلمات دي بس مش ورا بعضها، فمش ظاهرة هنا.";
     box.appendChild(lo);
   }
+}
+function openAt(s, a, quiet){
+  if(!quiet){ var inp = $("qsInput"); if(inp) inp.blur(); }
+  openReader();
+  renderSurah(s);
+  setTimeout(function(){
+    var body = $("readerBody"), el = ayahEls[a-1];
+    if(!body || !el) return;
+    var top = el.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 120;
+    body.scrollTop = Math.max(0, top);
+    el.classList.add("ayHit");
+    setTimeout(function(){ el.classList.remove("ayHit"); }, 3200);
+  }, 90);
+  setTimeout(function(){
+    var body = $("readerBody"), el = ayahEls[a-1];
+    if(!body || !el) return;
+    var top = el.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 120;
+    body.scrollTop = Math.max(0, top);
+  }, 600);
+}
+function posNow(){ return (S.pos && S.pos.s) ? S.pos : null; }
+function setPos(s, a){
+  if(!s || !a) return;
+  S.pos = {s: s, a: a, t: Date.now()};
+  persist();
+}
+function capturePos(){
+  var body = $("readerBody");
+  if(!body || readerView !== "surah" || !readerSurah) return;
+  var bt = body.getBoundingClientRect().top, best = null;
+  for(var i=0;i<ayahEls.length;i++){
+    var el = ayahEls[i];
+    if(!el) continue;
+    if(el.getBoundingClientRect().bottom > bt + 8){ best = i + 1; break; }
+  }
+  if(best) setPos(readerSurah, best);
 }
 function qsOpen(s, a){
   var inp = $("qsInput"); if(inp) inp.blur();
