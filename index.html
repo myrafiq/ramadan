@@ -4002,7 +4002,22 @@ function dayIndex(){ var n = new Date(); return Math.floor(Date.UTC(n.getFullYea
 function inRamadan(d){ d = d || new Date(); return d >= START && d < EID; }
 function city(){ for(var i=0;i<CITIES.length;i++){ if(CITIES[i].id === S.city) return CITIES[i]; } return CITIES[0]; }
 function money(n){ n = Math.round(n*100)/100; var p = String(n).split("."); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); return arNum(p.join(".")); }
-function fmtTime(min){ if(min == null) return "—"; min = Math.round(min); return arNum(pad(Math.floor(min/60)) + ":" + pad(min%60)); }
+/* كل وقت بيتعرض بنظام ١٢ ساعة بأرقام عربية: ٧:٠٥ ص / ٥:٢٠ م */
+function fmtTime(min){
+  if(min == null) return "—";
+  min = Math.round(min) % 1440;
+  if(min < 0) min += 1440;
+  var h = Math.floor(min/60), m = min % 60;
+  var ap = (h < 12) ? "ص" : "م";
+  var h12 = h % 12; if(h12 === 0) h12 = 12;
+  return arNum(h12 + ":" + pad(m)) + " " + ap;
+}
+/* نفس الحاجة لنص "HH:MM" جاي من مصدر خارجي (الإمساكية) */
+function fmtClockStr(str){
+  var m = /^(\d{1,2}):(\d{2})/.exec(String(str || ""));
+  if(!m) return String(str || "—");
+  return fmtTime((+m[1]) * 60 + (+m[2]));
+}
 function fmtDur(ms){
   var s = Math.max(0, Math.floor(ms/1000));
   var h = Math.floor(s/3600), m = Math.floor(s/60)%60;
@@ -5417,9 +5432,10 @@ function renderDhikrCfg(){
   $("dhTo").value = d.to;
   var allowed = notifSupported() && Notification.permission === "granted";
   var note = $("dhNote");
+  var win = "التذكير من " + fmtClockStr(d.from) + " لـ " + fmtClockStr(d.to) + ". ";
   if(!d.on) note.textContent = "";
-  else if(!allowed) note.textContent = "الإشعارات مش مسموحة — اضغطي «شغّلي تنبيهات الصلاة» فوق ووافقي، وبعدها التذكير هيشتغل.";
-  else note.textContent = "بيشتغل والصفحة مفتوحة بس، زي تنبيهات الصلاة. لو قفلتي الصفحة مش هيجيلك تذكير — مفيش سيرفر.";
+  else if(!allowed) note.textContent = win + "الإشعارات مش مسموحة — اضغطي «شغّلي تنبيهات الصلاة» فوق ووافقي، وبعدها التذكير هيشتغل.";
+  else note.textContent = win + "بيشتغل والصفحة مفتوحة بس، زي تنبيهات الصلاة. لو قفلتي الصفحة مش هيجيلك تذكير — مفيش سيرفر.";
 }
 function fireDhikr(){
   var d = dh();
@@ -5529,7 +5545,7 @@ function swipeInit(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 88;
+var APP_VER = 89;
 /* الأنبياء اللي مكنوش في القصص: نضيفهم على نفس القايمة */
 if(typeof STORIES_MISS !== "undefined" && typeof STORIES_NB !== "undefined") STORIES_NB = STORIES_NB.concat(STORIES_MISS);
 if(typeof SIRA_EXTRA !== "undefined" && typeof SIRA_REL !== "undefined") SIRA_REL = SIRA_REL.concat(SIRA_EXTRA);
@@ -6555,10 +6571,10 @@ function renderImsakiya(c){
     h.appendChild(document.createTextNode("رمضان · " + (parts.length === 3 ? arNum(parts[0] + "/" + parts[1]) : "")));
     var ti = document.createElement("span"); ti.className = "t";
     var ei = document.createElement("em"); ei.textContent = "إمساك";
-    ti.appendChild(ei); ti.appendChild(document.createTextNode(arNum(String(day.imsak).split(" ")[0])));
+    ti.appendChild(ei); ti.appendChild(document.createTextNode(fmtClockStr(day.imsak)));
     var tf = document.createElement("span"); tf.className = "t if";
     var ef = document.createElement("em"); ef.textContent = "إفطار";
-    tf.appendChild(ef); tf.appendChild(document.createTextNode(arNum(String(day.maghrib).split(" ")[0])));
+    tf.appendChild(ef); tf.appendChild(document.createTextNode(fmtClockStr(day.maghrib)));
     row.appendChild(d); row.appendChild(h); row.appendChild(ti); row.appendChild(tf);
     box.appendChild(row);
   });
