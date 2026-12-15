@@ -1940,6 +1940,26 @@ html.rlight #tsChips button.on{background:rgba(160,120,50,.20);border-color:rgba
       </div>
     </section>
 
+    <h3 class="stHead"><span>نسخة احتياطية</span></h3>
+    <section class="card">
+      <div class="setRow setCol">
+        <div>
+          <b>صدّري نسخة</b>
+          <p class="hint">بتنزّل ملف فيه كل حاجة عندك: الختمة، المحفوظ، الأذكار، المهام، الإعدادات. سيبيه في مكان آمن.</p>
+        </div>
+        <button class="notifBtn" id="bkExport" type="button">صدّري نسخة احتياطية</button>
+      </div>
+      <div class="setRow setCol">
+        <div>
+          <b>استوردي نسخة</b>
+          <p class="hint">بتقرا ملف نسخة نزّلتيه قبل كده. الاستيراد بيستبدل كل اللي عندك — مش بيضيف عليه.</p>
+        </div>
+        <button class="notifBtn" id="bkImport" type="button">اختاري ملف النسخة</button>
+        <input id="bkFile" type="file" accept="application/json,.json" hidden>
+        <p class="hint" id="bkNote"></p>
+      </div>
+    </section>
+
     <h3 class="stHead"><span>عن التطبيق</span></h3>
     <section class="card aboutCard">
       <p class="aboutLine">رفيق — صفحة العيلة</p>
@@ -2181,6 +2201,11 @@ html.rlight #tsChips button.on{background:rgba(160,120,50,.20);border-color:rgba
 <div class="sheet" id="recSheet">
   <div class="sheetBar"><b>القارئ</b><button id="recClose" type="button">إغلاق</button></div>
   <div class="sheetBody" id="recBody"></div>
+</div>
+
+<div class="sheet" id="bkSheet">
+  <div class="sheetBar"><b>استيراد نسخة</b><button id="bkCancel" type="button">إلغاء</button></div>
+  <div class="sheetBody" id="bkBody"></div>
 </div>
 
 <div class="sheet" id="tfSheet">
@@ -5286,7 +5311,7 @@ function swipeInit(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 67;
+var APP_VER = 68;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -7075,6 +7100,124 @@ if($("qsInput")){
     }
   });
 }
+
+/* ---------- backup: export / import ---------- */
+var bkPending = null;
+function bkStamp(){
+  var d = new Date();
+  function p2(n){ return (n < 10 ? "0" : "") + n; }
+  return d.getFullYear() + "-" + p2(d.getMonth()+1) + "-" + p2(d.getDate());
+}
+function bkExport(){
+  var payload = { app: "rafiq", kind: "backup", ver: (typeof APP_VER !== "undefined" ? APP_VER : 0),
+                  at: new Date().toISOString(), key: KEY, state: S };
+  var name = "rafiq-backup-" + bkStamp() + ".json";
+  try{
+    var blob = new Blob([JSON.stringify(payload)], {type: "application/json"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} a.remove(); }, 2000);
+    if($("bkNote")) $("bkNote").textContent = "آخر نسخة نزّلتها: " + name;
+    toast("النسخة نزلت — " + name);
+  }catch(e){
+    if($("bkNote")) $("bkNote").textContent = "المتصفح ده مش سامح بالتنزيل. جرّبي من Chrome أو Safari.";
+    toast("مقدرتش أنزّل الملف");
+  }
+}
+function bkClose(){
+  bkPending = null;
+  if($("bkSheet")) $("bkSheet").classList.remove("on");
+}
+function bkApply(){
+  if(!bkPending) return;
+  if(!LS_OK){ toast("التخزين مش متاح على المتصفح ده"); return; }
+  try{
+    localStorage.setItem(KEY, JSON.stringify(bkPending));
+  }catch(e){
+    toast("مقدرتش أكتب النسخة في التخزين");
+    return;
+  }
+  bkPending = null;
+  location.reload();
+}
+function bkShow(st, meta){
+  bkPending = st;
+  var body = $("bkBody");
+  if(!body || !$("bkSheet")) return;
+  body.innerHTML = "";
+  var add = function(txt, cls){
+    var p = document.createElement("p");
+    p.className = cls || "hint";
+    p.textContent = txt;
+    body.appendChild(p);
+    return p;
+  };
+  add(meta.at, "hint");
+  add(meta.ver + " · " + meta.keys, "hint");
+  add("الاستيراد بيستبدل كل حاجة عندك دلوقتي (الختمة والمحفوظ والأذكار والمهام والإعدادات). مفيش رجوع بعديه.", "hint warn");
+  var go = document.createElement("button");
+  go.type = "button"; go.className = "notifBtn"; go.id = "bkGo";
+  go.textContent = "استبدلي كل حاجة بالنسخة دي";
+  go.addEventListener("click", bkApply);
+  body.appendChild(go);
+  var safe = document.createElement("button");
+  safe.type = "button"; safe.className = "ghost";
+  safe.textContent = "إلغاء — سيبي اللي عندي زي ما هو";
+  safe.addEventListener("click", bkClose);
+  body.appendChild(safe);
+  $("bkSheet").classList.add("on");
+}
+function bkRead(file){
+  if($("bkNote")) $("bkNote").textContent = "";
+  if(!file){ return; }
+  if(file.size > 4 * 1024 * 1024){
+    if($("bkNote")) $("bkNote").textContent = "الملف كبير أوي — مش شكله نسخة من رفيق.";
+    return;
+  }
+  var fr = new FileReader();
+  fr.onerror = function(){
+    if($("bkNote")) $("bkNote").textContent = "مقدرتش أقرا الملف ده.";
+  };
+  fr.onload = function(){
+    var p = null;
+    try{ p = JSON.parse(String(fr.result)); }catch(e){ p = null; }
+    if(!p || typeof p !== "object"){
+      if($("bkNote")) $("bkNote").textContent = "الملف مش نسخة صالحة — مش JSON مفهوم.";
+      toast("الملف مش مقروء");
+      return;
+    }
+    var st = null, verTxt = "إصدار النسخة: مش مكتوب";
+    if(p.app === "rafiq" && p.state && typeof p.state === "object"){ st = p.state; }
+    else if(!p.app && !p.state && !Array.isArray(p)){ st = p; }
+    if(!st){
+      if($("bkNote")) $("bkNote").textContent = "الملف ده مش نسخة من رفيق.";
+      toast("الملف مش نسخة من رفيق");
+      return;
+    }
+    var keys = Object.keys(st);
+    if(!keys.length){
+      if($("bkNote")) $("bkNote").textContent = "النسخة فاضية — مفيش فيها حاجة تتستورد.";
+      return;
+    }
+    var when = "تاريخ النسخة: مش مكتوب";
+    if(p.at){
+      try{ when = "تاريخ النسخة: " + new Date(p.at).toLocaleString("ar-EG"); }catch(e){}
+    }
+    if(p.ver) verTxt = "إصدار " + arNum(p.ver);
+    bkShow(st, { at: when, ver: verTxt, keys: "فيه " + arNum(keys.length) + " حاجة" });
+  };
+  fr.readAsText(file);
+}
+if($("bkExport")) $("bkExport").addEventListener("click", bkExport);
+if($("bkImport") && $("bkFile")) $("bkImport").addEventListener("click", function(){ $("bkFile").click(); });
+if($("bkFile")) $("bkFile").addEventListener("change", function(){
+  var f = this.files && this.files[0];
+  if(f) bkRead(f);
+  this.value = "";
+});
+if($("bkCancel")) $("bkCancel").addEventListener("click", bkClose);
 
 /* ---------- awareness ---------- */
 function renderAware(){
