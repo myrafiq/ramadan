@@ -2003,6 +2003,18 @@ html.rlight #tsChips button.on{background:rgba(160,120,50,.20);border-color:rgba
       </div>
     </section>
 
+    <h3 class="stHead"><span>التفسير أوفلاين</span></h3>
+    <section class="card">
+      <div class="setRow setCol">
+        <div>
+          <b>تفسير الميسر على الجهاز</b>
+          <p class="hint">تفسير الميسر لكل آية في القرآن (٦٢٣٦ آية، ١١٤ سورة). الحجم حوالي ٢ ميجا ونص، بينزل مرة واحدة ويشتغل بعدها من غير نت.</p>
+        </div>
+        <button class="notifBtn" id="tfDl" type="button">نزّلي التفسير</button>
+        <p class="hint" id="tfProg">—</p>
+      </div>
+    </section>
+
     <h3 class="stHead"><span>نسخة احتياطية</span></h3>
     <section class="card">
       <div class="setRow setCol">
@@ -5477,8 +5489,8 @@ function swipeInit(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 74;
-var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
+var APP_VER = 79;
+var APP_URL = "https://myrafiq.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
   if(v) v.textContent = arNum(APP_VER);
@@ -5688,6 +5700,7 @@ function showPageNow(name, keepScroll){
   if(name === "names"){ renderNames(); }
   if(name === "mem"){ renderMem(); }
   if(name === "aware"){ renderAware(); }
+  if(name === "more"){ tfStatus(); }
   if(name === "zakat"){ renderZakat(); renderFk(); renderSadaqa(); }
   if(name === "khatma"){ renderKhatmaPlan(); }
   if(name === "know"){ renderFact(); renderKnowQuiz(); }
@@ -7156,9 +7169,61 @@ function renderNames(){
   box.appendChild(card);
 }
 
-/* ---------- tafsir ---------- */
+/* ---------- tafsir: offline-first (bundled الميسر files) + network fallback ---------- */
 function closeTafsirNow(){ $("tfSheet").classList.remove("on"); }
 var tfCur = null;
+var TF = { sur: {}, inflight: {}, cacheName: "rafiq-tafsir-v1", total: 114 };
+function tfUrl(s){ return "tafsir/" + ("00" + s).slice(-3) + ".json"; }
+function tfStore(url, res){
+  try{
+    if(!window.caches || !res) return;
+    var cp = res.clone();
+    caches.open(TF.cacheName).then(function(c){ return c.put(url, cp); }).catch(function(){});
+  }catch(e){}
+}
+function tfGet(s){
+  if(TF.sur[s]) return Promise.resolve(TF.sur[s]);
+  if(TF.inflight[s]) return TF.inflight[s];
+  var url = tfUrl(s);
+  var p = fetch(url).then(function(r){
+    if(!r || !r.ok) throw new Error("http " + (r ? r.status : "?"));
+    tfStore(url, r);
+    return r.json();
+  }).then(function(j){
+    if(!j || typeof j !== "object") throw new Error("bad json");
+    TF.sur[s] = j;
+    delete TF.inflight[s];
+    return j;
+  });
+  p.catch(function(){ delete TF.inflight[s]; });
+  TF.inflight[s] = p;
+  return p;
+}
+function tfShowText(txt, note){
+  var body = $("tfBody");
+  if(!body) return;
+  body.innerHTML = "";
+  var p = document.createElement("p");
+  p.className = "tfText";
+  p.textContent = txt;
+  body.appendChild(p);
+  var src = document.createElement("p");
+  src.className = "src";
+  src.textContent = note;
+  body.appendChild(src);
+}
+function tfShowMsg(cls, msg){
+  var body = $("tfBody");
+  if(!body) return;
+  body.innerHTML = "";
+  var p = document.createElement("p");
+  p.className = "hint " + cls;
+  p.textContent = msg;
+  body.appendChild(p);
+}
+var TF_SRC = "تفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف (نسخة محفوظة على الجهاز)";
+var TF_SRC_NET = "تفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف (alquran.cloud)";
+function tfStill(s, a){ return !!(tfCur && tfCur.s === s && tfCur.a === a); }
 function showTafsir(s, a){
   var sheet = $("tfSheet"), body = $("tfBody");
   if(!sheet || !body) return;
@@ -7170,30 +7235,87 @@ function showTafsir(s, a){
   sheetOnly("tfSheet");
   navPush("tafsir", closeTafsirNow);
   if(typeof fetch !== "function"){
-    body.innerHTML = '<p class="hint warn">محتاج نت — التفسير بيتجاب من الإنترنت.</p>';
+    tfShowMsg("warn", "محتاج نت أول مرة عشان التفسير ينزل على الجهاز. بعد كده بيشتغل من غيره.");
     return;
   }
-  fetch("https://api.alquran.cloud/v1/ayah/" + s + ":" + a + "/ar.muyassar")
-    .then(function(r){ if(!r.ok) throw new Error("http"); return r.json(); })
-    .then(function(j){
-      var d = j && j.data;
-      if(!d || !d.text) throw new Error("empty");
-      var nm = (d.edition && d.edition.name) ? d.edition.name : "تفسير الميسر";
-      nm = String(nm).replace(/\u06CC/g, "\u064A").replace(/\u0649/g, "\u064A");
-      $("tfTitle").textContent = nm;
-      body.innerHTML = "";
-      var p = document.createElement("p");
-      p.className = "tfText";
-      p.textContent = d.text;
-      body.appendChild(p);
-      var src = document.createElement("p");
-      src.className = "src";
-      src.textContent = nm + " — مجمع الملك فهد لطباعة المصحف الشريف (alquran.cloud)";
-      body.appendChild(src);
-    })
-    .catch(function(){
-      body.innerHTML = '<p class="hint warn">محتاج نت — التفسير بيتجاب من الإنترنت. النص اللي فوق شغال من غيره.</p>';
-    });
+  tfGet(s).then(function(j){
+    var t = j[String(a)];
+    if(!t) throw new Error("no ayah");
+    if(!tfStill(s, a)) return;
+    tfShowText(t, TF_SRC);
+  }).catch(function(){
+    return fetch("https://api.alquran.cloud/v1/ayah/" + s + ":" + a + "/ar.muyassar")
+      .then(function(r){ if(!r.ok) throw new Error("http"); return r.json(); })
+      .then(function(j){
+        var d = j && j.data;
+        if(!d || !d.text) throw new Error("empty");
+        if(!tfStill(s, a)) return;
+        tfShowText(d.text, TF_SRC_NET);
+      });
+  }).catch(function(){
+    if(!tfStill(s, a)) return;
+    tfShowMsg("warn", "التفسير مش محمّل على الجهاز والنت مش متاح. من «المزيد» ← «التفسير أوفلاين» نزّليه مرة واحدة، ويشتغل بعدها من غير نت. نص المصحف اللي فوق شغال من غيره.");
+  });
+}
+
+/* ---------- tafsir download manager (settings) ---------- */
+function tfStatus(){
+  var prog = $("tfProg"), btn = $("tfDl");
+  if(!prog && !btn) return;
+  if(!window.caches){
+    if(prog) prog.textContent = "المتصفح ده مش بيدعم حفظ التفسير أوفلاين.";
+    return;
+  }
+  caches.open(TF.cacheName).then(function(c){ return c.keys(); }).then(function(keys){
+    var n = 0;
+    for(var i = 0; i < keys.length; i++){
+      if(/\/tafsir\/[0-9]+\.json$/.test(keys[i].url)) n++;
+    }
+    if(prog){
+      if(n >= TF.total) prog.textContent = "محمّل بالكامل ✓ (" + arNum(n) + " سورة) — شغال من غير نت.";
+      else if(n > 0) prog.textContent = "محمّل " + arNum(n) + " من " + arNum(TF.total) + " سورة.";
+      else prog.textContent = "مش محمّل — التفسير بيتجاب من النت كل مرة.";
+    }
+    if(btn && !btn.disabled) btn.textContent = (n >= TF.total) ? "نزّليه تاني" : "نزّلي التفسير";
+  }).catch(function(){});
+}
+function tfDlAll(){
+  var btn = $("tfDl"), prog = $("tfProg");
+  if(!window.caches || !window.fetch){
+    if(prog) prog.textContent = "المتصفح ده مش بيدعم حفظ التفسير أوفلاين.";
+    return;
+  }
+  if(btn) btn.disabled = true;
+  var done = 0, failed = 0, s = 1;
+  caches.open(TF.cacheName).then(function(c){
+    function next(){
+      if(s > TF.total){
+        if(btn) btn.disabled = false;
+        if(prog){
+          prog.textContent = failed
+            ? ("نزل " + arNum(done) + " سورة، و" + arNum(failed) + " مش نزلوا — جرّبي تاني والنت ثابت.")
+            : ("محمّل بالكامل ✓ (" + arNum(done) + " سورة) — شغال من غير نت.");
+        }
+        if(!failed) toast("التفسير اتحمّل كله ✓");
+        tfStatus();
+        return;
+      }
+      var cur = s++;
+      var url = tfUrl(cur);
+      if(prog) prog.textContent = "بنزّل... " + arNum(cur - 1) + " من " + arNum(TF.total);
+      fetch(url, {cache: "reload"}).then(function(r){
+        if(!r || !r.ok) throw new Error("http");
+        return c.put(url, r.clone()).then(function(){ return r.json(); }).then(function(j){
+          TF.sur[cur] = j;
+          done++;
+        });
+      }).catch(function(){ failed++; }).then(next);
+    }
+    next();
+  }).catch(function(){
+    if(btn) btn.disabled = false;
+    if(prog) prog.textContent = "مقدرتش أفتح مخزن الملفات — جرّبي من Chrome أو Safari.";
+  });
 }
 
 /* ---------- search the Qur'an text (offline, no server) ---------- */
@@ -7889,6 +8011,7 @@ function bkRead(file){
   };
   fr.readAsText(file);
 }
+if($("tfDl")) $("tfDl").addEventListener("click", tfDlAll);
 if($("bkExport")) $("bkExport").addEventListener("click", bkExport);
 if($("bkImport") && $("bkFile")) $("bkImport").addEventListener("click", function(){ $("bkFile").click(); });
 if($("bkFile")) $("bkFile").addEventListener("change", function(){

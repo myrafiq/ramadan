@@ -1,5 +1,7 @@
 /* رمضان ١٤٤٨ — service worker */
-const VERSION = "ramadan-v74g";
+const VERSION = "ramadan-v79";
+/* كاش التفسير منفصل وما بيتمسحش مع تحديث النسخة — عشان ما نضيّعش تنزيل المستخدم */
+const TAFSIR_CACHE = "rafiq-tafsir-v1";
 const CORE = [
   "./index.html",
   "./manifest.json",
@@ -25,13 +27,32 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      // بنمسح نسخ التطبيق القديمة بس، وكاش التفسير بيفضل
+      .then((keys) => Promise.all(
+        keys.filter((k) => k !== VERSION && k.indexOf("rafiq-tafsir") !== 0).map((k) => caches.delete(k))
+      ))
       .then(() => self.clients.claim())
   );
 });
 
 function timeout(ms) {
   return new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms));
+}
+
+/* ملف تفسير سورة: من كاش التفسير الأول، وبعدها النت ونحفظه */
+function tafsirFetch(req) {
+  return caches.open(TAFSIR_CACHE).then((c) =>
+    c.match(req).then((hit) => {
+      if (hit) return hit;
+      return fetch(req).then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          c.put(req, copy).catch(() => {});
+        }
+        return res;
+      });
+    })
+  );
 }
 
 self.addEventListener("fetch", (e) => {
@@ -56,6 +77,12 @@ self.addEventListener("fetch", (e) => {
           .then((r) => r || net)
       )
     );
+    return;
+  }
+
+  // التفسير: كاش دائم مستقل عن نسخة التطبيق
+  if (url.origin === self.location.origin && /\/tafsir\/\d+\.json$/.test(url.pathname)) {
+    e.respondWith(tafsirFetch(req));
     return;
   }
 
@@ -90,5 +117,5 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  // الباقي (التفسير والصوت) يروح للنت زي ما هو
+  // الباقي (مصادر تانية زي alquran.cloud والصوت) يروح للنت زي ما هو
 });
