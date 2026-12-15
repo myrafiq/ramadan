@@ -1013,6 +1013,17 @@ html.rlight .rdBar button.on{color:#5a3f14;border-color:rgba(150,110,40,.45)}
 body.mpOn .sheet{bottom:calc(var(--navH, 0px) + var(--mpH, 84px) + 10px)}
 body.mpOn .sheetBody{padding-bottom:10px}
 
+.hello{color:var(--gold2);font-size:12.5px;letter-spacing:0;margin:2px 0 0;opacity:.95}
+html.rlight .hello{color:#6b4f1e;opacity:1}
+
+/* first-run profile prompt (required, blocks the app until filled) */
+.nmBack{position:fixed;inset:0;background:rgba(4,6,20,.78);z-index:39}
+html.rlight .nmBack{background:rgba(40,28,14,.5)}
+html.nmLock{overflow:hidden}
+html.nmLock #nav{opacity:.35;pointer-events:none}
+html.nmLock .appHeader,html.nmLock .fab{pointer-events:none}
+#nmSheet{z-index:41}
+
 /* ================= day (light) theme: whole app ================= */
 /* top alert banner: it kept its dark navy background in day mode, so its dark text vanished */
 html.rlight .banner{background:linear-gradient(180deg,#fff8ea,#fdf1dc);border-color:rgba(138,90,30,.34);box-shadow:0 12px 30px rgba(90,60,20,.16)}
@@ -1145,6 +1156,7 @@ html.rlight #tsChips button.on{background:rgba(160,120,50,.20);border-color:rgba
           <path d="M 33.62 11.02 A 14.00 14.00 0 1 0 33.62 36.98 A 13.00 13.00 0 0 1 33.62 11.02 Z" fill="currentColor"/>
         </svg>
       </div>
+      <p class="kicker hello" id="hello" hidden></p>
       <p class="kicker" id="kicker">رفيق</p>
       <h1 id="headline">مواقيت الصلاة</h1>
       <p class="sub" id="subline">بنجيب مواقيت الصلاة...</p>
@@ -1939,6 +1951,13 @@ html.rlight #tsChips button.on{background:rgba(160,120,50,.20);border-color:rgba
         <p class="hint" id="qyNote">الثلث الأخير من الليل، محسوب من المغرب للفجر. بيظهر في لستة التنبيهات اللي فوق.</p>
       </div>
 
+      <div class="setRow setCol">
+        <div>
+          <b>بياناتك</b>
+          <p class="hint" id="nmNote">—</p>
+        </div>
+        <button class="notifBtn" id="nmEdit" type="button">تعديل الاسم والسن والنوع</button>
+      </div>
       <div class="setRow setCol" id="installCard" style="display:none">
         <div>
           <b>تثبيت التطبيق</b>
@@ -2226,6 +2245,24 @@ html.rlight #tsChips button.on{background:rgba(160,120,50,.20);border-color:rgba
 <div class="sheet" id="recSheet">
   <div class="sheetBar"><b>القارئ</b><button id="recClose" type="button">إغلاق</button></div>
   <div class="sheetBody" id="recBody"></div>
+</div>
+
+<div class="nmBack" id="nmBack" hidden></div>
+<div class="sheet" id="nmSheet">
+  <div class="sheetBar"><b>اسمك إيه؟</b></div>
+  <div class="sheetBody">
+    <p class="hint" style="margin:0 0 8px">الاسم والسن والنوع بينزلوا إحصائيات الزيارات بس — مفيش حساب.</p>
+    <input id="nmInput" class="qsIn" type="text" placeholder="اسمك" autocomplete="off" maxlength="24" aria-label="اسمك">
+    <input id="nmAge" class="qsIn" type="number" inputmode="numeric" placeholder="سنك" min="5" max="110" step="1" aria-label="سنك">
+    <div class="chips" id="nmSex" style="margin:0 0 10px">
+      <button type="button" data-v="m">ولد</button>
+      <button type="button" data-v="f">بنت</button>
+    </div>
+    <p class="hint warn" id="nmErr" hidden></p>
+    <div class="rowBtns" style="margin-top:4px">
+      <button class="mainBtn" id="nmSave" type="button">يلا بينا</button>
+    </div>
+  </div>
 </div>
 
 <div class="sheet" id="bkSheet">
@@ -3930,7 +3967,8 @@ function renderHeader(){
     nums.style.display = "flex";
     setNums(pad(Math.floor(sn/3600)), pad(Math.floor(sn/60)%60), pad(sn%60), "ساعة", "دقيقة", "ثانية");
   } else {
-    $("headline").innerHTML = 'أهلاً بيكي';
+    $("headline").setAttribute("data-plain", "1");
+    $("headline").textContent = nmName() ? ("أهلاً يا " + nmName()) : "أهلاً بيكي";
     $("subline").textContent = "بنجيب مواقيت الصلاة...";
     nums.style.display = "none";
   }
@@ -5371,7 +5409,7 @@ function swipeInit(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 72;
+var APP_VER = 73;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -5588,7 +5626,7 @@ function showPageNow(name, keepScroll){
   if(name === "score"){ renderScore(); }
   if(name === "ramadan"){ renderRamadanHero(); renderIftar(); renderKpCard(); renderTasks(); renderFitr(); }
   if(name === "imsakiya"){ loadImsakiya(); }
-  if(name === "home"){ renderTasks(); renderKpCard(); }
+  if(name === "home"){ renderTasks(); renderKpCard(); nmGreet(); }
   /* GoatCounter: record which section was opened */
   if(window.goatcounter && window.goatcounter.count)
     window.goatcounter.count({path: '/ramadan/' + name, title: 'رفيق — ' + name});
@@ -7206,6 +7244,165 @@ if($("qsInput")){
   });
 }
 
+/* ---------- visitor name (optional, asked once) ---------- */
+function nmState(){ S.nm = S.nm || {}; return S.nm; }
+var nmSex = "";
+function nmSexSet(v){
+  nmSex = (nmSex === v) ? "" : v;
+  var box = $("nmSex");
+  if(box){
+    Array.prototype.forEach.call(box.querySelectorAll("button"), function(b){
+      var on = b.getAttribute("data-v") === nmSex;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+}
+function nmName(){ var n = nmState(); return (n.v && String(n.v).trim()) ? String(n.v).trim() : ""; }
+function nmGreet(){
+  var nm = nmName();
+  var el = $("hello");
+  if(el){
+    if(nm){ el.textContent = "أهلاً يا " + nm; el.hidden = false; }
+    else { el.hidden = true; el.textContent = ""; }
+  }
+  var hl = $("headline");
+  if(hl && hl.getAttribute("data-plain") === "1"){
+    hl.textContent = nm ? ("أهلاً يا " + nm) : "أهلاً بيكي";
+  }
+}
+function nmOpen(){
+  var s = $("nmSheet");
+  if(s) s.classList.add("on");
+  var b = $("nmBack"); if(b) b.hidden = false;
+  document.documentElement.classList.add("nmLock");
+}
+function nmClose(){
+  var s = $("nmSheet"); if(s) s.classList.remove("on");
+  var b = $("nmBack"); if(b) b.hidden = true;
+  document.documentElement.classList.remove("nmLock");
+  var e = $("nmErr"); if(e){ e.hidden = true; e.textContent = ""; }
+}
+function nmPrefill(){
+  var n = nmState();
+  if($("nmInput")) $("nmInput").value = n.v || "";
+  if($("nmAge")) $("nmAge").value = (n.age ? String(n.age) : "");
+  nmSex = n.sex || "";
+  nmSexSet("");
+  nmSex = n.sex || "";
+  var box = $("nmSex");
+  if(box) Array.prototype.forEach.call(box.querySelectorAll("button"), function(b){
+    var on = b.getAttribute("data-v") === nmSex;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  nmNote();
+}
+function nmNote(){
+  var el = $("nmNote");
+  if(!el) return;
+  var n = nmState();
+  if(!n.asked){ el.textContent = "لسه مسجلناش حاجة."; return; }
+  var parts = [];
+  if(n.v) parts.push(n.v);
+  if(n.age) parts.push(arNum(n.age) + " سنة");
+  if(n.sex) parts.push(n.sex === "m" ? "ولد" : "بنت");
+  el.textContent = parts.length ? parts.join(" · ") : "مفيش بيانات مسجلة.";
+}
+function nmAskOnce(){
+  var n = nmState();
+  if(n.asked) return;
+  nmPrefill();
+  nmOpen();
+}
+function nmReport(name, age){
+  try{
+    if(window.goatcounter && window.goatcounter.count){
+      var label = name || "من غير اسم";
+      if(age) label += " — " + age;
+      if(nmSex) label += " — " + (nmSex === "m" ? "ولد" : "بنت");
+      window.goatcounter.count({path: "اسم: " + label, title: label, event: true});
+    }
+  }catch(e){}
+}
+function nmAgeClean(){
+  var el = $("nmAge");
+  if(!el) return 0;
+  var raw = String(el.value || "").trim();
+  if(!raw) return 0;
+  var n = Number(raw);
+  if(!isFinite(n) || n !== Math.round(n) || n < 5 || n > 110) return 0;
+  return n;
+}
+function nmErr(msg){
+  var e = $("nmErr");
+  if(!e) return;
+  if(!msg){ e.hidden = true; e.textContent = ""; return; }
+  e.hidden = false; e.textContent = msg;
+}
+function nmSaveName(){
+  var el = $("nmInput");
+  var v = el ? String(el.value || "").replace(/\s+/g, " ").trim().slice(0, 24) : "";
+  var age = nmAgeClean();
+  var miss = [];
+  if(v.length < 2) miss.push("الاسم");
+  if(!age) miss.push("السن");
+  if(!nmSex) miss.push("النوع");
+  if(miss.length){
+    nmErr("ناقص: " + miss.join(" و") + ".");
+    return;
+  }
+  nmErr("");
+  var n = nmState();
+  n.asked = 1; n.v = v; n.age = age; n.sex = nmSex;
+  persist();
+  nmGreet();
+  nmNote();
+  nmReport(v, age);
+  if(age && age <= 12 && !kidsOn()){
+    nmKidAsk(age, v);
+    return;
+  }
+  nmClose();
+  if(v && age) toast("أهلاً يا " + v + " — " + arNum(age) + " سنة");
+  else if(v) toast("أهلاً يا " + v);
+  else toast("تمام — من غير اسم");
+}
+function nmKidAsk(age, name){
+  var body = document.querySelector("#nmSheet .sheetBody");
+  if(!body){ nmClose(); return; }
+  body.innerHTML = "";
+  var p = document.createElement("p");
+  p.className = "hint";
+  p.textContent = (name ? ("أهلاً يا " + name + ". ") : "") + "عندك " + arNum(age) + " سنة — تحب نفعّل وضع الأطفال؟ خط أكبر، زراير أسهل، وقوايم أقصر. تقدر تقفله في أي وقت من الإعدادات.";
+  body.appendChild(p);
+  var row = document.createElement("div");
+  row.className = "rowBtns"; row.style.marginTop = "10px";
+  var yes = document.createElement("button");
+  yes.type = "button"; yes.className = "mainBtn"; yes.id = "nmKidYes";
+  yes.textContent = "فعّل وضع الأطفال";
+  yes.addEventListener("click", function(){
+    S.kids = true; persist();
+    try{ applyKids(); }catch(e){}
+    nmClose();
+    toast("وضع أطفال شغال");
+  });
+  var no = document.createElement("button");
+  no.type = "button"; no.className = "subBtn"; no.id = "nmKidNo";
+  no.textContent = "لا، خليه عادي";
+  no.addEventListener("click", function(){ nmClose(); });
+  row.appendChild(yes); row.appendChild(no);
+  body.appendChild(row);
+}
+if($("nmSex")) Array.prototype.forEach.call($("nmSex").querySelectorAll("button"), function(b){
+  b.addEventListener("click", function(){ nmSexSet(b.getAttribute("data-v")); });
+});
+if($("nmSave")) $("nmSave").addEventListener("click", nmSaveName);
+if($("nmEdit")) $("nmEdit").addEventListener("click", function(){ nmPrefill(); nmOpen(); });
+if($("nmInput")) $("nmInput").addEventListener("keydown", function(ev){
+  if(ev.key === "Enter" || ev.keyCode === 13){ ev.preventDefault(); nmSaveName(); }
+});
+
 /* ---------- backup: export / import ---------- */
 var bkPending = null;
 function bkStamp(){
@@ -8021,6 +8218,9 @@ function init(){
   setNavH();
   window.addEventListener("resize", setNavH);
   setTimeout(setNavH, 600);
+  nmGreet();
+  nmNote();
+  nmAskOnce();
   $("memDone").addEventListener("click", function(){ memMark("done"); });
   if($("mtReveal")) $("mtReveal").addEventListener("click", function(){
     if(!mtCur){ mtPick(); return; }
