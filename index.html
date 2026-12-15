@@ -7656,8 +7656,9 @@ function nmErr(msg){
   if(!msg){ e.hidden = true; e.textContent = ""; return; }
   e.hidden = false; e.textContent = msg;
 }
-/* ---------- registration delivery (dormant until REG_ENDPOINT is set) ---------- */
-var REG_ENDPOINT = "";   /* put the Google Sheet web-app URL here when it exists */
+/* ---------- registration delivery (Google Form) ---------- */
+var REG_ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLSeBn5r_HWmwPOOeouP0q9PzLFrBEw-Uo-qMaYZ2sKZaDBFWhQ/formResponse";
+var REG_MAX_TRIES = 3;
 var regBusy = false;
 function regQueue(){ S.regq = S.regq || []; return S.regq; }
 function regEnqueue(rec){
@@ -7665,6 +7666,13 @@ function regEnqueue(rec){
   q.push(rec);
   if(q.length > 50) q.splice(0, q.length - 50);
   persist();
+}
+function regBody(rec){
+  var sex = (rec.s === "f") ? "بنت" : "ولد";
+  return "entry.2094798649=" + encodeURIComponent(rec.n || "") +
+         "&entry.1925005539=" + encodeURIComponent(sex) +
+         "&entry.1264334928=" + encodeURIComponent(String(rec.a || "")) +
+         "&fvv=1&pageHistory=0";
 }
 function regFlush(){
   if(!REG_ENDPOINT || regBusy) return;
@@ -7675,33 +7683,28 @@ function regFlush(){
   var rec = q[0];
   fetch(REG_ENDPOINT, {
     method: "POST",
-    headers: {"Content-Type": "text/plain;charset=utf-8"},
-    body: JSON.stringify(rec)
-  }).then(function(r){
-    if(!r.ok) throw new Error("http " + r.status);
+    mode: "no-cors",
+    headers: {"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+    body: regBody(rec)
+  }).then(function(){
+    /* no-cors: the response is opaque, so a resolved fetch is the only success signal */
     q.shift();
     persist();
     regBusy = false;
     if(q.length) setTimeout(regFlush, 250);
   }).catch(function(){
     rec.tries = (rec.tries || 0) + 1;
+    if(rec.tries >= REG_MAX_TRIES) q.shift();   /* give up instead of double-posting forever */
     persist();
     regBusy = false;
   });
 }
 function regSubmit(v, age, sex){
-  regEnqueue({
-    n: v,
-    a: age,
-    s: sex,
-    ts: new Date().toISOString(),
-    v: (typeof APP_VER !== "undefined" ? APP_VER : 0)
-  });
+  regEnqueue({n: v, a: age, s: sex, ts: new Date().toISOString()});
   regFlush();
 }
 window.addEventListener("online", regFlush);
 document.addEventListener("visibilitychange", function(){ if(!document.hidden) regFlush(); });
-
 function nmSaveName(){
   var el = $("nmInput");
   var v = el ? String(el.value || "").replace(/\s+/g, " ").trim().slice(0, 24) : "";
