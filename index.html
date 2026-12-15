@@ -13,6 +13,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="رفيق">
 <title>رفيق — صفحة العيلة</title>
+<script data-goatcounter="https://rafiq-app.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 <style>
 :root{
   --bg:#070a1f; --bg2:#140d2b;
@@ -384,9 +386,9 @@ footer .sep{color:var(--gold2);opacity:.5;margin:0 6px}
 /* ==================== visual refresh ==================== */
 :root{
   --bg:#060a1a; --bg2:#0e1132;
-  --gold:#f3d19a; --gold2:#dcb47c; --gold3:#a9834f;
+  --gold:#f3d19a; --gold2:#e8c68f; --gold3:#b08a55;
   --goldsoft:rgba(243,209,154,.12);
-  --ink:#f7f5f0; --mut:#a8afc5;
+  --ink:#f7f5f0; --mut:#ced4e5;
   --line:rgba(243,209,154,.15);
   --card:rgba(255,255,255,.05); --card2:rgba(255,255,255,.08);
   --ok:#8fd9b0;
@@ -440,7 +442,7 @@ h2{font-size:17px;font-weight:600;letter-spacing:0;color:var(--ink)}
   border-radius:30px;
   border:1px solid rgba(243,209,154,.20);
   background:
-    radial-gradient(120% 78% at 50% -18%, rgba(112,84,180,.55) 0%, rgba(112,84,180,0) 62%),
+    radial-gradient(120% 78% at 50% -18%, rgba(112,84,180,.30) 0%, rgba(112,84,180,0) 62%),
     linear-gradient(180deg, rgba(26,23,56,.94) 0%, rgba(13,15,38,.92) 62%, rgba(9,11,28,.96) 100%);
   box-shadow:0 26px 60px -26px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.08);
   overflow:hidden;
@@ -984,6 +986,96 @@ html.rlight .readerBar button,html.rlight .rdBar button{color:#6b4f1e}
 html.rlight .rdBar button.on{color:#5a3f14;border-color:rgba(150,110,40,.45)}
 
 #adhCard{scroll-margin-top:70px}
+
+
+
+
+
+/* ================= day (light) theme: whole app ================= */
+/* top alert banner: it kept its dark navy background in day mode, so its dark text vanished */
+html.rlight .banner{background:linear-gradient(180deg,#fff8ea,#fdf1dc);border-color:rgba(138,90,30,.34);box-shadow:0 12px 30px rgba(90,60,20,.16)}
+html.rlight .banner .b-t{color:#6a5334}
+html.rlight .banner .b-t b{color:#241b12}
+html.rlight .banner button{background:#fffdf7;border-color:rgba(120,90,40,.22);color:#241b12}
+
+html.rlight{
+  --bg:#f5edde; --bg2:#efe5d2;
+  --ink:#241b12; --mut:#5a462c;
+  --gold:#8a5a1e; --gold2:#7a5a26; --gold3:#6b4f1e;
+  --goldsoft:rgba(160,120,50,.14);
+  --line:rgba(120,90,40,.18);
+  --card:#fffdf7; --card2:#f7f0e0;
+  --ok:#2f6b4f;
+  background:#f5edde;
+}
+html.rlight body{background:linear-gradient(180deg,#f7f0e2 0%,#f2e8d6 55%,#efe4cf 100%);color:var(--ink)}
+html.rlight .sky i{background:#e8dcc2;opacity:.5}
+html.rlight .card{box-shadow:0 8px 24px -18px rgba(90,60,20,.5)}
+html.rlight .tabs{background:rgba(160,120,50,.12)}
+html.rlight .bar{background:rgba(120,90,40,.14)}
+html.rlight .bar i{background:linear-gradient(90deg,#a8802e,#8a5a1e)}
+html.rlight .part{background:rgba(160,120,50,.08)}
+html.rlight .part.done{background:linear-gradient(180deg,#c9a24a,#a8802e)}
+html.rlight .iftar,html.rlight .today-dhikr,html.rlight .due{background:linear-gradient(180deg,rgba(160,120,50,.1),rgba(160,120,50,.02))}
+html.rlight .zkResult{background:linear-gradient(180deg,rgba(160,120,50,.12),rgba(160,120,50,.03))}
+html.rlight .zkResult.off{background:rgba(120,90,40,.06)}
+html.rlight .subBtn{background:#fffdf7;border-color:rgba(120,90,40,.22);color:#241b12}
+html.rlight .subBtn b{color:#6b4f1e}
+html.rlight .chips button{background:#fffdf7;border-color:rgba(120,90,40,.2);color:#5a462c}
+html.rlight .chips button.on{background:rgba(160,120,50,.18);border-color:rgba(140,100,40,.42);color:#5a3f14}
+html.rlight .mainBtn{background:linear-gradient(180deg,#8a5a1e,#6b4f1e);color:#fffdf7}
+html.rlight .nav{background:rgba(255,253,247,.97);border-top-color:rgba(120,90,40,.2)}
+html.rlight .nav button{color:#5a462c}
+html.rlight .nav button.on{color:#6b4f1e}
+html.rlight .nav button.on .ic{background:radial-gradient(circle at 50% 45%,#8a5a1e 0%,rgba(160,120,50,.25) 60%,transparent 72%);border-color:#8a5a1e}
+html.rlight .toast{background:#fffdf7;color:#241b12;border-color:rgba(120,90,40,.22);box-shadow:0 10px 24px -14px rgba(90,60,20,.5)}
+html.rlight select,html.rlight input,html.rlight textarea{background:#fffdf7;border-color:rgba(120,90,40,.22);color:#241b12}
+html.rlight select option{background:#fffdf7;color:#241b12}
+html.rlight .sl,html.rlight .hz,html.rlight .memVerse,html.rlight .mrow,html.rlight .backTo,
+html.rlight .juzBtn,html.rlight .qzOpt,html.rlight .notifBtn,html.rlight .kidAdh button,
+html.rlight .sheetBar button,html.rlight .banner button,html.rlight .due .row button,
+html.rlight .recBtn{background:#fffdf7;border-color:rgba(120,90,40,.18)}
+html.rlight .sl.done{background:rgba(160,120,50,.16)}
+html.rlight .hz.done{background:rgba(160,120,50,.16)}
+html.rlight .sl.done .tick{background:linear-gradient(180deg,#8a5a1e,#6b4f1e)}
+html.rlight .tsBtn{background:radial-gradient(circle at 50% 38%,rgba(160,120,50,.2),rgba(255,253,247,.92))}
+html.rlight .week i{background:rgba(120,90,40,.14)}
+html.rlight .week i span{background:linear-gradient(180deg,#a8802e,#8a5a1e)}
+html.rlight .ghost{color:#5a462c;text-decoration-color:rgba(120,90,40,.4)}
+html.rlight .qzOpt.right{background:rgba(47,107,79,.16)}
+html.rlight .qzOpt.wrong{background:rgba(170,50,50,.12)}
+html.rlight .listenNote.listenErr{color:#8a2b2b}
+html.rlight .hint.warn{color:#8a4a10}
+html.rlight .adhCat .ct{color:#6b5a42}
+html.rlight .adhCat .nm{color:#241b12}
+html.rlight .adhCatTitle{color:#2f6b4f}
+html.rlight .tbGo{background:#fffdf7;border-color:rgba(120,90,40,.2);color:#6b4f1e}
+html.rlight .memVerse.masked{color:#6b5a42}
+html.rlight .kEntry,html.rlight .factBox{background:rgba(160,120,50,.08);border-color:rgba(150,110,40,.24)}
+html.rlight .kEntry .src,html.rlight .factBox .src{color:#6b4f1e}
+html.rlight .stMor{color:#5a3f14}
+html.rlight .sheet,html.rlight .reader{background:#f8f2e6}
+html.rlight header{background:linear-gradient(180deg,rgba(170,130,60,.18),rgba(170,130,60,0) 72%)}
+html.rlight h1 .big,html.rlight .big{background:none;color:#6b4f1e;-webkit-text-fill-color:#6b4f1e;text-shadow:none}
+html.rlight .tsPick button{background:#fffdf7;border-color:rgba(120,90,40,.2);color:#5a462c}
+html.rlight .tsPick button.on{background:rgba(160,120,50,.18);color:#5a3f14;border-color:rgba(140,100,40,.42)}
+html.rlight .src{color:#7a5a26}
+html.rlight #sdSave{background:linear-gradient(180deg,#8a5a1e,#6b4f1e);color:#fffdf7}
+html.rlight #page-home header{
+  background:linear-gradient(180deg,rgba(170,130,60,.20),rgba(170,130,60,.06) 62%,rgba(170,130,60,.02));
+  border-color:rgba(140,100,40,.28);
+  box-shadow:0 18px 40px -30px rgba(90,60,20,.55),inset 0 1px 0 rgba(255,255,255,.6);
+}
+html.rlight #page-home header::before{background:radial-gradient(120% 72% at 50% -6%,rgba(160,120,50,.16) 0%,rgba(160,120,50,0) 62%)}
+html.rlight #page-home header::after{background:linear-gradient(90deg,transparent,rgba(140,100,40,.45),transparent)}
+html.rlight .tsPick button{background:#fffdf7!important;border-color:rgba(120,90,40,.22)!important;color:#4a3a26!important}
+html.rlight .tsPick button.on{background:rgba(160,120,50,.20)!important;border-color:rgba(140,100,40,.45)!important;color:#5a3f14!important}
+html.rlight .stHead,html.rlight .stHead span{color:#6b4f1e}
+html.rlight .heroNext b{color:#6b4f1e}
+html.rlight #tsPick button,html.rlight #tsPick button *{color:#4a3a26!important}
+html.rlight #tsPick button.on,html.rlight #tsPick button.on *{color:#5a3f14!important;background:rgba(160,120,50,.20)!important;border-color:rgba(140,100,40,.45)!important}
+html.rlight #tsChips button{background:#fffdf7;border-color:rgba(120,90,40,.22);color:#4a3a26}
+html.rlight #tsChips button.on{background:rgba(160,120,50,.20);border-color:rgba(140,100,40,.45);color:#5a3f14}
 </style>
 </head>
 <body>
@@ -1737,6 +1829,13 @@ html.rlight .rdBar button.on{color:#5a3f14;border-color:rgba(150,110,40,.45)}
 
     <h3 class="stHead"><span>إعدادات</span></h3>
     <section class="card">
+      <div class="setRow setCol">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <b>الوضع</b>
+          <button class="switch" id="thToggle" type="button" role="switch" aria-checked="false" aria-label="الوضع النهاري"><i></i></button>
+        </div>
+        <p class="hint">الوضع النهاري بيغيّر التطبيق كله — كل الشاشات والقارئ. الافتراضي ليلي.</p>
+      </div>
       <div class="setRow">
         <label for="city">المدينة</label>
         <select id="city" aria-label="المدينة"></select>
@@ -5101,6 +5200,8 @@ function applyReading(){
   var mn = $("rdMinus"), pl = $("rdPlus");
   if(mn){ mn.classList.toggle("off", r.size <= 0); mn.disabled = (r.size <= 0); }
   if(pl){ pl.classList.toggle("off", r.size >= 3); pl.disabled = (r.size >= 3); }
+  var th = $("thToggle");
+  if(th){ th.classList.toggle("on", r.light); th.setAttribute("aria-checked", r.light ? "true" : "false"); }
   var nb = $("rdNight"), nl = $("rdNightLbl"), ni = nb && nb.querySelector("use");
   if(nb){
     nb.classList.toggle("on", r.light);
@@ -5161,7 +5262,7 @@ function swipeInit(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 65;
+var APP_VER = 66;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -5379,6 +5480,9 @@ function showPageNow(name, keepScroll){
   if(name === "ramadan"){ renderRamadanHero(); renderIftar(); renderKpCard(); renderTasks(); renderFitr(); }
   if(name === "imsakiya"){ loadImsakiya(); }
   if(name === "home"){ renderTasks(); renderKpCard(); }
+  /* GoatCounter: record which section was opened */
+  if(window.goatcounter && window.goatcounter.count)
+    window.goatcounter.count({path: '/ramadan/' + name, title: 'رفيق — ' + name});
 }
 
 /* ---------- fasting ---------- */
@@ -7383,6 +7487,13 @@ function init(){
   if($("rdMinus")) $("rdMinus").addEventListener("click", function(){ readStep(-1); });
   if($("rdPlus")) $("rdPlus").addEventListener("click", function(){ readStep(1); });
   if($("rdNight")) $("rdNight").addEventListener("click", function(){ readLight(); });
+  if($("thToggle")) $("thToggle").addEventListener("click", function(){
+    var r = readState();
+    r.light = !r.light;
+    persist();
+    applyReading();
+    toast(r.light ? "الوضع النهاري اتفعّل" : "رجعنا للوضع الليلي");
+  });
   swipeInit();
   renderAbout();
   renderTasks();
