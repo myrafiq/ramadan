@@ -982,6 +982,8 @@ html.rlight .readerBody .slIt summary{color:#2a2118}
 html.rlight .readerBody .slHow li{color:#2a2118}
 html.rlight .readerBar button,html.rlight .rdBar button{color:#6b4f1e}
 html.rlight .rdBar button.on{color:#5a3f14;border-color:rgba(150,110,40,.45)}
+
+#adhCard{scroll-margin-top:70px}
 </style>
 </head>
 <body>
@@ -1093,7 +1095,7 @@ html.rlight .rdBar button.on{color:#5a3f14;border-color:rgba(150,110,40,.45)}
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" id="adhCard">
       <div class="chead" style="margin-bottom:10px">
         <h2><span class="dot"></span>الأذكار</h2>
       </div>
@@ -5159,7 +5161,7 @@ function swipeInit(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 64;
+var APP_VER = 65;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -7174,14 +7176,6 @@ function init(){
     adhS.addEventListener("input", function(){ adhQ = adhS.value || ""; renderAdh(); });
     adhS.addEventListener("search", function(){ adhQ = adhS.value || ""; renderAdh(); });
   }
-  document.querySelectorAll("#adhTabs button").forEach(function(b){
-    b.addEventListener("click", function(){
-      tab = b.getAttribute("data-tab");
-
-      renderAdh();
-    });
-  });
-
   $("khReset").addEventListener("click", function(){
     if(!khatma().length){ toast("الختمة فاضية أصلاً"); return; }
     if(confirm("تبدأي ختمة جديدة؟ علامات الأجزاء الحالية هتتشال.")){
@@ -7295,8 +7289,10 @@ function init(){
       if(t === "stories"){ stOpen(); return; }
       if(t === "adhkar"){
         showPage("home");
-        var el = $("adhTabs");
-        if(el && el.scrollIntoView){ try { el.scrollIntoView({behavior: "smooth", block: "center"}); } catch(e){ el.scrollIntoView(); } }
+        setTimeout(function(){
+          var el = $("adhCard");
+          if(el && el.scrollIntoView){ try { el.scrollIntoView({behavior: "smooth", block: "start"}); } catch(e){ el.scrollIntoView(); } }
+        }, 60);
         return;
       }
       showPage(t);
@@ -7318,9 +7314,9 @@ function init(){
     showPage("home");
     openAdhCat("travel");
     setTimeout(function(){
-      var t = $("adhTabs");
-      if(t && t.scrollIntoView){ try { t.scrollIntoView({block: "center", behavior: "smooth"}); } catch(e){ try { t.scrollIntoView(); } catch(e2){} } }
-    }, 120);
+      var t = $("adhCard");
+      if(t && t.scrollIntoView){ try { t.scrollIntoView({block: "start", behavior: "smooth"}); } catch(e){ try { t.scrollIntoView(); } catch(e2){} } }
+    }, 140);
   });
   $("qOpen").addEventListener("click", openReader);
   $("qResume").addEventListener("click", function(){
