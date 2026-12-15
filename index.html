@@ -7546,13 +7546,11 @@ function nmAskOnce(){
   nmPrefill();
   nmOpen();
 }
-function nmReport(name, age){
+function nmReport(){
+  /* privacy: the counter only learns that someone finished registration - no name, age or gender */
   try{
     if(window.goatcounter && window.goatcounter.count){
-      var label = name || "من غير اسم";
-      if(age) label += " — " + age;
-      if(nmSex) label += " — " + (nmSex === "m" ? "ولد" : "بنت");
-      window.goatcounter.count({path: "اسم: " + label, title: label, event: true});
+      window.goatcounter.count({path: "دخول", event: true});
     }
   }catch(e){}
 }
@@ -7589,7 +7587,7 @@ function nmSaveName(){
   persist();
   nmGreet();
   nmNote();
-  nmReport(v, age);
+  nmReport();
   wlShow();
 }
 function nmKidAsk(age, name){
@@ -8463,6 +8461,8 @@ function init(){
   nmGreet();
   nmNote();
   nmAskOnce();
+  /* welcome once for people who registered before the welcome screen existed */
+  if(nmState().asked && !S.wl){ wlShow(); }
   $("memDone").addEventListener("click", function(){ memMark("done"); });
   if($("mtReveal")) $("mtReveal").addEventListener("click", function(){
     if(!mtCur){ mtPick(); return; }
