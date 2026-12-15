@@ -2336,10 +2336,6 @@ html.rlight #tsChips button.on{background:rgba(160,120,50,.20);border-color:rgba
   <div class="wlCard">
     <p class="wlMoon" aria-hidden="true">☾</p>
     <h2 id="wlHello">أهلاً بيك في رفيق</h2>
-    <p class="wlLine">القرآن والأذكار ومواقيت الصلاة والتحفيظ — كلهم في مكان واحد، وشغالين من غير نت.</p>
-    <input id="wlName" class="qsIn wlName" type="text" placeholder="اسمك (اختياري)" autocomplete="off" maxlength="24" aria-label="اسمك (اختياري)">
-    <p class="hint wlHint">الاسم اختياري وبيفضل على جهازك بس — مفيش حساب ومفيش حاجة بتتبعت.</p>
-    <button class="mainBtn" id="wlGo" type="button">يلا نبدأ</button>
   </div>
 </div>
 <div class="sheet" id="bkSheet">
@@ -5533,7 +5529,7 @@ function swipeInit(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 87;
+var APP_VER = 88;
 /* الأنبياء اللي مكنوش في القصص: نضيفهم على نفس القايمة */
 if(typeof STORIES_MISS !== "undefined" && typeof STORIES_NB !== "undefined") STORIES_NB = STORIES_NB.concat(STORIES_MISS);
 if(typeof SIRA_EXTRA !== "undefined" && typeof SIRA_REL !== "undefined") SIRA_REL = SIRA_REL.concat(SIRA_EXTRA);
@@ -8058,11 +8054,9 @@ function nmGreet(){
   if(hl && hl.getAttribute("data-plain") === "1") hl.textContent = nm ? ("أهلاً بيك يا " + nm) : "أهلاً بيك";
 }
 function wlHeading(){
-  var nm = "";
-  var inp = $("wlName");
-  if(inp) nm = String(inp.value || "").replace(/\s+/g, " ").trim();
+  /* نص ثابت — مفيش اسم على كارت الترحيب */
   var h = $("wlHello");
-  if(h) h.textContent = nm ? ("أهلاً بيك يا " + nm) : "أهلاً بيك في رفيق";
+  if(h) h.textContent = "أهلاً بيك في رفيق";
 }
 function nmClose(){
   var b = $("nmBack"); if(b) b.hidden = true;
@@ -8090,18 +8084,19 @@ function nmVisit(){
     if(changed) persist();
   }catch(e){}
 })();
+var wlTimer = 0;
 function wlShow(){
   var w = $("wlScreen");
   if(!w) return;
-  var inp = $("wlName");
-  if(inp) inp.value = nmName();
   wlHeading();
   w.hidden = false;
   document.documentElement.classList.add("nmLock");
+  /* الكارت بيقفل لوحده بعد ثانيتين — ولمسة في أي مكان بتقفله فورًا */
+  try{ if(wlTimer) clearTimeout(wlTimer); }catch(e){}
+  wlTimer = setTimeout(wlDone, 2000);
 }
 function wlDone(){
-  var inp = $("wlName");
-  if(inp) nmSetName(inp.value);
+  try{ if(wlTimer){ clearTimeout(wlTimer); wlTimer = 0; } }catch(e){}
   var w = $("wlScreen");
   if(w) w.hidden = true;
   var first = !S.wl;
@@ -8114,15 +8109,8 @@ function wlDone(){
     if(last && document.getElementById("page-" + last) && curPageName() !== last) showPageNow(last, true);
   }catch(e){}
 }
-if($("wlScreen")) $("wlScreen").addEventListener("click", function(ev){
-  if(ev.target === this) wlDone();
-});
-if($("wlName")){
-  $("wlName").addEventListener("input", wlHeading);
-  $("wlName").addEventListener("keydown", function(ev){
-    if(ev.key === "Enter" || ev.keyCode === 13){ ev.preventDefault(); wlDone(); }
-  });
-}
+if($("wlScreen")) $("wlScreen").addEventListener("click", function(){ wlDone(); });
+if($("wlScreen")) $("wlScreen").addEventListener("touchstart", function(){ wlDone(); }, {passive: true});
 if($("nmSetSave")) $("nmSetSave").addEventListener("click", function(){
   var v = nmSetName($("nmSet") ? $("nmSet").value : "");
   toast(v ? ("الاسم اتحفظ: " + v) : "الاسم اتشال — هنناديك من غير اسم");
@@ -8134,7 +8122,6 @@ if($("nmSetClear")) $("nmSetClear").addEventListener("click", function(){
 if($("nmSet")) $("nmSet").addEventListener("keydown", function(ev){
   if(ev.key === "Enter" || ev.keyCode === 13){ ev.preventDefault(); nmSetName($("nmSet").value); }
 });
-if($("wlGo")) $("wlGo").addEventListener("click", wlDone);
 
 
 /* ---------- backup: export / import ---------- */
