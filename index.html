@@ -1012,6 +1012,9 @@ html.rlight .rdBar button.on{color:#5a3f14;border-color:rgba(150,110,40,.45)}
 .sheet{bottom:var(--navH, 0px)}
 body.mpOn .sheet{bottom:calc(var(--navH, 0px) + var(--mpH, 84px) + 10px)}
 body.mpOn .sheetBody{padding-bottom:10px}
+/* while a sheet is open it owns the bottom of the screen: nothing of the page shows beside or under it */
+body.sheetOpen .sheet.on{bottom:0}
+body.sheetOpen .sheetBody{padding-bottom:calc(var(--navH, 84px) + 16px)}
 
 .hello{color:var(--gold2);font-size:12.5px;letter-spacing:0;margin:2px 0 0;opacity:.95}
 html.rlight .hello{color:#6b4f1e;opacity:1}
@@ -1023,6 +1026,23 @@ html.nmLock{overflow:hidden}
 html.nmLock #nav{opacity:.35;pointer-events:none}
 html.nmLock .appHeader,html.nmLock .fab{pointer-events:none}
 #nmSheet{z-index:41}
+
+/* first-run welcome (once, after registration) */
+.wlWrap[hidden]{display:none}
+.wlWrap{position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(165deg,var(--bg) 0%,var(--bg2) 100%)}
+.wlCard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 20px 22px;text-align:center;width:100%;max-width:340px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.wlMoon{font-size:34px;line-height:1;color:var(--gold);margin:0 0 10px}
+.wlCard h2{font-size:21px;margin:0 0 10px;color:var(--ink);font-weight:600}
+.wlLine{font-size:14px;line-height:1.9;color:var(--mut);margin:0 0 18px}
+html.rlight .wlCard{box-shadow:0 18px 50px rgba(90,60,20,.18)}
+html.rlight .wlLine{color:#5a462c}
+
+/* dim whatever is behind an open sheet, and keep the nav strip opaque */
+.sheetBack{position:fixed;inset:0;z-index:35;background:rgba(3,5,16,.66);display:none}
+.sheetBack.on{display:block}
+body.sheetOpen #nav{opacity:1;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+html.rlight .sheetBack{background:rgba(38,26,12,.42)}
+html.rlight body.sheetOpen #nav{background:#f5edde}
 
 /* ================= day (light) theme: whole app ================= */
 /* top alert banner: it kept its dark navy background in day mode, so its dark text vanished */
@@ -1175,6 +1195,16 @@ html.rlight #tsChips button.on{background:rgba(160,120,50,.20);border-color:rgba
       <button type="button" data-nav="stories"><svg class="ic" aria-hidden="true"><use href="#i-scroll"/></svg>قصص</button>
       <button type="button" data-nav="adhkar"><svg class="ic" aria-hidden="true"><use href="#i-beads"/></svg>أذكار</button>
     </div>
+
+    <section class="card" id="gsCard">
+      <div class="chead" style="margin-bottom:10px">
+        <h2><span class="dot"></span>دوّر في التطبيق</h2>
+        <span class="hint" style="margin:0" id="gsCount"></span>
+      </div>
+      <input id="gsInput" class="qsIn" type="search" placeholder="آية، حديث، قصة، ذكر…" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="بحث في التطبيق">
+      <p class="hint" id="gsHint" style="margin:0">بيدوّر في القرآن والأحاديث والقصص والأذكار مرة واحدة، من غير نت.</p>
+      <div id="gsResults"></div>
+    </section>
 
     <div class="todayBar" id="todayBar">
       <div class="tbTxt"><span>صلّيتي النهاردة</span><b id="tbCount">٠ من ٥</b></div>
@@ -2247,6 +2277,19 @@ html.rlight #tsChips button.on{background:rgba(160,120,50,.20);border-color:rgba
   <div class="sheetBody" id="recBody"></div>
 </div>
 
+<div class="sheet" id="gsDetail">
+  <div class="sheetBar"><b id="gsTitle">—</b><button id="gsClose" type="button">إغلاق</button></div>
+  <div class="sheetBody" id="gsBody"></div>
+</div>
+
+<div class="wlWrap" id="wlScreen" hidden>
+  <div class="wlCard">
+    <p class="wlMoon" aria-hidden="true">☾</p>
+    <h2 id="wlHello">أهلاً بيك في رفيق</h2>
+    <p class="wlLine">القرآن والأذكار ومواقيت الصلاة والتحفيظ — كلهم في مكان واحد، وشغالين من غير نت.</p>
+    <button class="mainBtn" id="wlGo" type="button">يلا نبدأ</button>
+  </div>
+</div>
 <div class="nmBack" id="nmBack" hidden></div>
 <div class="sheet" id="nmSheet">
   <div class="sheetBar"><b>اسمك إيه؟</b></div>
@@ -3876,6 +3919,25 @@ function persist(){
 
 /* ---------- helpers ---------- */
 function $(id){ return document.getElementById(id); }
+function sheetBackSync(){
+  var any = document.querySelector(".sheet.on");
+  var back = $("sheetBack");
+  if(!back){
+    back = document.createElement("div");
+    back.id = "sheetBack"; back.className = "sheetBack";
+    document.body.appendChild(back);
+  }
+  back.classList.toggle("on", !!any);
+  document.body.classList.toggle("sheetOpen", !!any);
+}
+function sheetOnly(id){
+  var all = document.querySelectorAll(".sheet");
+  for(var i=0;i<all.length;i++){ if(all[i].id !== id) all[i].classList.remove("on"); }
+  var el = $(id);
+  if(el) el.classList.add("on");
+  sheetBackSync();
+}
+
 function pad(n){ return n < 10 ? "0" + n : "" + n; }
 function todayKey(d){ d = d || new Date(); return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
 function dayIndex(){ var n = new Date(); return Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 86400000); }
@@ -5409,7 +5471,7 @@ function swipeInit(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 73;
+var APP_VER = 74;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -6706,7 +6768,7 @@ function renderRecList(){
 function closeRecNow(){ var s = $("recSheet"); if(s) s.classList.remove("on"); }
 function openRecPicker(){
   renderRecList();
-  $("recSheet").classList.add("on");
+  sheetOnly("recSheet");
   navPush("reciter", closeRecNow);
 }
 function closeRec(){
@@ -7022,7 +7084,7 @@ function showTafsir(s, a){
   if(pl){ pl.hidden = false; pl.textContent = "اسمّع من الآية " + arNum(a); }
   $("tfTitle").textContent = "تفسير الميسر";
   body.innerHTML = '<p class="hint">بنجيب التفسير...</p>';
-  sheet.classList.add("on");
+  sheetOnly("tfSheet");
   navPush("tafsir", closeTafsirNow);
   if(typeof fetch !== "function"){
     body.innerHTML = '<p class="hint warn">محتاج نت — التفسير بيتجاب من الإنترنت.</p>';
@@ -7244,6 +7306,175 @@ if($("qsInput")){
   });
 }
 
+/* ---------- one search across the app (offline) ---------- */
+var GS = { timer: 0, idx: null };
+function gsNorm(s){ return qsNorm(s); }
+function gsAdhList(){
+  var out = [];
+  if(typeof ADH_FULL === "undefined") return out;
+  ADH_FULL.o.forEach(function(k){
+    var cat = ADH_FULL.d[k] || {};
+    (cat.c || []).forEach(function(ch, ci){
+      (ch.i || []).forEach(function(item, ii){
+        out.push({k: k, cat: cat.n || k, h: ch.h || "", t: item.t || "", src: item.s || item.src || "", ci: ci, ii: ii});
+      });
+    });
+  });
+  return out;
+}
+function gsStories(){
+  var out = [];
+  function push(list, gi){
+    (list || []).forEach(function(st, i){
+      out.push({gi: gi, i: i, t: st.t || "", body: (st.p || []).join(" ")});
+    });
+  }
+  if(typeof STORIES_NB !== "undefined") push(STORIES_NB, 0);
+  if(typeof STORIES_Q !== "undefined") push(STORIES_Q, 1);
+  return out;
+}
+function gsHadiths(){
+  var out = [];
+  if(typeof HADITHS === "undefined") return out;
+  HADITHS.forEach(function(h, i){
+    out.push({i: i, n: h.n || "", t: h.t || "", c: h.c || "", r: h.r || ""});
+  });
+  return out;
+}
+function gsRow(label, text, onClick){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "qsRow";
+  var top = document.createElement("span"); top.className = "qsTop";
+  var nm = document.createElement("span"); nm.className = "qsName"; nm.textContent = label;
+  top.appendChild(nm);
+  b.appendChild(top);
+  var tx = document.createElement("span"); tx.className = "qsTxt";
+  tx.textContent = text;
+  b.appendChild(tx);
+  b.addEventListener("click", onClick);
+  return b;
+}
+function gsSection(box, title, count){
+  var head = document.createElement("p");
+  head.className = "lbl";
+  head.textContent = title + " — " + arNum(count);
+  box.appendChild(head);
+}
+function gsRun(q){
+  var box = $("gsResults"), cnt = $("gsCount");
+  if(!box) return;
+  var nq = gsNorm(q);
+  box.innerHTML = "";
+  if(cnt) cnt.textContent = "";
+  if(nq.length < 2) return;
+  var total = 0, LIM = 4;
+
+  /* Qur'an */
+  var qHits = [];
+  var idx = (typeof qsBuild === "function") ? qsBuild() : [];
+  for(var i=0;i<idx.length;i++){
+    if(idx[i][2].indexOf(nq) >= 0) qHits.push([idx[i][0], idx[i][1]]);
+    if(qHits.length >= 60) break;
+  }
+  if(qHits.length){
+    gsSection(box, "القرآن", qHits.length);
+    qHits.slice(0, LIM).forEach(function(h){
+      var s = h[0], a = h[1];
+      var txt = (QURAN[s-1][a-1] || "").slice(0, 120);
+      box.appendChild(gsRow("سورة " + SURAH_NAMES[s-1] + " · آية " + arNum(a), txt, function(){ openAt(s, a); }));
+    });
+    total += qHits.length;
+  }
+
+  /* Hadith */
+  var hHits = [];
+  gsHadiths().forEach(function(h){
+    var hay = gsNorm(h.t) + " " + gsNorm(h.n);
+    if(hay.indexOf(nq) >= 0) hHits.push(h);
+  });
+  if(hHits.length){
+    gsSection(box, "الأحاديث", hHits.length);
+    hHits.slice(0, LIM).forEach(function(h){
+      box.appendChild(gsRow(h.c + " · " + arNum(h.r), h.t.slice(0, 120), function(){ gsShowHadith(h); }));
+    });
+    total += hHits.length;
+  }
+
+  /* Stories */
+  var sHits = [];
+  gsStories().forEach(function(st){
+    if((gsNorm(st.t) + " " + gsNorm(st.body)).indexOf(nq) >= 0) sHits.push(st);
+  });
+  if(sHits.length){
+    gsSection(box, "القصص", sHits.length);
+    sHits.slice(0, LIM).forEach(function(st){
+      box.appendChild(gsRow(st.t, st.body.slice(0, 110), function(){
+        closeGs(); stOpen(); renderStStory(st.gi, st.i);
+      }));
+    });
+    total += sHits.length;
+  }
+
+  /* Adhkar */
+  var aHits = [];
+  gsAdhList().forEach(function(a){
+    if(gsNorm(a.t).indexOf(nq) >= 0) aHits.push(a);
+  });
+  if(aHits.length){
+    gsSection(box, "الأذكار", aHits.length);
+    aHits.slice(0, LIM).forEach(function(a){
+      box.appendChild(gsRow(a.cat + (a.h ? (" · " + a.h) : ""), a.t.slice(0, 110), function(){ gsShowDhikr(a); }));
+    });
+    total += aHits.length;
+  }
+
+  if(cnt) cnt.textContent = total ? (arNum(total) + " نتيجة") : "مفيش نتيجة";
+  if(!total){
+    var none = document.createElement("p");
+    none.className = "hint";
+    none.textContent = "مفيش حاجة فيها «" + q.trim() + "». جرّب كلمة أقصر أو من غير همزة.";
+    box.appendChild(none);
+  }
+}
+function gsShow(title, text, src){
+  var s = $("gsDetail"), body = $("gsBody");
+  if(!s || !body) return;
+  if($("gsTitle")) $("gsTitle").textContent = title;
+  body.innerHTML = "";
+  var p = document.createElement("p");
+  p.className = "tfText";
+  p.textContent = text;
+  body.appendChild(p);
+  if(src){
+    var q2 = document.createElement("p");
+    q2.className = "src";
+    q2.textContent = src;
+    body.appendChild(q2);
+  }
+  sheetOnly("gsDetail");
+}
+function gsShowHadith(h){
+  gsShow(h.c + " · حديث " + arNum(h.r), h.t, "المصدر: " + h.c + " — رقم " + arNum(h.r) + (h.n ? (" · " + h.n) : ""));
+}
+function gsShowDhikr(a){
+  gsShow(a.cat + (a.h ? (" · " + a.h) : ""), a.t, a.src ? ("المصدر: " + a.src) : "");
+}
+function closeGs(){
+  var s = $("gsDetail");
+  if(s) s.classList.remove("on");
+}
+if($("gsInput")){
+  $("gsInput").addEventListener("input", function(){
+    var v = this.value;
+    clearTimeout(GS.timer);
+    GS.timer = setTimeout(function(){ gsRun(v); }, 180);
+  });
+  $("gsInput").addEventListener("keydown", function(ev){
+    if(ev.key === "Enter" || ev.keyCode === 13){ clearTimeout(GS.timer); gsRun(this.value); this.blur(); }
+  });
+}
+if($("gsClose")) $("gsClose").addEventListener("click", closeGs);
+
 /* ---------- visitor name (optional, asked once) ---------- */
 function nmState(){ S.nm = S.nm || {}; return S.nm; }
 var nmSex = "";
@@ -7273,7 +7504,7 @@ function nmGreet(){
 }
 function nmOpen(){
   var s = $("nmSheet");
-  if(s) s.classList.add("on");
+  if(s) sheetOnly("nmSheet");
   var b = $("nmBack"); if(b) b.hidden = false;
   document.documentElement.classList.add("nmLock");
 }
@@ -7359,14 +7590,7 @@ function nmSaveName(){
   nmGreet();
   nmNote();
   nmReport(v, age);
-  if(age && age <= 12 && !kidsOn()){
-    nmKidAsk(age, v);
-    return;
-  }
-  nmClose();
-  if(v && age) toast("أهلاً يا " + v + " — " + arNum(age) + " سنة");
-  else if(v) toast("أهلاً يا " + v);
-  else toast("تمام — من غير اسم");
+  wlShow();
 }
 function nmKidAsk(age, name){
   var body = document.querySelector("#nmSheet .sheetBody");
@@ -7398,6 +7622,24 @@ if($("nmSex")) Array.prototype.forEach.call($("nmSex").querySelectorAll("button"
   b.addEventListener("click", function(){ nmSexSet(b.getAttribute("data-v")); });
 });
 if($("nmSave")) $("nmSave").addEventListener("click", nmSaveName);
+function wlShow(){
+  var w = $("wlScreen");
+  if(!w) return;
+  var nm = nmName();
+  if($("wlHello")) $("wlHello").textContent = "أهلاً بيك في رفيق" + (nm ? (" يا " + nm) : "");
+  w.hidden = false;
+  document.documentElement.classList.add("nmLock");
+}
+function wlDone(){
+  var w = $("wlScreen");
+  if(w) w.hidden = true;
+  S.wl = 1; persist();
+  document.documentElement.classList.remove("nmLock");
+  var age = nmState().age;
+  if(age && age <= 12 && !kidsOn()){ nmKidAsk(age, nmName()); return; }
+  nmClose();
+}
+if($("wlGo")) $("wlGo").addEventListener("click", wlDone);
 if($("nmEdit")) $("nmEdit").addEventListener("click", function(){ nmPrefill(); nmOpen(); });
 if($("nmInput")) $("nmInput").addEventListener("keydown", function(ev){
   if(ev.key === "Enter" || ev.keyCode === 13){ ev.preventDefault(); nmSaveName(); }
@@ -7469,7 +7711,7 @@ function bkShow(st, meta){
   safe.textContent = "إلغاء — سيبي اللي عندي زي ما هو";
   safe.addEventListener("click", bkClose);
   body.appendChild(safe);
-  $("bkSheet").classList.add("on");
+  sheetOnly("bkSheet");
 }
 function bkRead(file){
   if($("bkNote")) $("bkNote").textContent = "";
@@ -8305,6 +8547,17 @@ function init(){
     if(n !== dk){ dk = n; renderDua(); renderHadith(); renderAdh(); renderSadaqa(); renderHifz(); renderMonths(); renderHijri(); applySeason(); loadPrayers(); }
   }, 30000);
 }
+
+/* keep the sheet backdrop in sync with every open/close path */
+(function(){
+  function boot(){
+    if(typeof MutationObserver !== "function") return;
+    var mo = new MutationObserver(function(){ sheetBackSync(); });
+    document.querySelectorAll(".sheet").forEach(function(s){ mo.observe(s, {attributes: true, attributeFilter: ["class"]}); });
+    sheetBackSync();
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
 
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
 else init();
