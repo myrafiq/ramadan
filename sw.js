@@ -1,7 +1,8 @@
 /* رمضان ١٤٤٨ — service worker */
-const VERSION = "ramadan-v80";
+const VERSION = "ramadan-v81";
 /* كاش التفسير منفصل وما بيتمسحش مع تحديث النسخة — عشان ما نضيّعش تنزيل المستخدم */
 const TAFSIR_CACHE = "rafiq-tafsir-v1";
+const HADITH_CACHE = "rafiq-hadith-v1";
 const CORE = [
   "./index.html",
   "./manifest.json",
@@ -29,7 +30,7 @@ self.addEventListener("activate", (e) => {
     caches.keys()
       // بنمسح نسخ التطبيق القديمة بس، وكاش التفسير بيفضل
       .then((keys) => Promise.all(
-        keys.filter((k) => k !== VERSION && k.indexOf("rafiq-tafsir") !== 0).map((k) => caches.delete(k))
+        keys.filter((k) => k !== VERSION && k.indexOf("rafiq-tafsir") !== 0 && k.indexOf("rafiq-hadith") !== 0).map((k) => caches.delete(k))
       ))
       .then(() => self.clients.claim())
   );
@@ -40,8 +41,8 @@ function timeout(ms) {
 }
 
 /* ملف تفسير سورة: من كاش التفسير الأول، وبعدها النت ونحفظه */
-function tafsirFetch(req) {
-  return caches.open(TAFSIR_CACHE).then((c) =>
+function dataFetch(req, name) {
+  return caches.open(name).then((c) =>
     c.match(req).then((hit) => {
       if (hit) return hit;
       return fetch(req).then((res) => {
@@ -80,9 +81,13 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  // التفسير: كاش دائم مستقل عن نسخة التطبيق
+  // التفسير والحديث: كاش دائم مستقل عن نسخة التطبيق
   if (url.origin === self.location.origin && /\/tafsir\/\d+\.json$/.test(url.pathname)) {
-    e.respondWith(tafsirFetch(req));
+    e.respondWith(dataFetch(req, TAFSIR_CACHE));
+    return;
+  }
+  if (url.origin === self.location.origin && /\/hadith\/[a-z]+\/\d+\.json$/.test(url.pathname)) {
+    e.respondWith(dataFetch(req, HADITH_CACHE));
     return;
   }
 
