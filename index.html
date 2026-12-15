@@ -1008,6 +1008,11 @@ html.rlight .rdBar button.on{color:#5a3f14;border-color:rgba(150,110,40,.45)}
 .tfPlayRow{padding:10px 14px 0}
 .tfPlayRow button{width:100%}
 
+/* sheets sit above the bottom nav, and above the floating player when it is on */
+.sheet{bottom:var(--navH, 0px)}
+body.mpOn .sheet{bottom:calc(var(--navH, 0px) + var(--mpH, 84px) + 10px)}
+body.mpOn .sheetBody{padding-bottom:10px}
+
 /* ================= day (light) theme: whole app ================= */
 /* top alert banner: it kept its dark navy background in day mode, so its dark text vanished */
 html.rlight .banner{background:linear-gradient(180deg,#fff8ea,#fdf1dc);border-color:rgba(138,90,30,.34);box-shadow:0 12px 30px rgba(90,60,20,.16)}
@@ -2072,7 +2077,10 @@ html.rlight #tsChips button.on{background:rgba(160,120,50,.20);border-color:rgba
       <div class="chips" id="memMode">
         <button type="button" data-m="first" class="on">غطّي أول كلمة</button>
         <button type="button" data-m="half">غطّي نص الآية</button>
+        <button type="button" data-m="all">غطّي الآية كلها</button>
       </div>
+      <div class="prog"><b id="memProgSurah">—</b><span id="memProgJuz">—</span></div>
+      <div class="bar"><i id="memProgBar" style="width:0%"></i></div>
       <div class="due" id="memDue"></div>
       <div id="memVerses"></div>
       <div class="rowBtns" style="margin-top:12px">
@@ -2080,6 +2088,20 @@ html.rlight #tsChips button.on{background:rgba(160,120,50,.20);border-color:rgba
         <button class="subBtn" id="memReviewed" type="button">راجعتها النهاردة</button>
       </div>
       <p class="hint">دوسي على أي آية تتفتح وتتأكدي من نفسك. السور اللي بقالها ٣ أيام من غير مراجعة بتطلعلك فوق.</p>
+    </section>
+
+    <section class="card" id="memTestCard">
+      <div class="chead" style="margin-bottom:8px">
+        <h2><span class="dot"></span>كمّلي الآية</h2>
+        <span class="hint" style="margin:0" id="mtCount"></span>
+      </div>
+      <p class="hint" style="margin:0 0 10px">بنجيب آية من السورة اللي فوق، بنوريك أولها، وإنتي تكمّلي الباقي في سرك وبعدين تتأكدي.</p>
+      <p class="memVerse masked" id="mtShow"></p>
+      <div class="rowBtns">
+        <button class="subBtn" id="mtReveal" type="button">ورّيني الباقي</button>
+        <button class="mainBtn" id="mtNext" type="button">آية تانية</button>
+      </div>
+    </section>
     </section>
   </section>
 
@@ -5315,7 +5337,7 @@ function swipeInit(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 69;
+var APP_VER = 70;
 var APP_URL = "https://talabat-ahmed-cic.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -6184,6 +6206,9 @@ function mpSync(){
   var on = !!(audioActive && audioSurah && QURAN[audioSurah - 1]);
   el.hidden = !on;
   document.body.classList.toggle("mpOn", on);
+  if(on && el.offsetHeight){
+    document.documentElement.style.setProperty("--mpH", el.offsetHeight + "px");
+  }
   if(!on) return;
   var arr = QURAN[audioSurah - 1];
   $("mpName").textContent = "سورة " + msSurahName(audioSurah);
@@ -7425,9 +7450,58 @@ function memSurah(){
 }
 function maskVerse(t, mode){
   var w = t.split(" ");
+  if(mode === "all") return "…";
   if(w.length < 3) return "… " + w[w.length-1];
   if(mode === "half") return "… " + w.slice(Math.ceil(w.length/2)).join(" ");
   return "… " + w.slice(1).join(" ");
+}
+function memProg(){
+  var s = memSurah(), st = memState();
+  var j = Number(S.memJuz) || 30;
+  var jz = (typeof JUZ !== "undefined" && JUZ[j-1]) ? JUZ[j-1] : null;
+  var list = (jz && jz.s) ? jz.s : [];
+  var done = 0;
+  list.forEach(function(n){ if(st[n] && st[n].done) done++; });
+  var su = st[s] || {};
+  var line = "الجزء " + arNum(j) + ": " + arNum(done) + " من " + arNum(list.length) + " سورة";
+  var pct = list.length ? Math.round(done / list.length * 100) : 0;
+  if($("memProgSurah")) $("memProgSurah").textContent = "سورة " + SURAH_NAMES[s-1];
+  if($("memProgJuz")) $("memProgJuz").textContent = line;
+  if($("memProgBar")) $("memProgBar").style.width = pct + "%";
+  var note = $("memSurahNote");
+  if(!note){
+    note = document.createElement("p");
+    note.className = "hint"; note.id = "memSurahNote";
+    var host = $("memProgBar");
+    if(host && host.parentElement) host.parentElement.insertAdjacentElement("afterend", note);
+  }
+  if(note){
+    if(su.done) note.textContent = "السورة دي متسجلة محفوظة" + (su.last ? (" — آخر مراجعة قبل " + arNum(daysSince(su.last)) + " يوم") : "") + ".";
+    else note.textContent = "السورة دي لسه مش متسجلة محفوظة — لما تخلصيها دوسي «حفظتها».";
+  }
+}
+var mtCur = null;
+function mtPick(){
+  var s = memSurah(), arr = QURAN[s-1];
+  if(!arr || !arr.length) return;
+  var i = Math.floor(Math.random() * arr.length);
+  mtCur = {s: s, a: i + 1, shown: false};
+  mtRender();
+}
+function mtRender(){
+  var box = $("mtShow");
+  if(!box || !mtCur) return;
+  var t = QURAN[mtCur.s-1][mtCur.a-1] || "";
+  var w = t.split(" ");
+  var cut = Math.max(2, Math.ceil(w.length / 3));
+  if(mtCur.shown){
+    box.textContent = t;
+    box.classList.remove("masked");
+  } else {
+    box.textContent = w.slice(0, cut).join(" ") + " …";
+    box.classList.add("masked");
+  }
+  if($("mtCount")) $("mtCount").textContent = "سورة " + SURAH_NAMES[mtCur.s-1] + " · آية " + arNum(mtCur.a);
 }
 function renderMemDue(){
   var st = memState(), due = [];
@@ -7474,6 +7548,8 @@ function renderMem(){
   fillJuzSelect();
   fillSurahSelect();
   renderMemDue();
+  memProg();
+  if(!mtCur) mtPick(); else mtRender();
   var s = memSurah();
   var verses = QURAN[s-1];
   var cont = $("memVerses");
@@ -7500,6 +7576,7 @@ function memMark(kind){
   st[s].last = todayKey();
   persist();
   renderMemDue();
+  memProg();
   renderHifz();
   toast(kind === "done" ? "ربنا يثبتك" : "اتسجلت المراجعة");
 }
@@ -7865,7 +7942,19 @@ function init(){
       renderMem();
     });
   });
+  function setNavH(){
+    var n = $("nav");
+    if(n && n.offsetHeight) document.documentElement.style.setProperty("--navH", n.offsetHeight + "px");
+  }
+  setNavH();
+  window.addEventListener("resize", setNavH);
+  setTimeout(setNavH, 600);
   $("memDone").addEventListener("click", function(){ memMark("done"); });
+  if($("mtReveal")) $("mtReveal").addEventListener("click", function(){
+    if(!mtCur){ mtPick(); return; }
+    mtCur.shown = true; mtRender();
+  });
+  if($("mtNext")) $("mtNext").addEventListener("click", mtPick);
   $("memReviewed").addEventListener("click", function(){ memMark("review"); });
   $("qzNext").addEventListener("click", function(){ if(qzIdx && qzIdx % qzList.length === 0){ renderQuiz(true); } else { renderQuiz(false); } });
   $("listenRepeat").addEventListener("click", function(){
