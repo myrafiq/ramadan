@@ -1,5 +1,5 @@
 /* رمضان ١٤٤٨ — service worker */
-const VERSION = "ramadan-v83";
+const VERSION = "ramadan-v84";
 /* كاش التفسير منفصل وما بيتمسحش مع تحديث النسخة — عشان ما نضيّعش تنزيل المستخدم */
 const TAFSIR_CACHE = "rafiq-tafsir-v1";
 const HADITH_CACHE = "rafiq-hadith-v1";

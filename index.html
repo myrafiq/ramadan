@@ -5524,7 +5524,7 @@ function swipeInit(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 83;
+var APP_VER = 84;
 var APP_URL = "https://myrafiq.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -5713,6 +5713,10 @@ function showPage(name){
   navPush("page-" + name, function(){ showPageNow(prev, true); });
 }
 function showPageNow(name, keepScroll){
+  var wl = $("wlScreen");
+  if(name && (!wl || wl.hidden)){
+    try{ if(S.last !== name){ S.last = name; persist(); } }catch(e){}
+  }
   var prev = curPageName();
   if(prev && prev !== name) pageScroll[prev] = window.pageYOffset || document.documentElement.scrollTop || 0;
   var pages = document.querySelectorAll(".page");
@@ -8091,7 +8095,15 @@ function wlDone(){
   S.wl = 1; persist();
   document.documentElement.classList.remove("nmLock");
   if(first) nmVisit();
+  /* رجّع المكان اللي كان فيه قبل ما يقفل التطبيق */
+  try{
+    var last = S.last;
+    if(last && document.getElementById("page-" + last) && curPageName() !== last) showPageNow(last, true);
+  }catch(e){}
 }
+if($("wlScreen")) $("wlScreen").addEventListener("click", function(ev){
+  if(ev.target === this) wlDone();
+});
 if($("wlName")){
   $("wlName").addEventListener("input", wlHeading);
   $("wlName").addEventListener("keydown", function(ev){
@@ -8930,7 +8942,7 @@ function init(){
   setTimeout(setNavH, 600);
   nmGreet();
   /* welcome once, for everyone, with nothing to fill in */
-  if(!S.wl){ wlShow(); }
+  wlShow();   /* كل فتحة، ومعاها الاسم لو محفوظ */
   $("memDone").addEventListener("click", function(){ memMark("done"); });
   if($("mtReveal")) $("mtReveal").addEventListener("click", function(){
     if(!mtCur){ mtPick(); return; }
