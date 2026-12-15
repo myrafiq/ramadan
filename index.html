@@ -7030,7 +7030,13 @@ function renderHdList(){
     if(!q) return true;
     return (h.t + " " + h.n + " " + h.c).indexOf(q) >= 0;
   });
-  $("hdSub").textContent = arNum(list.length) + " حديث";
+  $("hdSub").textContent = arNum(list.length) + " حديث" + (hdFilter ? (" · " + hdFilter) : "");
+  /* keep the chips in step with the filter actually in use */
+  var chips = document.querySelectorAll("#hdChips button");
+  for(var ci=0; ci<chips.length; ci++){
+    var cv = chips[ci].getAttribute("data-c") || "";
+    chips[ci].classList.toggle("on", cv === hdFilter);
+  }
 
   if(!list.length){
     var e = document.createElement("p");
