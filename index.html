@@ -2335,8 +2335,7 @@ html.rlight #tsChips button.on{background:rgba(160,120,50,.20);border-color:rgba
 <div class="wlWrap" id="wlScreen" hidden>
   <div class="wlCard">
     <p class="wlMoon" aria-hidden="true">☾</p>
-    <h2 id="wlHello">أهلاً بيك</h2>
-    <button class="mainBtn" id="wlGo" type="button">يلا نبدأ</button>
+    <h2 id="wlHello">أهلاً بيك في رفيق</h2>
   </div>
 </div>
 <div class="sheet" id="bkSheet">
@@ -5546,7 +5545,7 @@ function swipeInit(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 91;
+var APP_VER = 92;
 /* الأنبياء اللي مكنوش في القصص: نضيفهم على نفس القايمة */
 if(typeof STORIES_MISS !== "undefined" && typeof STORIES_NB !== "undefined") STORIES_NB = STORIES_NB.concat(STORIES_MISS);
 if(typeof SIRA_EXTRA !== "undefined" && typeof SIRA_REL !== "undefined") SIRA_REL = SIRA_REL.concat(SIRA_EXTRA);
@@ -8072,11 +8071,9 @@ function nmGreet(){
   if(hl && hl.getAttribute("data-plain") === "1") hl.textContent = nm ? ("أهلاً بيك يا " + nm) : "أهلاً بيك";
 }
 function wlHeading(){
-  /* بالاسم لو فيه اسم محفوظ، ومن غيره «أهلاً بيك» بس */
+  /* نص ثابت — مفيش اسم على الكارت */
   var h = $("wlHello");
-  if(!h) return;
-  var nm = nmName();
-  h.textContent = nm ? ("أهلاً بيك يا " + nm) : "أهلاً بيك";
+  if(h) h.textContent = "أهلاً بيك في رفيق";
 }
 function nmClose(){
   var b = $("nmBack"); if(b) b.hidden = true;
@@ -8111,9 +8108,9 @@ function wlShow(){
   wlHeading();
   w.hidden = false;
   document.documentElement.classList.add("nmLock");
-  /* الكارت بيفضل لحد ما الزر يتدوس — والمؤقت احتياطي ٨ ثواني بس */
+  /* الكارت بيقفل لوحده بعد ٤ ثواني، وأي لمسة بتقفله فورًا */
   try{ if(wlTimer) clearTimeout(wlTimer); }catch(e){}
-  wlTimer = setTimeout(wlDone, 8000);
+  wlTimer = setTimeout(wlDone, 4000);
 }
 function wlDone(){
   try{ if(wlTimer){ clearTimeout(wlTimer); wlTimer = 0; } }catch(e){}
@@ -8129,11 +8126,9 @@ function wlDone(){
     if(last && document.getElementById("page-" + last) && curPageName() !== last) showPageNow(last, true);
   }catch(e){}
 }
-/* اللمس على الكارت مش بيقفله — الزر بس */
-if($("wlGo")) $("wlGo").addEventListener("click", function(ev){
-  if(ev && ev.stopPropagation) ev.stopPropagation();
-  wlDone();
-});
+/* أي لمسة على الكارت بتقفله فورًا */
+if($("wlScreen")) $("wlScreen").addEventListener("click", function(){ wlDone(); });
+if($("wlScreen")) $("wlScreen").addEventListener("touchstart", function(){ wlDone(); }, {passive: true});
 if($("nmSetSave")) $("nmSetSave").addEventListener("click", function(){
   var v = nmSetName($("nmSet") ? $("nmSet").value : "");
   toast(v ? ("الاسم اتحفظ: " + v) : "الاسم اتشال — هنناديك من غير اسم");
