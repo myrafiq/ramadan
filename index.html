@@ -1061,6 +1061,10 @@ html.rlight .hdIsnad{color:#5a462c;background:#f7f0e0;border-color:rgba(120,90,4
 .ryBook span{font-size:12px;opacity:.7;white-space:nowrap}
 .ryBab{margin:14px 0 6px;font-size:13px;font-weight:600;opacity:.85}
 
+/* welcome name field */
+.wlName{margin:10px 0 6px}
+.wlHint{font-size:12px;opacity:.66;margin:0 0 10px;line-height:1.6}
+
 /* ================= day (light) theme: whole app ================= */
 /* top alert banner: it kept its dark navy background in day mode, so its dark text vanished */
 html.rlight .banner{background:linear-gradient(180deg,#fff8ea,#fdf1dc);border-color:rgba(138,90,30,.34);box-shadow:0 12px 30px rgba(90,60,20,.16)}
@@ -1997,6 +2001,18 @@ html.rlight #tsChips button.on{background:rgba(160,120,50,.20);border-color:rgba
         </div>
         <p class="hint" id="qyNote">الثلث الأخير من الليل، محسوب من المغرب للفجر. بيظهر في لستة التنبيهات اللي فوق.</p>
       </div>
+      <div class="setRow setCol">
+        <div>
+          <b>اسمك</b>
+          <p class="hint">اختياري، وبيتحفظ على جهازك بس. لو فاضي بنناديك من غير اسم.</p>
+        </div>
+        <input id="nmSet" class="qsIn" type="text" placeholder="اسمك (اختياري)" autocomplete="off" maxlength="24" aria-label="اسمك (اختياري)">
+        <div class="rowBtns" style="margin-top:8px">
+          <button class="notifBtn" id="nmSetSave" type="button">احفظ الاسم</button>
+          <button class="subBtn" id="nmSetClear" type="button">امسح الاسم</button>
+        </div>
+        <p class="hint" id="nmSetNote">—</p>
+      </div>
       <div class="setRow setCol" id="installCard" style="display:none">
         <div>
           <b>تثبيت التطبيق</b>
@@ -2320,6 +2336,8 @@ html.rlight #tsChips button.on{background:rgba(160,120,50,.20);border-color:rgba
     <p class="wlMoon" aria-hidden="true">☾</p>
     <h2 id="wlHello">أهلاً بيك في رفيق</h2>
     <p class="wlLine">القرآن والأذكار ومواقيت الصلاة والتحفيظ — كلهم في مكان واحد، وشغالين من غير نت.</p>
+    <input id="wlName" class="qsIn wlName" type="text" placeholder="اسمك (اختياري)" autocomplete="off" maxlength="24" aria-label="اسمك (اختياري)">
+    <p class="hint wlHint">الاسم اختياري وبيفضل على جهازك بس — مفيش حساب ومفيش حاجة بتتبعت.</p>
     <button class="mainBtn" id="wlGo" type="button">يلا نبدأ</button>
   </div>
 </div>
@@ -5497,7 +5515,7 @@ function swipeInit(){
 }
 
 /* ---------- app version + share ---------- */
-var APP_VER = 81;
+var APP_VER = 82;
 var APP_URL = "https://myrafiq.github.io/ramadan/";
 function renderAbout(){
   var v = $("appVer");
@@ -5708,7 +5726,7 @@ function showPageNow(name, keepScroll){
   if(name === "names"){ renderNames(); }
   if(name === "mem"){ renderMem(); }
   if(name === "aware"){ renderAware(); }
-  if(name === "more"){ tfStatus(); ryStatus(); }
+  if(name === "more"){ tfStatus(); ryStatus(); nmNote(); }
   if(name === "zakat"){ renderZakat(); renderFk(); renderSadaqa(); }
   if(name === "khatma"){ renderKhatmaPlan(); }
   if(name === "know"){ renderFact(); renderKnowQuiz(); }
@@ -7917,12 +7935,41 @@ if($("gsClose")) $("gsClose").addEventListener("click", closeGs);
 
 /* ---------- welcome screen (no registration at all) ---------- */
 function nmState(){ S.nm = S.nm || {}; return S.nm; }
-function nmName(){ return ""; }
+function nmName(){
+  var n = nmState();
+  return (n.v && String(n.v).replace(/\s+/g, " ").trim()) ? String(n.v).replace(/\s+/g, " ").trim() : "";
+}
+function nmSetName(raw){
+  var v = String(raw == null ? "" : raw).replace(/\s+/g, " ").trim().slice(0, 24);
+  var n = nmState();
+  if(v){ n.v = v; } else { delete n.v; }
+  persist();
+  nmGreet();
+  nmNote();
+  return v;
+}
+function nmNote(){
+  var el = $("nmSetNote");
+  if(el) el.textContent = nmName() ? ("الاسم المحفوظ: " + nmName()) : "مفيش اسم محفوظ.";
+  var inp = $("nmSet");
+  if(inp && document.activeElement !== inp) inp.value = nmName();
+}
 function nmGreet(){
+  var nm = nmName();
   var el = $("hello");
-  if(el){ el.hidden = true; el.textContent = ""; }
+  if(el){
+    if(nm){ el.textContent = "أهلاً يا " + nm; el.hidden = false; }
+    else { el.hidden = true; el.textContent = ""; }
+  }
   var hl = $("headline");
-  if(hl && hl.getAttribute("data-plain") === "1") hl.textContent = "أهلاً بيك";
+  if(hl && hl.getAttribute("data-plain") === "1") hl.textContent = nm ? ("أهلاً بيك يا " + nm) : "أهلاً بيك";
+}
+function wlHeading(){
+  var nm = "";
+  var inp = $("wlName");
+  if(inp) nm = String(inp.value || "").replace(/\s+/g, " ").trim();
+  var h = $("wlHello");
+  if(h) h.textContent = nm ? ("أهلاً بيك يا " + nm) : "أهلاً بيك في رفيق";
 }
 function nmClose(){
   var b = $("nmBack"); if(b) b.hidden = true;
@@ -7942,7 +7989,9 @@ function nmVisit(){
   try{
     var changed = false;
     if(S.nm && typeof S.nm === "object"){
-      if("v" in S.nm || "age" in S.nm || "sex" in S.nm || "asked" in S.nm){ S.nm = {}; changed = true; }
+      if("age" in S.nm || "sex" in S.nm || "asked" in S.nm){
+        delete S.nm.age; delete S.nm.sex; delete S.nm.asked; changed = true;
+      }
     }
     if(S.regq){ S.regq = []; changed = true; }
     if(changed) persist();
@@ -7951,10 +8000,15 @@ function nmVisit(){
 function wlShow(){
   var w = $("wlScreen");
   if(!w) return;
+  var inp = $("wlName");
+  if(inp) inp.value = nmName();
+  wlHeading();
   w.hidden = false;
   document.documentElement.classList.add("nmLock");
 }
 function wlDone(){
+  var inp = $("wlName");
+  if(inp) nmSetName(inp.value);
   var w = $("wlScreen");
   if(w) w.hidden = true;
   var first = !S.wl;
@@ -7962,6 +8016,23 @@ function wlDone(){
   document.documentElement.classList.remove("nmLock");
   if(first) nmVisit();
 }
+if($("wlName")){
+  $("wlName").addEventListener("input", wlHeading);
+  $("wlName").addEventListener("keydown", function(ev){
+    if(ev.key === "Enter" || ev.keyCode === 13){ ev.preventDefault(); wlDone(); }
+  });
+}
+if($("nmSetSave")) $("nmSetSave").addEventListener("click", function(){
+  var v = nmSetName($("nmSet") ? $("nmSet").value : "");
+  toast(v ? ("الاسم اتحفظ: " + v) : "الاسم اتشال — هنناديك من غير اسم");
+});
+if($("nmSetClear")) $("nmSetClear").addEventListener("click", function(){
+  nmSetName("");
+  toast("الاسم اتشال");
+});
+if($("nmSet")) $("nmSet").addEventListener("keydown", function(ev){
+  if(ev.key === "Enter" || ev.keyCode === 13){ ev.preventDefault(); nmSetName($("nmSet").value); }
+});
 if($("wlGo")) $("wlGo").addEventListener("click", wlDone);
 
 
