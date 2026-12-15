@@ -1044,6 +1044,12 @@ body.sheetOpen #nav{opacity:1;background:var(--bg);backdrop-filter:none;-webkit-
 html.rlight .sheetBack{background:rgba(38,26,12,.42)}
 html.rlight body.sheetOpen #nav{background:#f5edde}
 
+/* isnad / matn */
+.isnadBtn{display:inline-block;margin:2px 0 6px;background:transparent;border:1px solid var(--line);color:var(--gold2);border-radius:9px;padding:4px 9px;font-family:inherit;font-size:11.5px;cursor:pointer}
+.hdIsnad{font-size:12.5px;line-height:1.9;color:var(--mut);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 8px}
+html.rlight .isnadBtn{color:#7a5a26;border-color:rgba(120,90,40,.25)}
+html.rlight .hdIsnad{color:#5a462c;background:#f7f0e0;border-color:rgba(120,90,40,.18)}
+
 /* ================= day (light) theme: whole app ================= */
 /* top alert banner: it kept its dark navy background in day mode, so its dark text vanished */
 html.rlight .banner{background:linear-gradient(180deg,#fff8ea,#fdf1dc);border-color:rgba(138,90,30,.34);box-shadow:0 12px 30px rgba(90,60,20,.16)}
@@ -6918,6 +6924,68 @@ function dayHadith(){
   }
   return HADITHS[dayIndex() % HADITHS.length];
 }
+/* ---------- split isnad (chain) from matn (wording) ---------- */
+var HD_MATN_MARKS = ["رسول الله", "النبي", "نبي الله"];
+function hdNormMap(s){
+  var norm = "", map = [], i = 0, n = s.length;
+  while(i < n){
+    var c = s.charAt(i), code = c.charCodeAt(0), add = "";
+    if(code === 0x0627 || code === 0x0622 || code === 0x0623 || code === 0x0625 || code === 0x0671) add = "ا";
+    else if(code === 0x0649 || code === 0x0626) add = "ي";
+    else if(code === 0x0629) add = "ه";
+    else if(code === 0x0624) add = "و";
+    else if(code === 0x0640) add = "";
+    else if((code >= 0x0610 && code <= 0x061A) || (code >= 0x064B && code <= 0x065F) || code === 0x0670 ||
+            (code >= 0x06D6 && code <= 0x06ED) || (code >= 0x08D3 && code <= 0x08FF)) add = "";
+    else if(code === 0x20) add = " ";
+    else if(code >= 0x0621 && code <= 0x064A) add = c;
+    else add = "";
+    for(var k=0;k<add.length;k++){ norm += add.charAt(k); map.push(i); }
+    i++;
+  }
+  return {n: norm, map: map};
+}
+function splitHadith(txt){
+  var s = String(txt || "");
+  var m = hdNormMap(s), norm = m.n;
+  var best = -1;
+  for(var i=0;i<HD_MATN_MARKS.length;i++){
+    var mk = HD_MATN_MARKS[i], from = 0, idx;
+    while((idx = norm.indexOf(mk, from)) >= 0){
+      var before = norm.slice(Math.max(0, idx - 26), idx);
+      if(/(قال|قالت|يقول|ان|عن|ذكر|سمعت)\s*$/.test(before) && idx > best) best = idx;
+      from = idx + mk.length;
+    }
+  }
+  if(best < 0) return {isnad: "", matn: s, split: false};
+  var cut = m.map[best];
+  if(cut <= 30 || cut > s.length - 20) return {isnad: "", matn: s, split: false};
+  return {isnad: s.slice(0, cut).replace(/\s+$/, ""), matn: s.slice(cut), split: true};
+}
+function hdFill(host, txt){
+  var sp = splitHadith(txt);
+  var matn = document.createElement("p");
+  matn.className = "hdT";
+  matn.textContent = sp.matn;
+  host.appendChild(matn);
+  if(!sp.split) return;
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "isnadBtn";
+  btn.textContent = "الإسناد (سلسلة الرواة)";
+  btn.setAttribute("aria-expanded", "false");
+  var chain = document.createElement("p");
+  chain.className = "hdIsnad";
+  chain.hidden = true;
+  chain.textContent = sp.isnad;
+  btn.addEventListener("click", function(){
+    chain.hidden = !chain.hidden;
+    btn.setAttribute("aria-expanded", chain.hidden ? "false" : "true");
+  });
+  host.appendChild(btn);
+  host.appendChild(chain);
+}
+
 function renderHadith(){
   if(typeof HADITHS === "undefined" || !HADITHS.length) return;
   var h = dayHadith();
@@ -6963,10 +7031,7 @@ function renderHdList(){
   list.slice(0, hdShown).forEach(function(h){
     var d = document.createElement("div");
     d.className = "hdItem";
-    var p = document.createElement("p");
-    p.className = "hdT";
-    p.textContent = h.t;
-    d.appendChild(p);
+    hdFill(d, h.t);
     var s = document.createElement("p");
     s.className = "src";
     s.textContent = hadithSrc(h);
@@ -7436,15 +7501,19 @@ function gsRun(q){
     box.appendChild(none);
   }
 }
-function gsShow(title, text, src){
+function gsShow(title, text, src, split){
   var s = $("gsDetail"), body = $("gsBody");
   if(!s || !body) return;
   if($("gsTitle")) $("gsTitle").textContent = title;
   body.innerHTML = "";
-  var p = document.createElement("p");
-  p.className = "tfText";
-  p.textContent = text;
-  body.appendChild(p);
+  if(split){
+    hdFill(body, text);
+  } else {
+    var p = document.createElement("p");
+    p.className = "tfText";
+    p.textContent = text;
+    body.appendChild(p);
+  }
   if(src){
     var q2 = document.createElement("p");
     q2.className = "src";
@@ -7454,7 +7523,7 @@ function gsShow(title, text, src){
   sheetOnly("gsDetail");
 }
 function gsShowHadith(h){
-  gsShow(h.c + " · حديث " + arNum(h.r), h.t, "المصدر: " + h.c + " — رقم " + arNum(h.r) + (h.n ? (" · " + h.n) : ""));
+  gsShow(h.c + " · حديث " + arNum(h.r), h.t, "المصدر: " + h.c + " — رقم " + arNum(h.r) + (h.n ? (" · " + h.n) : ""), true);
 }
 function gsShowDhikr(a){
   gsShow(a.cat + (a.h ? (" · " + a.h) : ""), a.t, a.src ? ("المصدر: " + a.src) : "");
@@ -7569,6 +7638,52 @@ function nmErr(msg){
   if(!msg){ e.hidden = true; e.textContent = ""; return; }
   e.hidden = false; e.textContent = msg;
 }
+/* ---------- registration delivery (dormant until REG_ENDPOINT is set) ---------- */
+var REG_ENDPOINT = "";   /* put the Google Sheet web-app URL here when it exists */
+var regBusy = false;
+function regQueue(){ S.regq = S.regq || []; return S.regq; }
+function regEnqueue(rec){
+  var q = regQueue();
+  q.push(rec);
+  if(q.length > 50) q.splice(0, q.length - 50);
+  persist();
+}
+function regFlush(){
+  if(!REG_ENDPOINT || regBusy) return;
+  if(typeof fetch !== "function") return;
+  var q = regQueue();
+  if(!q.length) return;
+  regBusy = true;
+  var rec = q[0];
+  fetch(REG_ENDPOINT, {
+    method: "POST",
+    headers: {"Content-Type": "text/plain;charset=utf-8"},
+    body: JSON.stringify(rec)
+  }).then(function(r){
+    if(!r.ok) throw new Error("http " + r.status);
+    q.shift();
+    persist();
+    regBusy = false;
+    if(q.length) setTimeout(regFlush, 250);
+  }).catch(function(){
+    rec.tries = (rec.tries || 0) + 1;
+    persist();
+    regBusy = false;
+  });
+}
+function regSubmit(v, age, sex){
+  regEnqueue({
+    n: v,
+    a: age,
+    s: sex,
+    ts: new Date().toISOString(),
+    v: (typeof APP_VER !== "undefined" ? APP_VER : 0)
+  });
+  regFlush();
+}
+window.addEventListener("online", regFlush);
+document.addEventListener("visibilitychange", function(){ if(!document.hidden) regFlush(); });
+
 function nmSaveName(){
   var el = $("nmInput");
   var v = el ? String(el.value || "").replace(/\s+/g, " ").trim().slice(0, 24) : "";
@@ -7588,6 +7703,7 @@ function nmSaveName(){
   nmGreet();
   nmNote();
   nmReport();
+  regSubmit(v, age, nmSex);
   wlShow();
 }
 function nmKidAsk(age, name){
@@ -8463,6 +8579,7 @@ function init(){
   nmAskOnce();
   /* welcome once for people who registered before the welcome screen existed */
   if(nmState().asked && !S.wl){ wlShow(); }
+  setTimeout(regFlush, 1500);
   $("memDone").addEventListener("click", function(){ memMark("done"); });
   if($("mtReveal")) $("mtReveal").addEventListener("click", function(){
     if(!mtCur){ mtPick(); return; }
