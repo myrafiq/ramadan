@@ -6959,6 +6959,18 @@ function splitHadith(txt){
   }
   if(best < 0) return {isnad: "", matn: s, split: false};
   var cut = m.map[best];
+  /* keep the honourific with the chain, so the matn starts with his words, not with "رسول الله ﷺ:" */
+  var hon = norm.indexOf("صلي الله عليه وسلم", best);
+  if(hon >= 0 && hon - best < 40){
+    var after = hon + "صلي الله عليه وسلم".length;
+    if(after < m.map.length) cut = m.map[after] + 1;
+    /* skip the punctuation that follows the honourific */
+    while(cut < s.length && /[\s:،.»"\u061B\u061F-]/.test(s.charAt(cut))) cut++;
+    /* and skip a stray "قال" so the matn opens with his words */
+    var rest = hdNormMap(s.slice(cut, cut + 12)).n.replace(/^\s+/, "");
+    if(rest.indexOf("قال") === 0) cut += 4;
+    while(cut < s.length && /[\s:،.»"\u061B\u061F-]/.test(s.charAt(cut))) cut++;
+  }
   if(cut <= 30 || cut > s.length - 20) return {isnad: "", matn: s, split: false};
   return {isnad: s.slice(0, cut).replace(/\s+$/, ""), matn: s.slice(cut), split: true};
 }
