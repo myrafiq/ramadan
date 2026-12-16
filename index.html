@@ -6164,20 +6164,20 @@ function renderMonths(){
 var QDC_API = "https://api.qurancdn.com/api/qdc/audio/reciters/";
 var MQ_CDN = "https://cdn.mp3quran.net/audio/";
 var RECITERS = [
-  {id: "ar.alafasy", n: "مشاري راشد العفاسي", s: "العفاسي", b: 128, qdc: 7, mq: "mishary-alafasy/r1", st: "مرتل"},
-  {id: "ar.husary", n: "محمود خليل الحصري", s: "الحصري", b: 128, qdc: 6, mq: "mahmoud-husary/r1", st: "مرتل"},
+  {id: "ar.alafasy", n: "مشاري راشد العفاسي", s: "العفاسي", b: 128, qdc: 7, qc: "mishari_al_afasy", mq: "mishary-alafasy/r1", st: "مرتل"},
+  {id: "ar.husary", n: "محمود خليل الحصري", s: "الحصري", b: 128, qdc: 6, qc: "khalil_al_husary", mq: "mahmoud-husary/r1", st: "مرتل"},
   {id: "ar.husarymujawwad", n: "الحصري (مجوّد)", s: "الحصري مجوّد", b: 128, qdc: 0, mq: "mahmoud-husary/r2", st: "مجوّد"},
-  {id: "ar.minshawi", n: "محمد صديق المنشاوي", s: "المنشاوي", b: 128, qdc: 9, mq: "muhammad-minshawi/r1", st: "مرتل"},
+  {id: "ar.minshawi", n: "محمد صديق المنشاوي", s: "المنشاوي", b: 128, qdc: 9, qc: "siddiq_minshawi", mq: "muhammad-minshawi/r1", st: "مرتل"},
   {id: "ar.mahermuaiqly", n: "ماهر المعيقلي", s: "المعيقلي", b: 128, qdc: 0, mq: "maher-muaiqly/r1", st: "مرتل"},
-  {id: "ar.shaatree", n: "أبو بكر الشاطري", s: "الشاطري", b: 128, qdc: 4, mq: "abubakr-shatri/r1", st: "مرتل"},
+  {id: "ar.shaatree", n: "أبو بكر الشاطري", s: "الشاطري", b: 128, qdc: 4, qc: "abu_bakr_shatri", mq: "abubakr-shatri/r1", st: "مرتل"},
   {id: "ar.muhammadayyoub", n: "محمد أيوب", s: "أيوب", b: 128, qdc: 0, mq: "muhammad-ayyub/r1", st: "مرتل"},
   {id: "ar.ahmedajamy", n: "أحمد بن علي العجمي", s: "العجمي", b: 128, qdc: 0, mq: "ahmad-ajmi/r1", st: "مرتل"},
   {id: "ar.hudhaify", n: "علي الحذيفي", s: "الحذيفي", b: 128, qdc: 0, mq: "ali-hudhaifi/r1", st: "مرتل"},
-  {id: "ar.hanirifai", n: "هاني الرفاعي", s: "الرفاعي", b: 64, qdc: 5, mq: "hani-rifai/r1", st: "مرتل"},
-  {id: "ar.abdulbasitmurattal", n: "عبد الباسط عبد الصمد (مرتل)", s: "عبد الباسط", b: 64, qdc: 2, mq: "abdulbasit-abdulsamad/r3", st: "مرتل"},
-  {id: "ar.abdurrahmaansudais", n: "عبد الرحمن السديس", s: "السديس", b: 64, qdc: 3, mq: "abdulrahman-sudais/r1", st: "مرتل"},
+  {id: "ar.hanirifai", n: "هاني الرفاعي", s: "الرفاعي", b: 64, qdc: 5, qc: "hani_ar_rifai", mq: "hani-rifai/r1", st: "مرتل"},
+  {id: "ar.abdulbasitmurattal", n: "عبد الباسط عبد الصمد (مرتل)", s: "عبد الباسط", b: 64, qdc: 2, qc: "abdul_baset", mq: "abdulbasit-abdulsamad/r3", st: "مرتل"},
+  {id: "ar.abdurrahmaansudais", n: "عبد الرحمن السديس", s: "السديس", b: 64, qdc: 3, qc: "abdurrahmaan_as_sudais", mq: "abdulrahman-sudais/r1", st: "مرتل"},
   {id: "ar.minshawimujawwad", n: "المنشاوي (مجوّد)", s: "المنشاوي مجوّد", b: 64, qdc: 0, mq: "muhammad-minshawi/r2", st: "مجوّد"},
-  {id: "ar.saoodshuraym", n: "سعود الشريم", s: "الشريم", b: 64, qdc: 10, mq: "saud-shuraim/r1", st: "مرتل"}
+  {id: "ar.saoodshuraym", n: "سعود الشريم", s: "الشريم", b: 64, qdc: 10, qc: "saud_ash-shuraym", p3: 1, mq: "saud-shuraim/r1", st: "مرتل"}
 ];
 var audioReciter = (function(){
   var id = S && S.reciter;
@@ -6213,33 +6213,52 @@ function ayahAtTime(t, ms){
   }
   return best;
 }
-/* مصدر السورة: ملف واحد للسورة + توقيتات الآيات لو القارئ متاح عند quran.com.
-   بيتحفظ على الجهاز، فمرة واحدة بس لكل سورة وكل قارئ. */
-function surahSource(s, cb){
-  var r = reciter(), key = srcKey(s);
-  if(QH_MEM[key]){ cb(QH_MEM[key]); return; }
-  var saved = null;
-  try { saved = JSON.parse(localStorage.getItem("qhs:" + key) || "null"); } catch(e){}
-  if(saved && saved.u){ QH_MEM[key] = saved; cb(saved); return; }
-  var fallback = {u: mqUrlOf(r, s), t: null};
-  if(!r.qdc || typeof fetch !== "function"){ QH_MEM[key] = fallback; cb(fallback); return; }
-  var done = false;
-  function fin(v){ if(done) return; done = true; cb(v); }
-  var timer = setTimeout(function(){ fin(fallback); }, 4000);
+/* رابط السورة: ملف واحد، معروف من غير أي طلب نت — الصوت يبدأ فورًا */
+function surahUrlOf(r, s){
+  if(r.qc){
+    return "https://download.quranicaudio.com/qdc/" + r.qc + "/murattal/" + (r.p3 ? ("00" + s).slice(-3) : s) + ".mp3";
+  }
+  return MQ_CDN + r.mq + "/" + ("00" + s).slice(-3) + ".mp3";
+}
+/* توقيتات الآيات: بتتجاب في الخلفية وبتتحفظ، ومش بتعطّل تشغيل الصوت */
+function fetchTimings(r, s){
+  if(!r.qdc || typeof fetch !== "function") return;
+  var key = r.id + ":" + s;
   fetch(QDC_API + r.qdc + "/audio_files?chapter=" + s + "&segments=true")
     .then(function(res){ if(!res || !res.ok) throw new Error("http"); return res.json(); })
     .then(function(j){
-      clearTimeout(timer);
       var f = j && j.audio_files && j.audio_files[0];
-      if(!f || !f.audio_url) throw new Error("nofile");
+      if(!f) throw new Error("nofile");
       var vt = f.verse_timings || [], t = [], arr = QURAN[s - 1] || [];
       for(var i = 0; i < vt.length; i++) t.push([vt[i].timestamp_from, vt[i].timestamp_to]);
-      var out = {u: f.audio_url, t: (t.length === arr.length ? t : null)};
+      if(t.length !== arr.length) throw new Error("bad timings");
+      var out = {u: surahUrlOf(r, s), t: t};
       QH_MEM[key] = out;
       try { localStorage.setItem("qhs:" + key, JSON.stringify(out)); } catch(e){}
-      fin(out);
+      if(QH.s === s && QH.r === r.id){
+        QH.timings = t;
+        if(audioSurah === s && audio && audioAyah > 1){
+          var want = ayahTimeOf(t, audioAyah);
+          if(want > 0 && audio.currentTime < want - 2){
+            try { audio.currentTime = want; } catch(e){}
+          }
+        }
+        if(audioSurah === s){ onTime(); mpSync(); }
+      }
     })
-    .catch(function(){ clearTimeout(timer); QH_MEM[key] = fallback; fin(fallback); });
+    .catch(function(){});
+}
+/* مصدر السورة: الملف معروف على طول، والتوقيتات من الكاش أو من الشبكة في الخلفية */
+function surahSource(s, cb){
+  var r = reciter(), key = srcKey(s), cached = QH_MEM[key];
+  if(!cached){
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem("qhs:" + key) || "null"); } catch(e){}
+    if(saved && saved.u) cached = saved;
+  }
+  if(cached && cached.u) QH_MEM[key] = cached;
+  cb({u: surahUrlOf(r, s), t: (cached && cached.t) ? cached.t : null});
+  if(!cached || !cached.t) fetchTimings(r, s);
 }
 /* نجهّز مصدر السورة قبل ما المستخدم يدوس ▶ */
 function prefetchSource(s){
